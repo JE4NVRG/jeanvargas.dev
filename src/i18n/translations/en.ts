@@ -161,10 +161,10 @@ export const en = {
     subtitle: "",
   },
   universe: {
-    label: "Project archive · 14 catalogued cases",
+    label: "Project archive · {count} catalogued cases",
     title: "More products, systems and experiments",
     subtitle:
-      "The three cases above are the main showcase. Filter the rest of the work by area and open the evidence available for each project.",
+      "The products above are the main showcase. Filter the rest of the work by area and open the evidence available for each project.",
     filters: {
       all: "All",
       saas: "SaaS",

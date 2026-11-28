@@ -141,6 +141,7 @@ export function ProjectUniverse() {
   const filterLabels = t.universe.filters;
   const isDefaultView = filter === "all" && !search.trim();
   const visibleProjects = isDefaultView && !expanded ? filtered.slice(0, 3) : filtered;
+  const cataloguedCount = projects.filter(project => !HIDDEN_IN_ARCHIVE.has(project.slug)).length;
 
   return (
     <section
@@ -150,7 +151,7 @@ export function ProjectUniverse() {
     >
       <div className="mx-auto max-w-7xl px-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300/80">
-          {t.universe.label}
+          {t.universe.label.replace("{count}", String(cataloguedCount))}
         </p>
         <h2 className="mt-3 max-w-3xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
           {t.universe.title}

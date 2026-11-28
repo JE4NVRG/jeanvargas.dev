@@ -163,10 +163,10 @@ export const pt: Translations = {
     subtitle: "",
   },
   universe: {
-    label: "Arquivo de projetos · 14 cases catalogados",
+    label: "Arquivo de projetos · {count} cases catalogados",
     title: "Mais produtos, sistemas e experimentos",
     subtitle:
-      "Os três cases acima são a vitrine principal. Aqui você pode filtrar o restante do repertório por área e abrir a evidência disponível de cada projeto.",
+      "Os produtos acima são a vitrine principal. Aqui você pode filtrar o restante do repertório por área e abrir a evidência disponível de cada projeto.",
     filters: {
       all: "Tudo",
       saas: "SaaS",
