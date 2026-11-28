@@ -85,10 +85,11 @@
   .node { width: 22px; height: 22px; }
   .node svg { width: 10px; height: 10px; }
   .footer { position: relative; inset: auto; order: 3; gap: 16px; padding: 15px 24px 80px; }
-  /* Reserve room for the fixed chat launcher (48px + 20px inset) so the
-     "scroll to discover" cue is neither covered nor intercepted on mobile. */
-  .footer { padding-bottom: max(80px, calc(48px + 20px + 16px)); }
-  .footer a:last-child { margin-bottom: 0; }
+  /* The Elozi launcher is a fixed full-width bar anchored to the bottom edge,
+     so vertical padding on this flex row cannot clear it. Lift the cue itself
+     above the bar; verified on a 390x844 viewport: 31px of overlap and an
+     untappable cue without this, zero overlap and a tappable cue with it. */
+  .footer > a:last-child { transform: translateY(-40px); }
   .footer p { max-width: 200px; }
   .footer a { max-width: 135px; }
 }

@@ -38,14 +38,14 @@ test("background content leaves the tab order while the menu is open", () => {
   );
 });
 
-test("hero footer reserves space for the fixed chat launcher on mobile", () => {
+test("hero footer lifts the scroll cue above the fixed chat launcher on mobile", () => {
   const mobileBlock = heroCss.slice(heroCss.indexOf("@media (max-width:1023px)"));
   const end = mobileBlock.indexOf("@media (max-width:479px)");
   const block = mobileBlock.slice(0, end === -1 ? undefined : end);
-  const paddingRule = block.match(/\.footer \{[^}]*padding-bottom:\s*max\((\d+)px,\s*calc\((\d+)px \+ (\d+)px \+ (\d+)px\)\)/);
-  assert.ok(paddingRule, "mobile footer must declare a launcher-aware padding-bottom");
-  const [, fallback, launcher, inset] = paddingRule!;
-  assert.ok(Number(launcher) >= 48, "reserved height must cover a 48px launcher");
-  assert.ok(Number(inset) > 0, "reserved height must include the launcher inset");
-  assert.ok(Number(fallback) >= 80, "the fallback must not shrink below the previous 80px");
+  // The launcher is a fixed full-width bar anchored to the bottom edge, so
+  // padding on the flex row cannot clear it. The cue itself must be lifted.
+  const lift = block.match(/\.footer > a:last-child \{[^}]*transform:\s*translateY\(-(\d+)px\)/);
+  assert.ok(lift, "mobile footer must lift the cue above the launcher bar");
+  const px = Number(lift![1]);
+  assert.ok(px >= 36, `cue lift ${px}px must clear the 31px measured overlap with margin`);
 });
