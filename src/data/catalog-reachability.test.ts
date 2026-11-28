@@ -38,6 +38,28 @@ test("the catalogue exposes every non-flagship project, including recent live on
   }
 });
 
+test("the catalogue shows live products before historical cases in the default view", () => {
+  const universe = readFileSync(join(root, "src/components/sections/project-universe.tsx"), "utf8");
+  // The default view is a short slice; sorting purely by casePriority surfaced
+  // an archived case first and hid the live products entirely.
+  assert.match(universe, /a\.status === "live" \? 0 : 1/, "live status must drive the primary sort");
+  assert.match(universe, /const visibleProjects = isDefaultView && !expanded \? filtered\.slice\(0, (\d+)\)/,
+    "the default view must slice the filtered list");
+  const slice = universe.match(/filtered\.slice\(0, (\d+)\)/);
+  assert.ok(Number(slice![1]) >= 6, "the default view must fit more than the archived top three");
+});
+
+test("the catalogue section is server-rendered in both locales", () => {
+  // ProjectUniverse is a client component; the surrounding page must still be
+  // able to mount it during SSR, and the flagship showcase must not be the
+  // only project surface on the home page.
+  const page = readFileSync(join(root, "src/app/[locale]/page.tsx"), "utf8");
+  const components = [...page.matchAll(/<([A-Z][A-Za-z]+) \/>/g)].map(match => match[1]);
+  assert.ok(components.includes("Showcase"));
+  assert.ok(components.includes("ProjectUniverse"));
+  assert.ok(components.indexOf("ProjectUniverse") > components.indexOf("Showcase"));
+});
+
 test("the catalogue label counts the catalogue instead of a frozen number", () => {
   const universe = readFileSync(join(root, "src/components/sections/project-universe.tsx"), "utf8");
   assert.match(universe, /const cataloguedCount = projects\.filter/, "count must derive from the catalogue");

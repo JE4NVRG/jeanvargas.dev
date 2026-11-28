@@ -91,7 +91,13 @@ export function ProjectUniverse() {
       );
     }
 
-    return [...result].sort((a, b) => a.casePriority - b.casePriority);
+    return [...result].sort((a, b) => {
+      // Live products first: the default view shows only a few cards, and a
+      // visitor should meet what currently ships before historical cases.
+      const liveA = a.status === "live" ? 0 : 1;
+      const liveB = b.status === "live" ? 0 : 1;
+      return liveA - liveB || a.casePriority - b.casePriority;
+    });
   }, [filter, search, locale]);
 
   useEffect(() => {
@@ -140,7 +146,7 @@ export function ProjectUniverse() {
 
   const filterLabels = t.universe.filters;
   const isDefaultView = filter === "all" && !search.trim();
-  const visibleProjects = isDefaultView && !expanded ? filtered.slice(0, 3) : filtered;
+  const visibleProjects = isDefaultView && !expanded ? filtered.slice(0, 6) : filtered;
   const cataloguedCount = projects.filter(project => !HIDDEN_IN_ARCHIVE.has(project.slug)).length;
 
   return (
