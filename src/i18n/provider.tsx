@@ -64,7 +64,13 @@ export function LanguageProvider({
     // Service pages can have different PT/EN slugs. Prefer their canonical alternate.
     const hreflang = next === "en" ? "en-US" : "pt-BR";
     const alternate = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${hreflang}"]`);
-    router.push(localizedPath(pathname, next, alternate?.href));
+    // Keep the visitor where they were: section anchors (#contact, #work) and
+    // any tracking query survive the switch, so a mid-page contact intent is
+    // not reset to the hero.
+    const target = localizedPath(pathname, next, alternate?.href);
+    const search = typeof window === "undefined" ? "" : window.location.search;
+    const hash = typeof window === "undefined" ? "" : window.location.hash;
+    router.push(`${target}${search}${hash}`);
   }, [locale, pathname, router]);
 
   return (

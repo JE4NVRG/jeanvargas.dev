@@ -8,6 +8,7 @@ export const en = {
     toggleLanguage: "Toggle language",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    menuLabel: "Site menu",
     switchLanguage: "Switch to Portuguese",
   },
   hero: {
@@ -312,6 +313,7 @@ export type Translations = {
     toggleLanguage: string;
     openMenu: string;
     closeMenu: string;
+    menuLabel: string;
     switchLanguage: string;
   };
   hero: {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,6 +22,8 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const localeRoot = `/${locale}`;
   const githubLabel = locale === "pt"
     ? "GitHub de Jean (abre em nova aba)"
@@ -53,6 +55,65 @@ export function Navbar() {
   }, [mobileOpen]);
 
   const closeMobile = useCallback(() => setMobileOpen(false), []);
+
+  // Keyboard contract for the mobile overlay: Escape closes it and returns
+  // focus to the trigger, Tab stays inside the panel, and the rest of the page
+  // is removed from the tab order and the accessibility tree while open.
+  // Without this, a keyboard user could tab into hero CTAs painted behind the
+  // overlay and had no Escape exit.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const panelEl: HTMLDivElement = panel;
+
+    const focusables = () =>
+      Array.from(
+        panelEl.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter(el => el.offsetParent !== null);
+
+    const first = focusables()[0];
+    first?.focus({ preventScroll: true });
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobileOpen(false);
+        triggerRef.current?.focus({ preventScroll: true });
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const firstItem = items[0];
+      const lastItem = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (event.shiftKey && (active === firstItem || !panelEl.contains(active))) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && (active === lastItem || !panelEl.contains(active))) {
+        event.preventDefault();
+        firstItem.focus();
+      }
+    }
+
+    const main = document.querySelector("main");
+    const footer = document.querySelector("footer");
+    const prevMainInert = main?.getAttribute("inert") ?? null;
+    const prevFooterInert = footer?.getAttribute("inert") ?? null;
+    main?.setAttribute("inert", "");
+    footer?.setAttribute("inert", "");
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown, true);
+      if (prevMainInert === null) main?.removeAttribute("inert");
+      else main?.setAttribute("inert", prevMainInert);
+      if (prevFooterInert === null) footer?.removeAttribute("inert");
+      else footer?.setAttribute("inert", prevFooterInert);
+    };
+  }, [mobileOpen]);
 
   return (
     <>
@@ -137,6 +198,7 @@ export function Navbar() {
               <Github size={21} aria-hidden="true" />
             </a>
           <button
+            ref={triggerRef}
             type="button"
             className="md:hidden relative z-50 flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-white"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -185,6 +247,10 @@ export function Navbar() {
             {/* Menu panel */}
             <motion.div
               id="mobile-navigation"
+              ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t.nav.menuLabel}
               className="absolute top-0 right-0 h-full w-full max-w-sm bg-[#0a0a0a]/95 backdrop-blur-xl border-l border-white/5 shadow-2xl"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}

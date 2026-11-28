@@ -10,6 +10,7 @@ export const pt: Translations = {
     toggleLanguage: "Alternar idioma",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
+    menuLabel: "Menu do site",
     switchLanguage: "Mudar para inglês",
   },
   hero: {
