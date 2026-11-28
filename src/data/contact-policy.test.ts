@@ -4,8 +4,8 @@ import { COMPANY } from "./company";
 import { getLegalDocument } from "./legal";
 
 test("business WhatsApp matches the number confirmed by Jean", () => {
-  assert.equal(COMPANY.whatsappUrl, "https://wa.me/5511914826568");
-  assert.equal(COMPANY.whatsappDisplay, "+55 11 91482-6568");
+  assert.equal(COMPANY.whatsappUrl, "https://wa.me/5511948477047");
+  assert.equal(COMPANY.whatsappDisplay, "+55 11 94847-7047");
   assert.equal(new URL(COMPANY.whatsappUrl).pathname.slice(1), COMPANY.whatsappDisplay.replace(/\D/g, ""));
 });
 

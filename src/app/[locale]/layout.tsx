@@ -230,7 +230,7 @@ export default async function LocaleLayout({
             apiOrigin="https://elozi.je4ndev.com"
             tenantId="499f0367-4860-4fd1-98b3-3b1c90883a2f"
             channelId="9266559b-cf66-4c0c-bca6-7edb7278624b"
-            whatsappUrl="https://wa.me/5511914826568"
+            whatsappUrl={COMPANY.whatsappUrl}
           />
         </LanguageProvider>
       </body>

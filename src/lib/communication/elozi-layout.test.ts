@@ -12,6 +12,8 @@ import ts from "typescript";
 import { EloziChat, type EloziChatProps } from "../../components/communication/elozi-chat";
 import { eloziCopy, resolveEloziConfig, resolveWhatsAppUrl } from "./elozi-widget";
 
+import { COMPANY } from "../../data/company";
+
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const layoutPath = join(root, "src/app/[locale]/layout.tsx");
 const source = readFileSync(layoutPath, "utf8");
@@ -20,7 +22,7 @@ const agency = {
   apiOrigin: "https://elozi.je4ndev.com",
   tenantId: "499f0367-4860-4fd1-98b3-3b1c90883a2f",
   channelId: "9266559b-cf66-4c0c-bca6-7edb7278624b",
-  whatsappUrl: "https://wa.me/5511914826568",
+  whatsappUrl: "https://wa.me/5511948477047",
 } as const;
 
 type Layout = (props: { children: React.ReactNode; params: Promise<{ locale: string }> }) => Promise<React.ReactElement>;
@@ -50,7 +52,7 @@ function loadLayout(): Layout {
     "@/components/analytics/portfolio-analytics": { PortfolioAnalytics: shell.PortfolioAnalytics },
     "@/components/analytics/umami-analytics": { UmamiAnalytics: shell.UmamiAnalytics },
     "@/components/communication/elozi-chat": { EloziChat },
-    "@/data/company": { COMPANY: { whatsappDisplay: "isolated fixture" } },
+    "@/data/company": { COMPANY },
     "@/data/services": { serviceOffers: [] },
     "../globals.css": {},
   };
@@ -147,7 +149,7 @@ for (const locale of ["pt", "en"] as const) {
     assert.ok(html.includes(`href="${agency.whatsappUrl}"`));
     assert.ok(html.includes('rel="noopener noreferrer"'));
     assert.ok(html.includes('referrerPolicy="no-referrer"'));
-    assert.doesNotMatch(html, /Nora|PortfolioConcierge|7047|\/api\/concierge/i);
+    assert.doesNotMatch(html, /Nora|PortfolioConcierge|6568|\/api\/concierge/i);
   });
 }
 
