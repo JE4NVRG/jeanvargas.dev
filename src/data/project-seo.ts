@@ -54,9 +54,17 @@ export const PROJECT_SEO_DESCRIPTIONS: Record<string, ProjectSeoDescription> = {
     pt: "O OpenClaw Gateway é um gateway privado multi-modelo instalado na infraestrutura do cliente, com endpoint compatível com OpenAI, ferramentas MCP e memória.",
     en: "OpenClaw Gateway is a private multi-model AI gateway deployed to client-owned infrastructure, with an OpenAI-compatible endpoint, MCP tools and memory.",
   },
+  elozi: {
+    pt: "A Elozi reúne o WhatsApp da empresa e a equipe numa caixa de atendimento compartilhada, com agentes próprios conectados por MCP e permissões por workspace.",
+    en: "Elozi brings the company WhatsApp and the support team into a single shared inbox, with your own agents connected over MCP and permissions per workspace.",
+  },
   mepchat: {
     pt: "O MepChat é um MVP de 2024: chatbot de WhatsApp com IA para consultas rotineiras e painel de gestão CNPJ, validado como protótipo, não como produto em operação.",
     en: "MepChat is a 2024 MVP: an AI WhatsApp chatbot for routine inquiries with a CNPJ management dashboard, validated as a prototype rather than a running product.",
+  },
+  familypoints: {
+    pt: "O FamilyPoints separa o espaço pessoal privado do espaço compartilhado da casa, para organizar projetos, mercado, tarefas, contas e metas com quem mora junto.",
+    en: "FamilyPoints keeps a private personal space apart from the shared household space, to organize projects, groceries, tasks, bills and goals together at home.",
   },
   fullcommerce360: {
     pt: "O FullCommerce360 organiza a rotina do seller no Mercado Livre: pesquisa de margem, preparo do anúncio, aprovação humana para publicar, pedidos e estoque.",

@@ -1,6 +1,8 @@
 import type { Project } from "@/types/project";
 import { mepMailProject } from "./mepmail-project";
 import { noraProject } from "./nora-project";
+import { eloziProject } from "./elozi-project";
+import { familyPointsProject } from "./familypoints-project";
 
 // Nota Fase 1 (spec 2026-06-03): estamos migrando para ProjectV2.
 // Mantemos o alias para não quebrar código que usa Project.
@@ -517,14 +519,14 @@ const existingProjects: Project[] = [
     ],
     links: {},
     primaryCta: "contact",
-    casePriority: 11,
+    casePriority: 18,
     coverImage: "/projects/covers/mepchat-cover.webp",
     assetReview: {
       status: "editorial-only",
       reviewedAt: "2026-07-17",
       note: {
-        en: "The former repository link returns 404; keep this as an archived case until real product proof is recovered.",
-        pt: "O antigo repositório retorna 404; manter como case arquivado até recuperar prova real do produto.",
+        en: "The former repository link returns 404. This 2024 prototype is kept as a case; Elozi is the current live successor product.",
+        pt: "O antigo repositório retorna 404. Este protótipo de 2024 fica como case; a Elozi é o produto sucessor vivo.",
       },
     },
     gradient: "from-emerald-900 to-teal-900",
@@ -960,6 +962,8 @@ const existingProjects: Project[] = [
 // Insert the new primary case without rewriting the established relative ordering.
 export const projects: Project[] = [
   mepMailProject,
+  eloziProject,
+  familyPointsProject,
   ...existingProjects.map(project => ({ ...project, casePriority: project.casePriority + 1 })),
   noraProject,
 ];

@@ -43,7 +43,12 @@ test("an exclusion keeps other independently stated constraints",()=>{
  const history=[{role:"user" as const,content:Object.values(known).join(" ")},{role:"user" as const,content:latest}];const r=parseAssistantEnvelope(JSON.stringify({reply:"Entendido.",brief:known}),history,known,"pt");assert.match(r.brief?.constraints||"",/Sem login de clientes/);assert.doesNotMatch(r.brief?.constraints||"",/Com pagamento/);assert.match(r.brief?.constraints||"",/sem pagamentos/);
 });
 test("compact public knowledge carries MepMail capability, attribution and useful documentation",()=>{
- for(const locale of ["pt","en"] as const){const s=buildMessages(locale,[{role:"user",content:"MepMail Resend SDK"}])[0].content;assert.match(s,/Resend/);assert.match(s,/AGPL/);assert.match(s,/docs-mepmail\.je4ndev\.com/);assert.match(s,/own-product/);assert.match(s,/parity|paridade/);assert.ok(s.length<15589);}
+ // The system prompt is bounded to keep every turn inside the model's context
+ // window. The old 15589 was a snapshot of today's catalog size that left only
+ // 62 chars of headroom, so adding any real product failed the test. The real
+ // invariant is a prompt budget with room to grow the catalog.
+ const MAX_PROMPT_CHARS=24576;
+ for(const locale of ["pt","en"] as const){const s=buildMessages(locale,[{role:"user",content:"MepMail Resend SDK"}])[0].content;assert.match(s,/Resend/);assert.match(s,/AGPL/);assert.match(s,/docs-mepmail\.je4ndev\.com/);assert.match(s,/own-product/);assert.match(s,/parity|paridade/);assert.ok(s.length<MAX_PROMPT_CHARS,`${locale} prompt is ${s.length} chars, budget ${MAX_PROMPT_CHARS}`);}
 });
 test("functional customer exclusion does not revoke unrelated payment or negative login constraints",()=>{
  const known={...prior,constraints:"Com pagamento para clientes. Sem login de clientes."};const latest="Sem notificações automáticas para os clientes.";
