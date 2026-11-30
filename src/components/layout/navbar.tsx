@@ -29,6 +29,7 @@ export function Navbar() {
     ? "GitHub de Jean (abre em nova aba)"
     : "Jean's GitHub (opens in a new tab)";
   const anchorPrefix = pathname === localeRoot ? "" : localeRoot;
+  const contactPageHref = locale === "pt" ? "/pt/contato" : "/en/contact";
   const resolveHref = useCallback(
     (href: string) => `${anchorPrefix}${href}`,
     [anchorPrefix],
@@ -174,7 +175,7 @@ export function Navbar() {
             </button>
 
             <Link
-              href={resolveHref("#contact")}
+              href={contactPageHref}
               data-analytics-event="portfolio-navigation-click"
               data-cta="navbar-contact"
               className={btnPrimary}

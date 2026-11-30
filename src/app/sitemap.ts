@@ -87,5 +87,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  return [...homeEntries, ...serviceEntries, ...projectEntries, ...guideEntries, ...legalEntries];
+  const contactEntries = LOCALES.map<MetadataRoute.Sitemap[number]>((locale) => ({
+    url: `${BASE_URL}${locale === "pt" ? "/pt/contato" : "/en/contact"}`,
+    changeFrequency: "yearly",
+    priority: 0.9,
+    alternates: {
+      languages: {
+        "pt-BR": `${BASE_URL}/pt/contato`,
+        "en-US": `${BASE_URL}/en/contact`,
+        "x-default": `${BASE_URL}/en/contact`,
+      },
+    },
+  }));
+
+  return [...homeEntries, ...serviceEntries, ...projectEntries, ...guideEntries, ...contactEntries, ...legalEntries];
 }

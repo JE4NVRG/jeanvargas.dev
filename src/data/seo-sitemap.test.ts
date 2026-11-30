@@ -22,6 +22,8 @@ test("sitemap preserves all expected localized routes exactly once", () => {
       `${BASE}/${locale}/guides/${GUIDE_SLUG}`,
     ]),
     ...["pt", "en"].flatMap((locale) => ["termos", "privacidade"].map((slug) => `${BASE}/${locale}/${slug}`)),
+    `${BASE}/pt/contato`,
+    `${BASE}/en/contact`,
   ];
   assert.equal(entries.length, expected.length);
   assert.equal(new Set(entries.map((entry) => entry.url)).size, entries.length, "URLs must be unique");

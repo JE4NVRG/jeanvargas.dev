@@ -1,6 +1,7 @@
 "use client";
 
-import { Mail, MessageCircle, ArrowUpRight, Video } from "lucide-react";
+import { Mail, MessageCircle, ArrowUpRight, Video, PenLine } from "lucide-react";
+import Link from "next/link";
 import { BrandSymbol } from "@/components/brand/brand-symbol";
 import { SectionReveal } from "@/components/ui/section-reveal";
 import { useTranslation } from "@/i18n";
@@ -39,6 +40,7 @@ export function Contact() {
               </div>
               <div className="mt-7 grid gap-3">
                 {locale === "en" ? <>{emailLink}{whatsappLink}</> : <>{whatsappLink}{emailLink}</>}
+                <Link href={locale === "pt" ? "/pt/contato" : "/en/contact"} data-analytics-event="portfolio-navigation-click" data-cta="contact-section-form" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-cyan-300/25 px-4 py-3 text-sm font-semibold text-cyan-100 transition-colors hover:border-cyan-300/50 hover:bg-cyan-300/[0.06]"><PenLine className="h-4 w-4" aria-hidden="true"/>{locale === "pt" ? "Prefiro escrever no formulário" : "I'd rather use the form"}</Link>
                 <a href={contactEmailHref(locale, locale === "pt" ? "Conversa por vídeo" : "Discovery call")} data-analytics-event="lead-cta-click" data-cta="contact-call-request" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 py-3 text-sm text-cyan-200 hover:bg-white/5"><Video className="h-4 w-4" aria-hidden="true"/>{locale === "pt" ? "Combinar uma conversa por vídeo" : "Request a discovery call"}</a>
               </div>
               <p className="mt-5 text-center text-xs leading-5 text-zinc-400">{locale === "pt" ? "Atendimento remoto em português e inglês. Chamadas são combinadas por e-mail, conforme seu fuso e disponibilidade." : "Remote collaboration in English and Portuguese. Call times are agreed by email around your time zone and availability."}</p>
