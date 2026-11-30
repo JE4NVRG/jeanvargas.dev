@@ -24,10 +24,17 @@ export function ContactForm({ locale }: { locale: Locale }) {
   const [token, setToken] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [attempted, setAttempted] = useState(false);
   const [error, setError] = useState("");
   const [receiptId, setReceiptId] = useState("");
   const inFlight = useRef(false);
   const seen = useRef(new Set<string>());
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const whatsappRef = useRef<HTMLInputElement>(null);
+  const summaryRef = useRef<HTMLTextAreaElement>(null);
+  const consentRef = useRef<HTMLInputElement>(null);
+  const receiptRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,8 +61,24 @@ export function ContactForm({ locale }: { locale: Locale }) {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (inFlight.current || receiptId) return;
-    if (name.trim().length < 2 || !isValidLeadContact("email", email)) {
-      setError(locale === "pt" ? "Informe seu nome e um e-mail válido." : "Enter your name and a valid email.");
+    setAttempted(true);
+    if (name.trim().length < 2) {
+      setError(locale === "pt" ? "Informe seu nome (mínimo 2 letras)." : "Enter your name (at least 2 letters).");
+      nameRef.current?.focus();
+      return;
+    }
+    if (!isValidLeadContact("email", email)) {
+      setError(locale === "pt" ? "Informe um e-mail válido para retorno." : "Enter a valid email for the reply.");
+      emailRef.current?.focus();
+      return;
+    }
+    if (whatsapp.trim() && !isValidLeadContact("whatsapp", whatsapp)) {
+      setError(
+        locale === "pt"
+          ? "O WhatsApp deve estar no formato +55 11 90000-0000, ou deixe o campo vazio."
+          : "WhatsApp must look like +55 11 90000-0000, or leave it empty.",
+      );
+      whatsappRef.current?.focus();
       return;
     }
     if (summary.trim().length < 10) {
@@ -64,10 +87,16 @@ export function ContactForm({ locale }: { locale: Locale }) {
           ? "Conte em uma frase o que você quer construir (mínimo 10 caracteres)."
           : "Describe in one sentence what you want to build (at least 10 characters).",
       );
+      summaryRef.current?.focus();
       return;
     }
     if (!consent) {
-      setError(locale === "pt" ? "Autorize o retorno para enviar." : "Authorize a reply to send.");
+      setError(
+        locale === "pt"
+          ? "Marque a autorização para eu poder responder."
+          : "Tick the authorization so I can reply.",
+      );
+      consentRef.current?.focus();
       return;
     }
     if (snapshot?.protection && !token) {
@@ -121,6 +150,12 @@ export function ContactForm({ locale }: { locale: Locale }) {
               ? "Muitas tentativas em pouco tempo. Tente novamente em alguns minutos."
               : "Too many attempts in a short time. Try again in a few minutes.",
           );
+        } else if (response.status === 401) {
+          setError(
+            locale === "pt"
+              ? "Sua sessão expirou. Recarregue a página e envie de novo."
+              : "Your session expired. Reload the page and send again.",
+          );
         } else {
           setError(
             locale === "pt"
@@ -148,11 +183,19 @@ export function ContactForm({ locale }: { locale: Locale }) {
     }
   }
 
+  useEffect(() => {
+    if (receiptId) receiptRef.current?.focus();
+  }, [receiptId]);
+
   if (receiptId) {
     return (
-      <div className="rounded-3xl border border-cyan-300/20 bg-cyan-300/[0.04] p-8">
+      <div
+        role="status"
+        aria-live="polite"
+        className="rounded-3xl border border-cyan-300/20 bg-cyan-300/[0.04] p-8"
+      >
         <CheckCircle2 className="h-8 w-8 text-cyan-300" aria-hidden="true" />
-        <h2 className="mt-4 text-2xl font-semibold text-white">
+        <h2 ref={receiptRef} tabIndex={-1} className="mt-4 text-2xl font-semibold text-white focus:outline-none">
           {locale === "pt" ? "Recebido. Obrigado." : "Received. Thank you."}
         </h2>
         <p className="mt-3 text-sm leading-6 text-zinc-300">
@@ -173,8 +216,11 @@ export function ContactForm({ locale }: { locale: Locale }) {
         <label className="block">
           <span className={labelClass}>{locale === "pt" ? "Seu nome" : "Your name"}</span>
           <input
+            ref={nameRef}
             name="name"
             autoComplete="name"
+            aria-invalid={attempted && name.trim().length < 2}
+            aria-describedby={error ? "contact-form-error" : undefined}
             value={name}
             onChange={(event) => setName(event.target.value)}
             className={fieldClass}
@@ -186,10 +232,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
         <label className="block">
           <span className={labelClass}>{locale === "pt" ? "E-mail para retorno" : "Reply email"}</span>
           <input
+            ref={emailRef}
             name="email"
             type="email"
             inputMode="email"
             autoComplete="email"
+            aria-invalid={attempted && !isValidLeadContact("email", email)}
+            aria-describedby={error ? "contact-form-error" : undefined}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             className={fieldClass}
@@ -203,10 +252,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
             {locale === "pt" ? "WhatsApp (opcional)" : "WhatsApp (optional)"}
           </span>
           <input
+            ref={whatsappRef}
             name="whatsapp"
             type="tel"
             inputMode="tel"
             autoComplete="tel"
+            aria-invalid={attempted && Boolean(whatsapp.trim()) && !isValidLeadContact("whatsapp", whatsapp)}
+            aria-describedby={error ? "contact-form-error" : undefined}
             placeholder="+55 11 90000-0000"
             value={whatsapp}
             onChange={(event) => setWhatsapp(event.target.value)}
@@ -220,7 +272,10 @@ export function ContactForm({ locale }: { locale: Locale }) {
             {locale === "pt" ? "O que você quer construir?" : "What do you want to build?"}
           </span>
           <textarea
+            ref={summaryRef}
             name="summary"
+            aria-invalid={attempted && summary.trim().length < 10}
+            aria-describedby={error ? "contact-form-error" : undefined}
             value={summary}
             onChange={(event) => setSummary(event.target.value)}
             className={`${fieldClass} min-h-32 resize-y`}
@@ -236,7 +291,10 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
         <label className="flex items-start gap-3 text-xs leading-5 text-zinc-400">
           <input
+            ref={consentRef}
             type="checkbox"
+            aria-invalid={attempted && !consent}
+            aria-describedby={error ? "contact-form-error" : undefined}
             checked={consent}
             onChange={(event) => setConsent(event.target.checked)}
             className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-black/40"
@@ -261,14 +319,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
         )}
 
         {error && (
-          <p role="alert" className="text-sm text-amber-300">
+          <p id="contact-form-error" role="alert" className="text-sm text-amber-300">
             {error}
           </p>
         )}
 
         <button
           type="submit"
-          disabled={busy}
+          disabled={busy || bootstrapFailed}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#101010] transition-colors hover:bg-cyan-100 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy
