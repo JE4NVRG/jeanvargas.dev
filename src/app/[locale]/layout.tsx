@@ -209,6 +209,18 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Reserve the scrubbed hero height before the first paint. The scroll scene
+            grows the hero from 797px to 230svh once GSAP attaches (~0.8s), which used
+            to shift the whole page by 758px (CLS 0.808 desktop). This mirrors
+            sceneQuery plus shouldLoadStudioMedia, so reduced-motion, save-data and
+            coarse-pointer visitors keep the compact hero and never get a dead
+            pinned stage. Kept as an attribute (not a class) so CSS modules stay free
+            of global class names. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement,c=navigator.connection||{},q=window.matchMedia('(min-width:1024px) and (min-height:700px)');var on=function(){return q.matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!window.matchMedia('(pointer: coarse)').matches&&!c.saveData&&['slow-2g','2g','3g'].indexOf(c.effectiveType||'')<0;};if(on())d.setAttribute('data-hero-scene','');q.addEventListener('change',function(e){if(!e.matches)d.removeAttribute('data-hero-scene');});}catch(e){}})()`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildStructuredData(activeLocale)) }}

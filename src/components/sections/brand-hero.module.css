@@ -54,6 +54,12 @@
 .chapters span { opacity: .45; transition: opacity 250ms; }
 .hero[data-chapter="1"] .chapters span:first-child, .hero[data-chapter="2"] .chapters span:nth-child(2), .hero[data-chapter="3"] .chapters span:nth-child(3) { opacity: 1; color: #e1cda8; }
 .hero :is(a,button):focus-visible { outline: 2px solid #e1cda8; outline-offset: 5px; }
+/* Reserve the scrubbed height before hydration. The scroll scene used to grow this
+   section from 797px to 2162px when GSAP attached (~0.8s), shifting the whole page
+   by 758px: CLS 0.808 on desktop. The attribute is set in the layout <head> before
+   the first paint, only where the scene will actually run. */
+html[data-hero-scene] .hero { height: 230svh; }
+html[data-hero-scene] .stage { position: sticky; top: 76px; height: calc(100svh - 76px); min-height: 0; }
 .hero[data-motion="on"] { height: 230svh; }
 .hero[data-motion="on"] .stage { position: sticky; top: 76px; height: calc(100svh - 76px); min-height: 0; }
 .hero[data-motion="on"] .opening { padding-top: clamp(22px,3.5vh,42px); padding-bottom: 0; }

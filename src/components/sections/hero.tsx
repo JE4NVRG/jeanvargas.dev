@@ -159,6 +159,8 @@ export function Hero() {
 
   return (
     <section ref={root} className={styles.hero} aria-labelledby="hero-heading">
+      {/* The poster is the largest paint on mobile; fetch it before the <img> is parsed. */}
+      <link rel="preload" as="image" href="/media/je4ndev/idea-space-v2.webp" fetchPriority="high" />
       <div ref={stage} className={styles.stage} tabIndex={-1} aria-label={pt ? "Sua ideia, a experiência e os produtos" : "Your idea, the experience and the products"}>
         <div className={styles.world}>
           <StudioAmbientMedia locale={locale} poster="/media/je4ndev/idea-space-v2.webp"

@@ -44,14 +44,34 @@ export function StudioAmbientMedia({ poster, mobilePoster, videoSrc, locale, cla
     const visibility = () => setDocumentVisible(!document.hidden);
     visibility();
     document.addEventListener("visibilitychange", visibility);
+    // Hold the film until the page has loaded and the main thread is idle: the 3.1 MB
+    // download used to start at ~0.9s, competing with the LCP image and hydration.
+    let cancelled = false;
+    let idleHandle: number | null = null;
+    const requestFilm = () => { if (!cancelled) setRequested(true); };
+    const whenIdle = () => {
+      idleHandle = typeof requestIdleCallback === "function"
+        ? requestIdleCallback(requestFilm, { timeout: 1500 })
+        : window.setTimeout(requestFilm, 1200);
+    };
+    const onLoad = () => whenIdle();
     const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => {
       const visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
       setInView(visible);
-      if (visible && eligible) setRequested(true);
+      if (visible && eligible) {
+        if (document.readyState === "complete") whenIdle();
+        else window.addEventListener("load", onLoad, { once: true });
+      }
     }, { threshold: 0.15 });
     observer?.observe(element);
     // Without observation support, retain a useful still instead of blind autoplay.
     return () => {
+      cancelled = true;
+      if (idleHandle !== null) {
+        if (typeof cancelIdleCallback === "function") cancelIdleCallback(idleHandle);
+        else window.clearTimeout(idleHandle);
+      }
+      window.removeEventListener("load", onLoad);
       observer?.disconnect();
       document.removeEventListener("visibilitychange", visibility);
     };
