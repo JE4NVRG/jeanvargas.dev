@@ -41,10 +41,7 @@ function replyHref(lead: AdminLeadView) {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export default async function LeadsBoxPage({ params }: Props) {
-  const { locale } = await params;
-  if (locale !== "pt") notFound();
-
+export default async function LeadsBoxPage(_props: Props) {
   const authorization = (await headers()).get("authorization") ?? "";
   const basic = authorization.startsWith("Basic ") ? Buffer.from(authorization.slice(6), "base64").toString("utf8") : "";
   const provided = authorization.startsWith("Bearer ")

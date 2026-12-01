@@ -6,8 +6,42 @@ const LOCALE_COOKIE = "NEXT_LOCALE";
 
 type Locale = (typeof SUPPORTED_LOCALES)[number];
 
+function adminKeyFromHeader(header: string | null): string {
+  if (!header) return "";
+  if (header.startsWith("Bearer ")) return header.slice(7);
+  if (header.startsWith("Basic ")) {
+    try {
+      const decoded = atob(header.slice(6));
+      return decoded.includes(":") ? decoded.slice(decoded.indexOf(":") + 1) : "";
+    } catch {
+      return "";
+    }
+  }
+  return "";
+}
+
+function sameSecret(left: string, right: string): boolean {
+  if (!left || !right || left.length !== right.length) return false;
+  let diff = 0;
+  for (let index = 0; index < left.length; index += 1) {
+    diff |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  }
+  return diff === 0;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // The leads box must answer a real 404, not a 404 UI with a 200 status.
+  // Deciding here, before the page streams, is the only point where the
+  // response status is still ours to set.
+  if (/^\/(?:pt|en)\/admin\/leads\/?$/.test(pathname)) {
+    const expected = process.env.PORTFOLIO_LEADS_ADMIN_KEY ?? "";
+    const provided = adminKeyFromHeader(request.headers.get("authorization"));
+    if (!sameSecret(provided, expected)) {
+      return new NextResponse(null, { status: 404, headers: { "x-robots-tag": "noindex, nofollow" } });
+    }
+  }
 
   if (
     SUPPORTED_LOCALES.some(

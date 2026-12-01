@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Clock, Mail, MessageCircle, Sparkles } from "lucide-react";
 import { ContactForm } from "./contact-form";
 import { COMPANY } from "@/data/company";
@@ -97,14 +98,48 @@ export function ContactPage({ locale }: { locale: ContactLocale }) {
     },
   };
 
+  const homeHref = locale === "pt" ? "/pt" : "/en";
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: isPt ? "Início" : "Home",
+        item: `${SITE_URL}${homeHref}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: isPt ? "Contato" : "Contact",
+        item: `${SITE_URL}${contactPath(locale)}`,
+      },
+    ],
+  };
+
   return (
     <main className="relative overflow-hidden pt-32 pb-24 sm:pt-40">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-0 h-[32rem] w-[32rem] rounded-full bg-cyan-500/[0.07] blur-[120px]"
       />
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        <nav aria-label={isPt ? "Trilha de navegação" : "Breadcrumb"} className="mb-8">
+          <ol className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+            <li>
+              <Link href={homeHref} className="transition-colors hover:text-zinc-300">
+                {isPt ? "Início" : "Home"}
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-zinc-300">
+              {isPt ? "Contato" : "Contact"}
+            </li>
+          </ol>
+        </nav>
         <div className="grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
           <div>
             <p className="text-sm font-medium text-cyan-200">{copy.eyebrow}</p>

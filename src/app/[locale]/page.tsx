@@ -5,6 +5,7 @@ import { Partners } from "@/components/sections/partners";
 import { Services } from "@/components/sections/services";
 import { Process } from "@/components/sections/process";
 import { About } from "@/components/sections/about";
+import { Faq } from "@/components/sections/faq";
 import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <Services />
       <Process />
       <About />
+      <Faq />
       <Contact />
     </main>
   );
