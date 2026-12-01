@@ -6,6 +6,49 @@ const LOCALE_COOKIE = "NEXT_LOCALE";
 
 type Locale = (typeof SUPPORTED_LOCALES)[number];
 
+// Legacy paths that used to exist and have no current equivalent. Answering 410
+// here ends the crawl for them: a 307 into /en/<path> that resolves to 404 keeps
+// the URL "known and not indexed" in Search Console for months.
+const GONE_PATHS = new Set([
+  "/servicos",
+  "/services",
+  "/projetos",
+  "/projects",
+  "/portfolio",
+  "/cases",
+  "/case",
+  "/sobre",
+  "/about",
+  "/blog",
+  "/precos",
+  "/pricing",
+  "/pt/servicos",
+  "/pt/projetos",
+  "/pt/portfolio",
+  "/pt/cases",
+  "/pt/blog",
+  "/pt/precos",
+  "/pt/sobre",
+  "/en/blog",
+  "/en/pricing",
+  "/en/about",
+  "/en/portfolio",
+  "/en/cases",
+  "/en/guias",
+  "/en/contato",
+]);
+
+// Legacy paths whose content moved and still exists under a localized route.
+// Permanent (301) because the new address is the canonical one from now on.
+const LEGACY_REDIRECTS: Record<string, string> = {
+  "/contato": "/pt/contato",
+  "/contact": "/en/contact",
+  "/guias": "/pt/guides",
+  "/guides": "/en/guides",
+  "/home": "/pt",
+  "/index.html": "/pt",
+};
+
 function adminKeyFromHeader(header: string | null): string {
   if (!header) return "";
   if (header.startsWith("Bearer ")) return header.slice(7);
@@ -41,6 +84,20 @@ export function proxy(request: NextRequest) {
     if (!sameSecret(provided, expected)) {
       return new NextResponse(null, { status: 404, headers: { "x-robots-tag": "noindex, nofollow" } });
     }
+  }
+
+  const legacyTarget = LEGACY_REDIRECTS[pathname];
+  if (legacyTarget) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = legacyTarget;
+    return NextResponse.redirect(destination, 301);
+  }
+
+  if (GONE_PATHS.has(pathname)) {
+    return new NextResponse(null, {
+      status: 410,
+      headers: { "x-robots-tag": "noindex, nofollow" },
+    });
   }
 
   if (
