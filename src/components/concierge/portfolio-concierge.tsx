@@ -1,7 +1,8 @@
 "use client";
+import { ReplyContent } from "./reply-content";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, Mail, ArrowUp, ArrowUpRight, ChevronRight, RotateCcw, LockKeyhole, UserRound, X } from "lucide-react";
+import { MessageCircle, Mail, ArrowUp, ArrowUpRight, ChevronRight, RotateCcw, LockKeyhole, UserRound, Volume2, Square, X } from "lucide-react";
 import styles from "./chat.module.css";
 import memoryStyles from "./memory.module.css";
 import { COMPANY } from "@/data/company";
@@ -13,7 +14,6 @@ import { conciergeCopy, conciergeErrorKind, type ConciergeErrorKind } from "./co
 import type { ConversationBrief } from "@/lib/concierge/concierge";
 import { visitorRequestPayload, visitorTurnsRemaining } from "./visitor-ui";
 import { LeadCapture } from "./lead-capture";
-import { ReplyContent } from "./reply-content";
 import { BotVerification } from "./bot-verification";
 import { NoraWelcome } from "./nora-welcome";
 import { NoraAvatar } from "./nora-avatar";
@@ -21,9 +21,10 @@ import { MemoryRecovery } from "./memory-recovery";
 import { requestsContact, requestsWhatsApp, declinesContact, contactSummary, reviewedContactSummary } from "./contact-intent";
 import { dispatchNoraAnalyticsSignal } from "@/lib/analytics/funnel";
 import { containsRecoveryCode } from "@/lib/concierge/recovery-code";
+import { NoraSpeechPlayer, type SpeechState } from "./speech-player";
 
 type Locale = "pt" | "en";
-type ChatMessage = { role: "user" | "assistant"; content: string };
+type ChatMessage = { role: "user" | "assistant"; content: string; speechTicket?: string };
 const isBrief = (value: unknown): value is ConversationBrief => !!value && typeof value === "object" && !Array.isArray(value) && ["goal", "situation", "desiredSolution", "constraints", "openQuestions"].every(key => typeof (value as Record<string, unknown>)[key] === "string" && ((value as Record<string, string>)[key].length <= 500));
 const fieldLabels: Record<MemoryField, { pt: string; en: string }> = {
   name: { pt: "Nome preferido", en: "Preferred name" }, language: { pt: "Idioma", en: "Language" }, business: { pt: "Atividade", en: "Business" }, goal: { pt: "Objetivo", en: "Goal" }, tools: { pt: "Ferramentas", en: "Tools" }, constraints: { pt: "Restrições", en: "Constraints" }, decisions: { pt: "Decisões", en: "Decisions" }, pending: { pt: "Questão pendente", en: "Pending question" }, nextStep: { pt: "Próximo passo", en: "Next step" },
@@ -57,8 +58,9 @@ export function PortfolioConcierge({ locale }: { locale: Locale }) {
   const t = conciergeCopy[locale];
   const [open, setOpen] = useState(false), [messages, setMessages] = useState<ChatMessage[]>([]), [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false), [errorKind, setErrorKind] = useState<ConciergeErrorKind>("unknown");
-  const [speaking, setSpeaking] = useState(false);
-  const speakingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [speechState, setSpeechState] = useState<SpeechState>({ticket:null,status:"idle",unavailable:false});
+  const speechPlayer = useRef<NoraSpeechPlayer | null>(null);
+  const speaking = speechState.status === "playing";
   const [leadOpen, setLeadOpen] = useState(false), [memoryOpen, setMemoryOpen] = useState(false);
   const [snapshot, setSnapshot] = useState<VisitorSnapshot | null>(null), [sessionError, setSessionError] = useState("");
   const [contextNotice, setContextNotice] = useState("");
@@ -139,7 +141,13 @@ export function PortfolioConcierge({ locale }: { locale: Locale }) {
   }
   useEffect(() => { if (open) { if (leadOpen) document.getElementById("lead-title")?.focus(); else if (needsRegistration) document.querySelector<HTMLInputElement>('[data-nora-welcome] input[autocomplete="given-name"]')?.focus(); else input.current?.focus(); } else if (wasOpen.current) opener.current?.focus(); wasOpen.current = open; }, [open, leadOpen, needsRegistration]);
   useEffect(() => { const show = () => opener.current?.click(); window.addEventListener("je4ndev:open-nora", show); return () => window.removeEventListener("je4ndev:open-nora", show); }, []);
-  useEffect(() => () => clearTimeout(speakingTimer.current), []);
+  useEffect(() => {
+    const player = new NoraSpeechPlayer({fetcher:(url,options)=>fetch(url,options),createPlayer:url=>new Audio(url),createUrl:blob=>URL.createObjectURL(blob),revokeUrl:url=>URL.revokeObjectURL(url),changed:setSpeechState});
+    speechPlayer.current = player;
+    return () => {player.dispose();speechPlayer.current=null;};
+  }, []);
+  useEffect(() => { if (!open || leadOpen || memoryOpen || locale !== "en") speechPlayer.current?.stop(); }, [open, leadOpen, memoryOpen, locale]);
+  useEffect(() => { if (messages.length === 0) speechPlayer.current?.reset(); }, [messages]);
   useEffect(() => { if (!open) return; const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); }; document.addEventListener("keydown", onKey); return () => document.removeEventListener("keydown", onKey); }, [open]);
   useEffect(() => {
     const area = scrollArea.current, state = reading.current;
@@ -171,12 +179,13 @@ export function PortfolioConcierge({ locale }: { locale: Locale }) {
   async function requestReply(history: ChatMessage[]) {
     if (inFlight.current || !snapshot) return;
     if (snapshot.protection && !verificationToken) { setErrorKind("verification"); setFailed(true); return; }
+    speechPlayer.current?.stop();
     inFlight.current = true; setLoading(true); setFailed(false); setErrorKind("unknown"); setOfferReady(false);
     try {
       const boundedPayload = { ...visitorRequestPayload(locale, history, briefContext.current), projectId: snapshot.memory.enabled ? snapshot.memory.activeProjectId : null };
       const response = await fetch("/api/concierge", { method: "POST", headers: { "content-type": "application/json", "x-nora-csrf": snapshot.csrfToken, ...(verificationToken ? { "x-nora-turnstile": verificationToken } : {}) }, credentials: "same-origin", body: JSON.stringify(boundedPayload), signal: AbortSignal.timeout(60_000) });
       const payload: unknown = await response.json().catch(() => null);
-      const record = payload && typeof payload === "object" ? payload as { content?: unknown; brief?: unknown; handoff?: unknown; error?: unknown } : {};
+      const record = payload && typeof payload === "object" ? payload as { content?: unknown; brief?: unknown; handoff?: unknown; error?: unknown; speechTicket?: unknown } : {};
       if (!response.ok || typeof record.content !== "string") {
         if (record.error === "context_changed") { briefContext.current = undefined; setMessages([]); setDraft(history.at(-1)?.content || ""); setContextNotice(locale === "pt" ? "O projeto ativo mudou em outra aba. Revise a mensagem antes de enviá-la no novo projeto." : "The active project changed in another tab. Review your message before sending it to the new project."); return; }
         if (record.error === "registration_required") { await visitor({action:"bootstrap"},false); setDraft(history.at(-1)?.content || ""); setMessages(history.slice(0,-1)); return; }
@@ -190,9 +199,7 @@ export function PortfolioConcierge({ locale }: { locale: Locale }) {
         briefContext.current = record.brief;
         if (!summaryEdited.current) setApprovedSummary(reviewedContactSummary(history, locale, record.brief));
               } else if (!summaryEdited.current) setApprovedSummary(reviewedContactSummary(history, locale));
-      setMessages([...history, { role: "assistant", content: record.content }]);
-      clearTimeout(speakingTimer.current); setSpeaking(true);
-      speakingTimer.current = setTimeout(() => setSpeaking(false), 2400);
+      setMessages([...history, { role: "assistant", content: record.content, ...(locale === "en" && typeof record.speechTicket === "string" && record.speechTicket.length < 14000 ? {speechTicket:record.speechTicket} : {}) }]);
       if (record.handoff === "offer_contact" && isBrief(record.brief) && !contactDismissed && !leadSaved && !offerPresented.current) {
         offerPresented.current = true; setOfferReady(true);
       }
@@ -243,7 +250,16 @@ export function PortfolioConcierge({ locale }: { locale: Locale }) {
         <button type="button" aria-label={t.close} onClick={() => setOpen(false)} className={styles.iconButton}><X size={19}/></button></header>
       <div ref={scrollArea} onScroll={rememberReadingPosition} data-conversation-scroll aria-live="polite" aria-relevant="additions" className={styles.body}>
         {needsRegistration && snapshot && <div hidden={leadOpen || memoryOpen}><NoraWelcome locale={locale} csrfToken={snapshot.csrfToken} verificationToken={verificationToken} verificationRequired={!!snapshot.protection} onVerificationUsed={() => {setVerificationToken("");setVerificationAttempt(value=>value+1);}} onRegistered={async () => {const updated=await visitor({action:"bootstrap"},false);if(!updated.profile?.hasWhatsApp)throw new Error("registration pending");setMessages([]);setDraft("");}}/></div>}
-        <div hidden={leadOpen || memoryOpen || needsRegistration}><p className={styles.welcome}>{snapshot?.profile?.name ? (locale === "pt" ? `Oi, ${snapshot.profile.name.split(/\s+/)[0]}! Eu sou Nora. Você pode me testar ou conversar sobre um assistente para seu site, app ou rotina. O que gostaria de explorar?` : `Hi, ${snapshot.profile.name.split(/\s+/)[0]}! I'm Nora. You can try me out or explore an assistant for your website, app or routine. What would you like to explore?`) : t.intro}</p><div className={styles.messages}>{messages.map((message, index) => message.role === "assistant" ? <div key={`${index}-${message.role}`} data-message-role={message.role} className={`${styles.message} ${styles.assistant}`}><ReplyContent content={message.content}/></div> : <p key={`${index}-${message.role}`} data-message-role={message.role} className={`${styles.message} ${message.role === "user" ? styles.user : styles.assistant}`}>{message.content}</p>)}</div>
+        <div hidden={leadOpen || memoryOpen || needsRegistration}><p className={styles.welcome}>{snapshot?.profile?.name ? (locale === "pt" ? `Oi, ${snapshot.profile.name.split(/\s+/)[0]}! Eu sou Nora. Você pode me testar ou conversar sobre um assistente para seu site, app ou rotina. O que gostaria de explorar?` : `Hi, ${snapshot.profile.name.split(/\s+/)[0]}! I'm Nora. You can try me out or explore an assistant for your website, app or routine. What would you like to explore?`) : t.intro}</p><div className={styles.messages}>{messages.map((message, index) => {
+          const ticket = message.speechTicket;
+          const active = !!ticket && speechState.ticket === ticket && (speechState.status === "playing" || speechState.status === "loading");
+          const unavailable = !!ticket && speechState.ticket === ticket && speechState.status === "error" && speechState.unavailable;
+          return <div key={`${index}-${message.role}`} data-message-role={message.role} className={`${styles.message} ${message.role === "user" ? styles.user : styles.assistant}`}>{message.role === "assistant" ? <ReplyContent content={message.content}/> : <p className={styles.messageText}>{message.content}</p>}
+            {locale === "en" && ticket && <button type="button" className={styles.voiceButton} data-cta="nora-listen" disabled={loading || unavailable || !snapshot} aria-label={active ? "Stop Nora's voice" : "Listen to Nora's response"} onClick={() => {if(active) speechPlayer.current?.stop();else if(snapshot) void speechPlayer.current?.listen(ticket,snapshot.csrfToken);}}>{active ? <Square size={13} aria-hidden="true"/> : <Volume2 size={15} aria-hidden="true"/>}{active ? (speechState.status === "loading" ? "Preparing audio · Stop" : "Stop") : unavailable ? "Audio unavailable" : "Listen"}</button>}
+            {ticket && speechState.ticket === ticket && speechState.status === "error" && <small role="status" className={styles.voiceStatus}>{speechState.unavailable ? "Audio couldn't be prepared. You can keep chatting by text." : speechState.reason === "busy" ? "Nora's voice is busy. Try Listen again in a moment." : "Your browser paused playback. Tap Listen to play the prepared audio."}</small>}
+          </div>;
+        })}</div>
+          {locale === "en" && messages.some(message=>message.speechTicket) && <p className={styles.voiceNote}>Voice is optional. Pressing Listen sends that response to Deepgram to generate audio.</p>}
           {!loading && !leadSaved && !contactDismissed && offerReady && <div data-contact-offer className={styles.contactOffer}><p>{t.contactOffer}</p><small>{locale === "pt" ? "Leve o resumo do que você contou, com suas necessidades e restrições. Você revisa e autoriza antes de enviar." : "Bring the summary of your needs and constraints. You review and approve it before sending."}</small><div><button type="button" data-cta="contact-offer-accept" onClick={openLeadForm}>{t.human}<ArrowUpRight size={14} aria-hidden="true"/></button><button type="button" data-cta="contact-offer-dismiss" onClick={() => setContactDismissed(true)}>{t.contactDecline}</button></div></div>}
           {loading && <p className={styles.loading} role="status"><span className={styles.dots} aria-hidden="true"><i/><i/><i/></span>{t.loading}</p>}
           {failed && <div role="alert" className={styles.error}><p>{failureMessage}</p>{errorKind !== "rate_limited" && <button type="button" disabled={loading} className={styles.retry} onClick={() => void requestReply(messages)}>{t.retry}</button>}</div>}

@@ -12,6 +12,8 @@ type PublicSnapshot = {
   width: number;
   height: number;
   kind?: "composition";
+  /** Landscape crop used only in the small preview row; the viewer keeps the full snapshot. */
+  thumb?: string;
 };
 
 type Props = {
@@ -104,7 +106,7 @@ export function ProductShowcaseMedia({ slug, title, images, tagline, accent, loc
           {images.map((image, index) => (
             <button type="button" key={image.src} className={styles.preview} aria-pressed={index === selected}
               onClick={() => setSelected(index)}>
-              <Image src={image.src} alt="" width={image.width} height={image.height} sizes="112px" className={styles.previewImage} />
+              <Image src={image.thumb ?? image.src} alt="" width={image.thumb ? 160 : image.width} height={image.thumb ? 100 : image.height} sizes="112px" className={styles.previewImage} />
               <span>{image.label}</span>
             </button>
           ))}

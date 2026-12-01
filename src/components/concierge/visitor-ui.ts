@@ -14,7 +14,8 @@ export function visitorTurnsRemaining(snapshot: Pick<VisitorSnapshot, "quota"> |
 }
 
 export function visitorRequestPayload(locale: "pt" | "en", messages: readonly ConversationEntry[], briefContext?: Record<string, string>) {
-  const payload = { locale, messages: visitorHistoryWindow(messages), ...(briefContext ? { briefContext } : {}) };
+  // Playback tickets are UI state, never part of the model's conversation history.
+  const payload = { locale, messages: visitorHistoryWindow(messages.map(({role, content}) => ({role, content}))), ...(briefContext ? { briefContext } : {}) };
   const size = () => new TextEncoder().encode(JSON.stringify(payload)).byteLength;
   while (payload.messages.length > 1 && size() > 16_000) payload.messages.splice(0, 2);
   // Preserve the latest visitor message even with a pathological prior brief.

@@ -12,6 +12,7 @@ import { ProtectionError, verifyNoraProtection, rateNoraVerification } from "./p
 import type { MemoryProject } from "./visitor-contract";
 import { recordNoraConversation } from "../leads/leads";
 import { containsRecoveryCode } from "./recovery-code";
+import { issueSpeechTicket } from "./speech";
 
 export type ConciergeLocale = "pt" | "en";
 export type Message = { role: "user" | "assistant"; content: string };
@@ -293,7 +294,8 @@ export async function processConciergeRequest(request: Request, options: { env?:
     // summary. The UI has a bounded, visitor-source-only handoff supplement.
     await captureExplicitFacts(request, env, visitor.project?.id, input.messages.at(-1)!.content, visitor.version, options.now).catch(() => undefined);
     if (visitor.snapshot.profile?.leadId) await recordNoraConversation(request, {leadId:visitor.snapshot.profile.leadId,reply:envelope.reply,lastUser:input.messages.at(-1)!.content,...(envelope.brief ? {brief:envelope.brief} : {})},env,options.now).catch(() => {console.warn("nora_brief_persistence_failed");});
-    return { content: envelope.reply, ...(envelope.brief ? { brief: envelope.brief } : {}), ...(envelope.handoff ? { handoff: envelope.handoff } : {}) };
+    const speechTicket = issueSpeechTicket(request, input.locale, envelope.reply, env, options.now);
+    return { content: envelope.reply, ...(envelope.brief ? { brief: envelope.brief } : {}), ...(envelope.handoff ? { handoff: envelope.handoff } : {}), ...(speechTicket ? { speechTicket } : {}) };
   } finally { await release(); }
 }
 

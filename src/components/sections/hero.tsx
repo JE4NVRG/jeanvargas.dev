@@ -2,14 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowDown, ArrowUpRight, MessageCircle, Sparkles } from "lucide-react";
-import { StudioAmbientMedia } from "@/components/ui/studio-hero-media";
+import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
 import { useStudioMotionPreferences } from "@/components/ui/studio-motion-provider";
 import { shouldLoadStudioMedia } from "@/lib/studio-motion-policy";
 import { btnPrimary, btnSecondary } from "@/components/ui/button-classes";
 import { getProductPresentation } from "@/data/product-presentation";
-import { FLAGSHIP_SLUGS } from "@/data/flagships";
-import { projects } from "@/data/projects";
 import { useTranslation } from "@/i18n";
 import { COMPANY } from "@/data/company";
 import { contactEmailHref } from "@/lib/contact-email";
@@ -25,6 +22,12 @@ function subscribeSceneViewport(callback: () => void) {
 function sceneViewportSnapshot() { return window.matchMedia(sceneQuery).matches; }
 function staticSceneSnapshot() { return false; }
 
+const HERO_FILM = {
+  webm: "/media/je4ndev/hero/hero-idea-to-product-1080p.webm",
+  mp4: "/media/je4ndev/hero/hero-idea-to-product-1080p.mp4",
+  poster: "/media/je4ndev/hero/hero-idea-to-product-poster.avif",
+};
+
 export function Hero() {
   const { t, locale } = useTranslation();
   const root = useRef<HTMLElement>(null);
@@ -32,106 +35,134 @@ export function Hero() {
   const profile = useStudioMotionPreferences();
   const wideScene = useSyncExternalStore(subscribeSceneViewport, sceneViewportSnapshot, staticSceneSnapshot);
   const immersive = wideScene && shouldLoadStudioMedia(profile);
-  const [need, setNeed] = useState<number | null>(null);
+  // The film is a 30% blurred backdrop; it only enters after the page is idle.
+  const [filmReady, setFilmReady] = useState(false);
   const pt = locale === "pt";
-  const needs = pt
-    ? [
-      { title: "Um site", detail: "Uma presença digital à altura do seu trabalho.", message: "Quero criar um site para apresentar meu trabalho. Minha ideia é: " },
-      { title: "Um sistema", detail: "Sua ideia vira uma ferramenta que funciona.", message: "Quero construir um sistema ou produto digital. Minha ideia é: " },
-      { title: "Um assistente de IA", detail: "Contexto e ferramentas para a sua rotina.", message: "Quero um assistente de IA personalizado para minha rotina. Minha necessidade é: " },
-    ]
-    : [
-      { title: "A website", detail: "A digital presence that reflects your work.", message: "I want a website to present my work. My idea is: " },
-      { title: "A system", detail: "Your idea becomes a tool that works.", message: "I want to build a system or digital product. My idea is: " },
-      { title: "An AI assistant", detail: "Context and tools for your everyday life.", message: "I want a custom AI assistant for my routine. What I need is: " },
-    ];
-  const message = (pt ? "Olá! " : "Hi! ") + (need === null
-    ? (pt ? "Quero conversar sobre um projeto. Minha necessidade é: " : "I would like to discuss a project. What I need is: ")
-    : needs[need].message);
+
+  // Presentation data can be unavailable in focused fixtures; the hero must still render.
+  const presentation = (slug: "mepmail" | "urlpivot" | "fullcommerce360") => {
+    try { return getProductPresentation(slug, locale); } catch { return undefined; }
+  };
+  const mepmailImage = presentation("mepmail")?.images?.[0];
+  const urlpivotImage = presentation("urlpivot")?.images?.[0];
+  const fullcommerceImage = presentation("fullcommerce360")?.images?.[0];
+
+  const message = pt
+    ? "Olá! Quero conversar sobre um projeto. Minha necessidade é: "
+    : "Hi! I would like to discuss a project. What I need is: ";
+
+  const copy = pt
+    ? {
+      eyebrow: "Da ideia ao produto real",
+      lead: "Sites, sistemas e assistentes de IA para pessoas e negócios. Do primeiro escopo ao lançamento, com engenharia no mesmo time.",
+      proof: "MepMail, URLPivot, FullCommerce360 e ArchScene estão publicados. As telas desta página são capturas reais dos produtos.",
+      cue: "Role para ver o produto",
+      chapters: ["01 Ideia", "02 Experiência", "03 Produto"],
+      channel: "Da ideia ao produto real",
+      wireframeLabel: "Escopo · wireframe",
+      wireframeSubject: "Assunto",
+      wireframeSentence: "Preciso enviar do meu domínio, com log de entrega.",
+      wireframeFields: ["Domínio / verificado", "API / 1 chave", "Log / entrega"],
+      wireframeState: "Primeira versão",
+      wireframeNote: "Revisável, não final",
+      behind: "Atrás, o estado final da mesma moldura",
+      captionNumber: ["01", "02", "03"],
+      captionNames: ["MepMail · e-mail transacional", "URLPivot · links e QR estáveis", "FullCommerce360 · operação"],
+      footer: "Design, engenharia e IA. Do seu jeito.",
+      footerSide: "Brasil · remoto · PT / EN",
+      screensLabel: "Telas reais dos produtos publicados",
+    }
+    : {
+      eyebrow: "From idea to real product",
+      lead: "Websites, systems and AI assistants for people and businesses. From the first scope to launch, with engineering on the same team.",
+      proof: "MepMail, URLPivot, FullCommerce360 and ArchScene are live. The screens on this page are real captures of the products.",
+      cue: "Scroll to see the product",
+      chapters: ["01 Idea", "02 Experience", "03 Product"],
+      channel: "From idea to real product",
+      wireframeLabel: "Scope · wireframe",
+      wireframeSubject: "Subject",
+      wireframeSentence: "I need to send from my own domain, with delivery logs.",
+      wireframeFields: ["Domain / verified", "API / 1 key", "Log / delivery"],
+      wireframeState: "First version",
+      wireframeNote: "Reviewable, not final",
+      behind: "Behind it, the same frame at its final state",
+      captionNumber: ["01", "02", "03"],
+      captionNames: ["MepMail · transactional email", "URLPivot · stable links and QR", "FullCommerce360 · operations"],
+      footer: "Design, engineering and AI. Built your way.",
+      footerSide: "Brazil · remote · EN / PT",
+      screensLabel: "Real screens of the published products",
+    };
+
+  useEffect(() => {
+    if (!immersive) return;
+    let cancelled = false;
+    const start = () => { if (!cancelled) setFilmReady(true); };
+    const whenIdle = () => {
+      if (document.readyState === "complete") {
+        if (typeof requestIdleCallback === "function") requestIdleCallback(start, { timeout: 1500 });
+        else window.setTimeout(start, 1200);
+      } else {
+        window.addEventListener("load", () => {
+          if (typeof requestIdleCallback === "function") requestIdleCallback(start, { timeout: 1500 });
+          else window.setTimeout(start, 1200);
+        }, { once: true });
+      }
+    };
+    whenIdle();
+    return () => { cancelled = true; };
+  }, [immersive]);
 
   useEffect(() => {
     const element = root.current;
     const surface = stage.current;
     if (!element || !surface || !immersive) return;
     let live = true;
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    let lightX = 50;
-    let lightY = 65;
     let revert = () => {};
-    const applyPointer = () => {
-      frame = 0;
-      surface.style.setProperty("--tilt-x", (-y * 10).toFixed(2) + "deg");
-      surface.style.setProperty("--tilt-y", (x * 14).toFixed(2) + "deg");
-      surface.style.setProperty("--light-x", lightX.toFixed(2) + "%");
-      surface.style.setProperty("--light-y", lightY.toFixed(2) + "%");
-      surface.style.setProperty("--scene-x", (x * 6).toFixed(2) + "px");
-      surface.style.setProperty("--scene-y", (y * 4).toFixed(2) + "px");
-    };
-    const pointer = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const rect = surface.getBoundingClientRect();
-      x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
-      y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
-      lightX = (x + 1) * 50;
-      lightY = (y + 1) * 50;
-      surface.dataset.pointer = "active";
-      if (!frame) frame = requestAnimationFrame(applyPointer);
-    };
-    const resetPointer = () => {
-      x = 0; y = 0; lightX = 50; lightY = 65;
-      delete surface.dataset.pointer;
-      if (!frame) frame = requestAnimationFrame(applyPointer);
-    };
-    surface.addEventListener("pointermove", pointer, { passive: true });
-    surface.addEventListener("pointerleave", resetPointer);
+    const chapters = Array.from(surface.querySelectorAll<HTMLElement>("[data-hero-chapter]"));
 
     void import("@/lib/gsap").then(({ gsap, ScrollTrigger }) => {
       if (!live) return;
       element.dataset.motion = "on";
       element.dataset.chapter = "1";
       const context = gsap.context(() => {
-        const opening = surface.querySelector("[data-hero-opening]");
-        const nodes = surface.querySelector("[data-hero-needs]");
-        const field = surface.querySelector("[data-hero-field]");
-        const chapter = surface.querySelector("[data-hero-chapter]");
-        const proof = surface.querySelector("[data-hero-proof]");
-        const artwork = surface.querySelector("[data-studio-parallax]");
-        const cards = surface.querySelectorAll("[data-hero-card]");
-        gsap.set([chapter, proof], { autoAlpha: 0 });
-        gsap.from(opening, { y: 22, duration: 0.9, ease: "power3.out" });
-        let currentChapter = 1;
+        const wireframe = surface.querySelector("[data-hero-wireframe]");
+        const mainShot = surface.querySelector("[data-hero-shot]");
+        const mainFrame = surface.querySelector("[data-hero-frame-main]");
+        const second = surface.querySelector("[data-hero-frame-second]");
+        const third = surface.querySelector("[data-hero-frame-third]");
+        const lines = surface.querySelectorAll("[data-hero-line]");
+        const enter = surface.querySelectorAll("[data-hero-enter]");
+
+        // Entrance: only after GSAP is on, so SSR and reduced motion keep the final state.
+        gsap.from(lines, { y: 18, autoAlpha: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 });
+        gsap.from(enter, { y: 12, autoAlpha: 0, duration: 0.7, ease: "power3.out", delay: 0.12, stagger: 0.06 });
+        gsap.set([wireframe, second, third], { autoAlpha: 1 });
+        gsap.set(mainShot, { opacity: 0.4, scale: 1.03 });
+
+        let current = 1;
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: element, start: "top top", end: "bottom bottom", scrub: 0.75,
             invalidateOnRefresh: true,
             onUpdate: ({ progress }) => {
-              const next = progress < 0.3 ? 1 : progress < 0.66 ? 2 : 3;
-              if (next !== currentChapter) {
-                currentChapter = next;
+              const next = progress < 0.35 ? 1 : progress < 0.6 ? 2 : 3;
+              if (next !== current) {
+                current = next;
                 element.dataset.chapter = String(next);
-                const active = document.activeElement;
-                const outgoing = next === 1 ? [chapter, proof] : next === 2 ? [opening, nodes, proof] : [opening, nodes, chapter];
-                if (active instanceof HTMLElement && outgoing.some(panel => panel?.contains(active))) {
-                  surface.focus({ preventScroll: true });
-                }
+                chapters.forEach((node, index) => { node.dataset.active = index + 1 === next ? "true" : "false"; });
               }
             },
           },
         });
         timeline
-          .to(opening, { autoAlpha: 0, y: -65, duration: 0.23 }, 0.08)
-          .to([nodes, field], { autoAlpha: 0, duration: 0.2 }, 0.1)
-          .fromTo(chapter, { y: 70 }, { autoAlpha: 1, y: 0, duration: 0.22 }, 0.27)
-          .to(artwork, { scale: 1.12, yPercent: -5, duration: 0.5 }, 0.12)
-          .to(chapter, { autoAlpha: 0, y: -50, duration: 0.17 }, 0.54)
-          .fromTo(proof, { y: 75 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.63)
-          .from(cards, { y: 100, rotationY: -16, duration: 0.2, stagger: 0.035 }, 0.65)
-          .to(artwork, { scale: 1, yPercent: 0, duration: 0.2 }, 0.8);
-        // Hold the final product composition before leaving the sticky scene.
-        timeline.to({}, { duration: 0.12 }, 0.88);
+          .to(wireframe, { y: -48, rotate: 0, autoAlpha: 0, duration: 0.35 }, 0)
+          .to(mainShot, { opacity: 1, scale: 1, duration: 0.35 }, 0)
+          .to(mainFrame, { scale: 0.94, xPercent: 1.5, yPercent: -4, duration: 0.2 }, 0.35)
+          .fromTo(second, { y: 80, rotate: 3, autoAlpha: 0 }, { y: 0, rotate: 1.4, autoAlpha: 1, duration: 0.22 }, 0.50)
+          .fromTo(third, { y: 80, rotate: 3, autoAlpha: 0 }, { y: 0, rotate: 1.4, autoAlpha: 1, duration: 0.22 }, 0.56)
+          // Hold 0.72 -> 1: the frame the visitor reads.
+          .to({}, { duration: 0.28 }, 0.72);
       }, element);
       revert = () => context.revert();
       ScrollTrigger.refresh();
@@ -142,16 +173,7 @@ export function Hero() {
 
     return () => {
       live = false;
-      const active = document.activeElement;
-      if (active instanceof HTMLElement && Array.from(surface.querySelectorAll("[data-hero-chapter], [data-hero-proof]")).some(panel => panel.contains(active))) {
-        surface.focus({ preventScroll: true });
-      }
       revert();
-      cancelAnimationFrame(frame);
-      surface.removeEventListener("pointermove", pointer);
-      surface.removeEventListener("pointerleave", resetPointer);
-      ["--tilt-x", "--tilt-y", "--light-x", "--light-y", "--scene-x", "--scene-y"].forEach(key => surface.style.removeProperty(key));
-      delete surface.dataset.pointer;
       delete element.dataset.motion;
       delete element.dataset.chapter;
     };
@@ -159,81 +181,121 @@ export function Hero() {
 
   return (
     <section ref={root} className={styles.hero} aria-labelledby="hero-heading">
-      {/* The poster is the largest paint on mobile; fetch it before the <img> is parsed. */}
-      <link rel="preload" as="image" href="/media/je4ndev/idea-space-v2.webp" fetchPriority="high" />
-      <div ref={stage} className={styles.stage} tabIndex={-1} aria-label={pt ? "Sua ideia, a experiência e os produtos" : "Your idea, the experience and the products"}>
-        <div className={styles.world}>
-          <StudioAmbientMedia locale={locale} poster="/media/je4ndev/idea-space-v2.webp"
-            videoSrc="/media/je4ndev/idea-space-v2.mp4" eager decorative allowMobilePlayback className={styles.scene} />
-          <div className={styles.shade} aria-hidden="true" />
+      {/* The MepMail screen is the largest paint; ask for it before the markup is parsed. */}
+      <link rel="preload" as="image" href="/media/je4ndev/hero/mepmail-hero-1200.avif" type="image/avif" fetchPriority="high" />
+      <div ref={stage} className={styles.stage}>
+        <div className={styles.grid} aria-hidden="true">
+          {Array.from({ length: 12 }).map((_, index) => <span key={index} />)}
         </div>
-        <div className={styles.pointerLight} aria-hidden="true" />
-        <div data-hero-opening className={styles.opening}>
-          <p className={styles.eyebrow}><span />JE4NDEV / {pt ? "Estúdio de produto digital" : "Remote studio · English & Portuguese"}</p>
-          <h1 id="hero-heading" className={styles.title}>{t.hero.title}{" "}<span>{t.hero.titleHighlight}</span></h1>
-          <p className={styles.description}>{t.hero.subtitle}</p>
-          <div className={styles.actions}>
-            <a href={pt ? COMPANY.whatsappUrl + "?text=" + encodeURIComponent(message) : contactEmailHref(locale)} target={pt ? "_blank" : undefined} rel={pt ? "noopener noreferrer" : undefined}
-              data-analytics-event="lead-cta-click" data-cta={pt ? "hero-whatsapp" : "hero-email"} data-offer="diagnosis-first-milestone" className={btnPrimary}>
+
+        {filmReady ? (
+          <div className={styles.filmLayer} aria-hidden="true">
+            <video className={styles.film} autoPlay muted loop playsInline preload="none" poster={HERO_FILM.poster} tabIndex={-1}>
+              <source src={HERO_FILM.webm} type="video/webm" />
+              <source src={HERO_FILM.mp4} type="video/mp4" />
+            </video>
+          </div>
+        ) : null}
+
+        <div className={styles.opening}>
+          <nav className={styles.chapters} aria-label={pt ? "Capítulos do hero" : "Hero chapters"}>
+            {copy.chapters.map((label, index) => (
+              <span key={label} data-hero-chapter data-active={index === 0 ? "true" : "false"}>{label}</span>
+            ))}
+          </nav>
+          <div data-hero-heading>
+            <p className={styles.eyebrow}><span aria-hidden="true" />{copy.eyebrow}</p>
+            <h1 id="hero-heading" className={styles.title}>
+              <span className={styles.line} data-hero-line>{t.hero.title}</span>
+              <span className={`${styles.line} ${styles.accent}`} data-hero-line>{t.hero.titleHighlight}</span>
+            </h1>
+          </div>
+          <p className={styles.lead} data-hero-enter>{copy.lead}</p>
+          <div className={styles.actions} data-hero-enter>
+            <a
+              href={pt ? COMPANY.whatsappUrl + "?text=" + encodeURIComponent(message) : contactEmailHref(locale)}
+              target={pt ? "_blank" : undefined}
+              rel={pt ? "noopener noreferrer" : undefined}
+              data-analytics-event="lead-cta-click"
+              data-cta={pt ? "hero-whatsapp" : "hero-email"}
+              data-offer="diagnosis-first-milestone"
+              className={btnPrimary}
+            >
               {t.hero.secondaryCta}<ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <a href="#work" data-analytics-event="portfolio-proof-cta" data-cta="hero-products" className={btnSecondary}>
               {t.hero.cta}<ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
-          <button type="button" data-cta="hero-nora-demo" onClick={() => window.dispatchEvent(new Event(ELOZI_OPEN_CHAT_EVENT))} className={styles.nora}>
-            <MessageCircle size={15} aria-hidden="true" />{eloziCopy(locale).launcher}
+          <p className={styles.proof} data-hero-enter>{copy.proof}</p>
+          <button
+            type="button"
+            data-cta="hero-nora-demo"
+            onClick={() => window.dispatchEvent(new Event(ELOZI_OPEN_CHAT_EVENT))}
+            className={styles.nora}
+            data-hero-enter
+          >
+            <MessageCircle size={14} aria-hidden="true" />{eloziCopy(locale).launcher}
           </button>
         </div>
-        <div data-hero-field className={styles.field} aria-hidden="true">
-          <svg viewBox="0 0 1000 400" fill="none">
-            <path d="M85 135 C285 70 355 360 510 225 S730 50 920 135" />
-            <path d="M250 325 C360 80 630 70 760 300" />
-            <ellipse cx="510" cy="225" rx="145" ry="80" />
-            <circle cx="510" cy="225" r="9" />
-            <circle cx="85" cy="135" r="4" /><circle cx="920" cy="135" r="4" /><circle cx="760" cy="300" r="4" />
-          </svg>
-        </div>
-        <div data-hero-needs className={styles.needs} aria-label={pt ? "O que você quer criar?" : "What would you like to create?"}>
-          {needs.map((option, index) => (
-            <button key={option.title} type="button" data-selected={need === index} aria-pressed={need === index}
-              onClick={() => setNeed(need === index ? null : index)} className={styles.need}>
-              <span className={styles.node} aria-hidden="true"><Sparkles size={12} /></span>
-              <span>{option.title}<small>{option.detail}</small></span>
-            </button>
-          ))}
-        </div>
-        <div data-hero-chapter className={styles.chapter}>
-          <p className={styles.eyebrow}>{pt ? "DA INTENÇÃO À EXPERIÊNCIA" : "FROM INTENT TO EXPERIENCE"}</p>
-          <h2>{pt ? "Pensado para você." : "Built around you."}<span>{pt ? "Construído para funcionar." : "Engineered to work."}</span></h2>
-          <p>{pt ? "Um site que apresenta seu trabalho. Um sistema que facilita seu dia. Um assistente que entende seu contexto." : "A website that presents your work. A system that makes your day easier. An assistant that understands your context."}</p>
-          <a href={pt ? COMPANY.whatsappUrl + "?text=" + encodeURIComponent(message) : contactEmailHref(locale)} target={pt ? "_blank" : undefined} rel={pt ? "noopener noreferrer" : undefined}
-            data-analytics-event="lead-cta-click" data-cta={pt ? "hero-story-whatsapp" : "hero-story-email"} data-offer="diagnosis-first-milestone" className={btnPrimary}>
-            {pt ? "Vamos construir sua ideia" : "Let's build your idea"}<ArrowUpRight size={16} aria-hidden="true" />
+
+        <div className={styles.collage} role="group" aria-label={copy.screensLabel}>
+          <a className={styles.frameMain} href="#project-mepmail" data-hero-frame-main>
+            <span className={styles.caption}><b>{copy.captionNumber[0]}</b>{copy.captionNames[0]}</span>
+            <span className={styles.shot} data-hero-shot>
+              {/* Plain <picture>: the optimizer round-trip cost ~200 ms of LCP on a local build. */}
+              {mepmailImage ? (
+                <picture>
+                  <source srcSet="/media/je4ndev/hero/mepmail-hero-1200.avif" type="image/avif" />
+                  <img src="/media/je4ndev/hero/mepmail-hero-1200.webp?v=2" alt={mepmailImage.alt} width={1200} height={825} fetchPriority="high" decoding="async" />
+                </picture>
+              ) : null}
+            </span>
+          </a>
+
+          <div className={styles.wireframe} aria-hidden="true" data-hero-wireframe>
+            <div className={styles.paperHead}>
+              <span>{copy.wireframeLabel}</span>
+              <span className={styles.dots}><i /><i /><i /></span>
+            </div>
+            <div className={styles.paperField}>
+              <span className={styles.paperLabel}>{copy.wireframeSubject}</span>
+              <p>{copy.wireframeSentence}<span className={styles.caret} /></p>
+            </div>
+            <div className={styles.paperRule} />
+            <div className={styles.paperRules}><span /><span /></div>
+            <div className={styles.paperGrid}>
+              {copy.wireframeFields.map(field => (
+                <div key={field}><span className={styles.paperLabel}>{field.split(" / ")[0]}</span><small>{field.split(" / ")[1]}</small></div>
+              ))}
+            </div>
+            <div className={styles.paperFoot}>
+              <span>{copy.wireframeState}</span>
+              <span>{copy.wireframeNote}</span>
+            </div>
+          </div>
+
+          <a className={styles.frameSecond} href="#project-urlpivot" data-hero-frame-second>
+            <span className={styles.caption}><b>{copy.captionNumber[1]}</b>{copy.captionNames[1]}</span>
+            <span className={styles.shot}>
+              {urlpivotImage ? <Image src={urlpivotImage.src} alt={urlpivotImage.alt} width={urlpivotImage.width} height={urlpivotImage.height} sizes="(min-width: 1024px) 420px, 320px" loading="lazy" /> : null}
+            </span>
+          </a>
+
+          <a className={styles.frameThird} href="#project-fullcommerce360" data-hero-frame-third>
+            <span className={styles.caption}><b>{copy.captionNumber[2]}</b>{copy.captionNames[2]}</span>
+            <span className={styles.shot}>
+              {fullcommerceImage ? <Image src={fullcommerceImage.src} alt={fullcommerceImage.alt} width={fullcommerceImage.width} height={fullcommerceImage.height} sizes="(min-width: 1024px) 300px, 320px" loading="lazy" /> : null}
+            </span>
           </a>
         </div>
-        <div data-hero-proof className={styles.proof}>
-          <p className={styles.eyebrow}>{pt ? "IDEIAS QUE JÁ GANHARAM FORMA" : "IDEAS WE HAVE BROUGHT TO LIFE"}</p>
-          <h2>{pt ? "Agora, imagine o seu." : "Now, imagine yours."}</h2>
-          <nav className={styles.cards} aria-label={pt ? "Explore nossos produtos" : "Explore our products"}>
-            {FLAGSHIP_SLUGS.map(slug => {
-              const project = projects.find(item => item.slug === slug);
-              const presentation = getProductPresentation(slug, locale);
-              const image = presentation.images[0];
-              if (!project || !image) return null;
-              return <a data-hero-card key={slug} href={"#project-" + slug} className={styles.card}>
-                <div className={styles.cardImage}><Image src={image.src} alt="" width={image.width} height={image.height} sizes="(min-width: 1024px) 22vw, 100vw" /></div>
-                <span>{project.title}<ArrowUpRight size={16} aria-hidden="true" /></span>
-                <small>{slug === "fullcommerce360" ? (pt ? "Interface real · dados de demonstração" : "Real interface · demonstration data") : presentation.tagline}</small>
-              </a>;
-            })}
-          </nav>
-          <a className={styles.proofLink} href="#work">{pt ? "Explore os produtos e suas histórias" : "Explore the products and their stories"}<ArrowDown size={16} aria-hidden="true" /></a>
-        </div>
+
         <div className={styles.footer}>
-          <p>{pt ? "Design, engenharia e IA. Do seu jeito." : "Design, engineering and AI. Built around you."}</p>
-          <div className={styles.chapters} aria-hidden="true"><span>01 / {pt ? "IDEIA" : "IDEA"}</span><span>02 / {pt ? "EXPERIÊNCIA" : "EXPERIENCE"}</span><span>03 / {pt ? "PRODUTOS" : "PRODUCTS"}</span></div>
-          <a href="#work">{pt ? "Role para descobrir" : "Scroll to discover"}<ArrowDown size={14} aria-hidden="true" /></a>
+          <div className={styles.footerLine}>
+            <p>{copy.footer}</p>
+            <p>{copy.footerSide}</p>
+          </div>
+          <a className={styles.cue} href="#work"><span className={styles.rule} aria-hidden="true" />{copy.cue}</a>
         </div>
       </div>
     </section>

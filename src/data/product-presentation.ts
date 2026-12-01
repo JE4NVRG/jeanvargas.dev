@@ -5,6 +5,8 @@ export interface ProductPresentationImage {
   width: number;
   height: number;
   kind?: "composition";
+  /** Landscape crop for the small preview row only; the viewer keeps the whole snapshot. */
+  thumb?: string;
 }
 
 export interface ProductPresentation {
@@ -31,8 +33,8 @@ export function getProductPresentation(slug: string, locale: "pt" | "en"): Produ
       tagline: pt ? "Dê forma visual às suas ideias de arquitetura." : "Give your architectural ideas a visual form.",
       images: [
         {src:`/projects/presentation/archscene-kitchen-cover-${locale}.webp`,width:1600,height:1000,kind:"composition",label:pt?"Do projeto ao render":"From project to render",alt:pt?"Composição ArchScene com o projeto técnico da cozinha integrada e o render real do mesmo ambiente, ambos completos e publicados na galeria do produto":"ArchScene composition showing the integrated kitchen's whole technical project and real matching render, both published in the product gallery"},
-        {src:"/projects/presentation/archscene-kitchen-render.webp",width:887,height:887,label:pt?"Render original completo":"Whole original render",alt:pt?"Render real completo da cozinha integrada, com materiais, marcenaria e iluminação, publicado pelo ArchScene":"Whole real integrated-kitchen render, with materials, cabinetry and lighting, published by ArchScene"},
-        {src:"/projects/presentation/archscene-kitchen-project.webp",width:887,height:887,label:pt?"Projeto técnico original":"Original technical project",alt:pt?"Export técnico completo do mesmo projeto de cozinha integrada apresentado na capa do ArchScene":"Whole technical export of the same integrated-kitchen project shown in the ArchScene cover"},
+        {src:"/projects/presentation/archscene-kitchen-render.webp",thumb:"/projects/presentation/archscene-kitchen-render-thumb.webp",width:887,height:887,label:pt?"Render original completo":"Whole original render",alt:pt?"Render real completo da cozinha integrada, com materiais, marcenaria e iluminação, publicado pelo ArchScene":"Whole real integrated-kitchen render, with materials, cabinetry and lighting, published by ArchScene"},
+        {src:"/projects/presentation/archscene-kitchen-project.webp",thumb:"/projects/presentation/archscene-kitchen-project-thumb.webp",width:887,height:887,label:pt?"Projeto técnico original":"Original technical project",alt:pt?"Export técnico completo do mesmo projeto de cozinha integrada apresentado na capa do ArchScene":"Whole technical export of the same integrated-kitchen project shown in the ArchScene cover"},
       ],
     },
     fullcommerce360: {
@@ -48,7 +50,7 @@ export function getProductPresentation(slug: string, locale: "pt" | "en"): Produ
       tagline: pt ? "Altere o destino. Preserve o link e o QR Code." : "Change the destination. Keep the link and QR code.",
       images: [
         {src:"/projects/presentation/urlpivot-public-product.webp",width:1600,height:1100,label:pt?"Links, QR Codes e Pages":"Links, QR Codes and Pages · PT snapshot",alt:pt?"Página pública atual do URLPivot com interfaces de Link, QR Code e Page, sem painel de cookies sobre o produto":"Current URLPivot public page with Link, QR Code and Page interfaces, with no cookie banner covering the product"},
-        {src:"/projects/presentation/urlpivot-official-page.webp",width:430,height:932,label:pt?"Page oficial da marca":"Official brand Page · PT snapshot",alt:pt?"Page oficial real do URLPivot com identidade própria e links públicos da marca, não um exemplo fictício":"Real official URLPivot Page with its own identity and public brand links, not a fictional example"},
+        {src:"/projects/presentation/urlpivot-official-page.webp",thumb:"/projects/presentation/urlpivot-official-page-thumb.webp",width:430,height:932,label:pt?"Page oficial da marca":"Official brand Page · PT snapshot",alt:pt?"Page oficial real do URLPivot com identidade própria e links públicos da marca, não um exemplo fictício":"Real official URLPivot Page with its own identity and public brand links, not a fictional example"},
       ],
     },
   };

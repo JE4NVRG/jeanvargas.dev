@@ -148,3 +148,6 @@ storageState.json
 /playwright-report/
 /test-results/
 /qa-artifacts/
+
+__pycache__/
+*.pyc

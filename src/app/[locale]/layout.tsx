@@ -176,7 +176,18 @@ function buildStructuredData(locale: Locale) {
         })),
       },
       sameAs: ["https://www.linkedin.com/in/je4ndev/"],
+      founder: { "@id": `${SITE_URL}/#jean` },
       areaServed: ["BR", "Worldwide"],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": `${SITE_URL}/#jean`,
+      name: "Jean Carlos Vargas",
+      jobTitle: isEn ? "Founder and product engineer" : "Fundador e engenheiro de produto",
+      url: `${SITE_URL}/${locale}`,
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+      sameAs: ["https://www.linkedin.com/in/je4ndev/", "https://github.com/JE4NVRG"],
     },
     {
       "@context": "https://schema.org",

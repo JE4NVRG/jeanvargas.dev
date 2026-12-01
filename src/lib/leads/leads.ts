@@ -10,7 +10,7 @@ import { containsRecoveryCode } from "../concierge/recovery-code";
 import { ProtectionError, verifyNoraProtection, rateNoraVerification } from "../concierge/protection";
 import { leadReference } from "./reference";
 type LeadConversation = { updatedAt: string; summary: string; brief?: ConversationBrief; nextStep: string; stage: SheetLeadPayload["stage"]; memoryEnabled: boolean; sheets: "pending" | "synced"; nextSyncAt?: string };
-type LeadRecord = LeadInput & { sourceContactLeadId?: string; leadId: string; clientKey: string; createdAt: string; notification: "pending" | "sent" | "ambiguous"; nextAttemptAt?: string; delivery?: { messageId: number; chatId: string }; conversation?: LeadConversation };
+type LeadRecord = LeadInput & { sourceContactLeadId?: string; leadId: string; clientKey: string; createdAt: string; notification: "pending" | "sent" | "ambiguous"; nextAttemptAt?: string; delivery?: { messageId: number; chatId: string }; emailNotification?: "pending" | "sent" | "failed"; emailAttempts?: number; emailNextAttemptAt?: string; emailSentAt?: string; emailMessageId?: string; conversation?: LeadConversation };
 type State = { day: string; total: number; demoTotal?: number; clients: Record<string, number>; leads: Record<string, LeadRecord> };
 export class LeadError extends Error { constructor(public status: number, public code: string) { super(code); } }
 const MAX_BODY = 8192, CLIENT_LIMIT = 5, GLOBAL_LIMIT = 50, LOCK_MS = 5000;
@@ -42,7 +42,7 @@ export function validateLead(value: unknown): LeadInput {
 }
 function safeState(v: unknown): v is State {
   if (!v || typeof v !== "object") return false; const s = v as State;
-  return (s.demoTotal === undefined || (Number.isSafeInteger(s.demoTotal) && s.demoTotal >= 0 && s.demoTotal <= 3000)) && /^\d{4}-\d\d-\d\d$/.test(s.day) && Number.isSafeInteger(s.total) && s.total >= 0 && !!s.clients && !!s.leads && typeof s.clients === "object" && !Array.isArray(s.clients) && typeof s.leads === "object" && !Array.isArray(s.leads) && Object.keys(s.leads).length <= 10000 && Object.values(s.clients).every(n => Number.isSafeInteger(n) && n >= 0 && n <= CLIENT_LIMIT) && Object.entries(s.leads).every(([id, r]) => !!r && typeof r === "object" && id === r.requestId && validConversation(r.conversation) && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(r.requestId) && /^[0-9a-f-]{36}$/i.test(r.leadId) && /^[a-f0-9]{64}$/.test(r.clientKey) && typeof r.createdAt === "string" && Number.isFinite(Date.parse(r.createdAt)) && typeof r.contact === "string" && ["pending", "sent", "ambiguous"].includes(r.notification) && (!r.nextAttemptAt || Number.isFinite(Date.parse(r.nextAttemptAt))) && (!r.delivery || (Number.isSafeInteger(r.delivery.messageId) && r.delivery.messageId > 0 && typeof r.delivery.chatId === "string" && /^-?\d+$/.test(r.delivery.chatId))));
+  return (s.demoTotal === undefined || (Number.isSafeInteger(s.demoTotal) && s.demoTotal >= 0 && s.demoTotal <= 3000)) && /^\d{4}-\d\d-\d\d$/.test(s.day) && Number.isSafeInteger(s.total) && s.total >= 0 && !!s.clients && !!s.leads && typeof s.clients === "object" && !Array.isArray(s.clients) && typeof s.leads === "object" && !Array.isArray(s.leads) && Object.keys(s.leads).length <= 10000 && Object.values(s.clients).every(n => Number.isSafeInteger(n) && n >= 0 && n <= CLIENT_LIMIT) && Object.entries(s.leads).every(([id, r]) => !!r && typeof r === "object" && id === r.requestId && validConversation(r.conversation) && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(r.requestId) && /^[0-9a-f-]{36}$/i.test(r.leadId) && /^[a-f0-9]{64}$/.test(r.clientKey) && typeof r.createdAt === "string" && Number.isFinite(Date.parse(r.createdAt)) && typeof r.contact === "string" && ["pending", "sent", "ambiguous"].includes(r.notification) && (!r.nextAttemptAt || Number.isFinite(Date.parse(r.nextAttemptAt))) && (!r.delivery || (Number.isSafeInteger(r.delivery.messageId) && r.delivery.messageId > 0 && typeof r.delivery.chatId === "string" && /^-?\d+$/.test(r.delivery.chatId))) && (r.emailNotification === undefined || ["pending", "sent", "failed"].includes(r.emailNotification)) && (r.emailAttempts === undefined || (Number.isSafeInteger(r.emailAttempts) && r.emailAttempts >= 0 && r.emailAttempts <= 10)) && (!r.emailNextAttemptAt || Number.isFinite(Date.parse(r.emailNextAttemptAt))) && (!r.emailSentAt || Number.isFinite(Date.parse(r.emailSentAt))));
 }
 async function withLock<T>(dir: string, fn: () => Promise<T>, lockName = "leads.lock"): Promise<T> {
   const lock = path.join(dir, lockName); let handle: Awaited<ReturnType<typeof open>> | undefined; const until = Date.now() + LOCK_MS;
@@ -279,4 +279,198 @@ export async function prunePortfolioLeads(options: { env?: NodeJS.ProcessEnv; no
     if (removed.length) await saveState(cfg.file, state);
     return { removed: removed.length, cutoff: new Date(cutoff).toISOString() };
   });
+}
+
+/* ------------------------------------------------------------------ *
+ * Notificação por e-mail (MepMail, compatível com a API da Resend)
+ * ------------------------------------------------------------------ */
+
+const EMAIL_MAX_ATTEMPTS = 4;
+const EMAIL_TIMEOUT_MS = 5000;
+const DEFAULT_NOTIFY_FROM = "JE4NDEV <jean@je4ndev.com>";
+const DEFAULT_NOTIFY_TO = "jean@je4ndev.com";
+
+type EmailConfig = { endpoint: string; key: string; from: string; to: string };
+
+/** Missing mail configuration is not an error: the lead is already saved and the queue waits. */
+function emailConfig(env: NodeJS.ProcessEnv): EmailConfig | undefined {
+  const raw = env.MEPMAIL_API_URL?.trim(), key = env.MEPMAIL_API_KEY?.trim();
+  if (!raw || !key) return undefined;
+  let base: URL;
+  try { base = new URL(raw); } catch { return undefined; }
+  const local = base.hostname === "localhost" || base.hostname === "127.0.0.1";
+  if (base.protocol !== "https:" && !local) return undefined;
+  const endpoint = /\/emails\/?$/.test(base.pathname) ? base.toString() : new URL("emails", base.href.endsWith("/") ? base.href : base.href + "/").toString();
+  const to = env.LEAD_NOTIFY_TO?.trim() || DEFAULT_NOTIFY_TO;
+  const from = env.LEAD_NOTIFY_FROM?.trim() || DEFAULT_NOTIFY_FROM;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to) || !from) return undefined;
+  return { endpoint, key, from, to };
+}
+
+function channelLabel(type: LeadInput["contactType"], pt = true) {
+  if (type === "email") return pt ? "E-mail" : "Email";
+  return "WhatsApp";
+}
+
+function leadEmailMessage(lead: LeadRecord) {
+  const contato = lead.contactType === "email" ? lead.contact : lead.contact;
+  const alternate = lead.contactType === "email" ? "whatsapp" : "email";
+  const subject = `Novo lead · ${lead.name} · ${channelLabel(lead.contactType)}`;
+  const lines = [
+    "Novo lead no site JE4NDEV.",
+    "",
+    `Nome: ${lead.name}`,
+    `Canal: ${channelLabel(lead.contactType)}`,
+    `Contato: ${contato}`,
+    ...(lead.alternateContact ? [`Contato alternativo (${alternate}): ${lead.alternateContact}`] : []),
+    "",
+    "Resumo:",
+    lead.summary,
+    "",
+    `Página de origem: https://je4ndev.com${lead.sourcePath}`,
+    `Idioma: ${lead.locale}`,
+    `Data: ${lead.createdAt}`,
+    `UUID: ${lead.leadId}`,
+    "",
+    "Responda por e-mail para falar com a pessoa; o Reply-To aponta para o contato quando ele é e-mail.",
+  ];
+  const replyTo = lead.contactType === "email" ? lead.contact : lead.alternateContact;
+  return { subject, text: lines.join("\n"), replyTo: replyTo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo) ? replyTo : undefined };
+}
+
+/**
+ * Durable e-mail outbox. Holds the lead lock across the send so two workers cannot
+ * mail the same lead; the Idempotency-Key is the lead id, so a retry after a network
+ * failure is deduplicated by MepMail instead of sending twice.
+ */
+export async function dispatchLeadEmailNotification(options: { env?: NodeJS.ProcessEnv; fetcher?: typeof fetch; now?: Date } = {}) {
+  const env = options.env ?? process.env;
+  const mail = emailConfig(env);
+  if (!mail) return { outcome: "unconfigured" as const };
+  const cfg = await prepare(env), now = options.now ?? new Date();
+  return withLock(cfg.dir, async () => {
+    const state = await loadState(cfg.file, "0000-00-00");
+    const pending = Object.values(state.leads)
+      .filter(lead => lead.emailNotification !== "sent" && (lead.emailAttempts ?? 0) < EMAIL_MAX_ATTEMPTS)
+      .filter(lead => !lead.emailNextAttemptAt || Date.parse(lead.emailNextAttemptAt) <= now.getTime())
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
+    if (!pending) return { outcome: "empty" as const };
+
+    const attempt = (pending.emailAttempts ?? 0) + 1;
+    pending.emailAttempts = attempt;
+    pending.emailNotification = "pending";
+    delete pending.emailNextAttemptAt;
+    await saveState(cfg.file, state);
+
+    const { subject, text, replyTo } = leadEmailMessage(pending);
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), EMAIL_TIMEOUT_MS);
+    let sent = false, messageId: string | undefined;
+    try {
+      const response = await (options.fetcher ?? fetch)(mail.endpoint, {
+        method: "POST",
+        redirect: "error",
+        signal: controller.signal,
+        headers: { "content-type": "application/json", authorization: `Bearer ${mail.key}`, "idempotency-key": pending.leadId },
+        body: JSON.stringify({ from: mail.from, to: [mail.to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      });
+      sent = response.ok;
+      if (sent) {
+        const payload = await response.json().catch(() => undefined) as { id?: unknown } | undefined;
+        messageId = typeof payload?.id === "string" && payload.id.length <= 120 ? payload.id : undefined;
+      }
+    } catch { /* Timeout or transport error: the queued retry reuses the same Idempotency-Key. */ }
+    finally { clearTimeout(timer); }
+
+    await withLock(cfg.dir, async () => {
+      const fresh = await loadState(cfg.file, "0000-00-00"), current = fresh.leads[pending.requestId];
+      if (!current || current.leadId !== pending.leadId) return;
+      if (sent) {
+        current.emailNotification = "sent";
+        current.emailSentAt = now.toISOString();
+        if (messageId) current.emailMessageId = messageId;
+        delete current.emailNextAttemptAt;
+      } else {
+        current.emailNotification = "failed";
+        if ((current.emailAttempts ?? 0) >= EMAIL_MAX_ATTEMPTS) delete current.emailNextAttemptAt;
+        else current.emailNextAttemptAt = new Date(now.getTime() + Math.min(3600_000, 60_000 * 2 ** ((current.emailAttempts ?? 1) - 1))).toISOString();
+      }
+      await saveState(cfg.file, fresh);
+    });
+    return { outcome: sent ? "sent" as const : "failed" as const, leadId: pending.leadId, attempt };
+  }, "lead-email.lock");
+}
+
+/**
+ * Drains the queue in one pass: each POST to /api/leads already ran once, so a lead
+ * could wait days for the next submission. Bounded by sends and wall clock; stops on
+ * empty/unconfigured and never re-sends a lead whose backoff has not elapsed, because
+ * the per-lead picker filters on emailNextAttemptAt.
+ */
+export async function drainLeadEmailNotifications(options: { env?: NodeJS.ProcessEnv; fetcher?: typeof fetch; now?: Date; max?: number; budgetMs?: number } = {}) {
+  const started = Date.now();
+  const max = options.max ?? 10, budgetMs = options.budgetMs ?? 20_000;
+  const results: Array<Exclude<Awaited<ReturnType<typeof dispatchLeadEmailNotification>>["outcome"], "empty" | "unconfigured">> = [];
+  let stoppedBy: "queue" | "ceiling" | "budget" = "ceiling";
+  let exhausted = false;
+  for (let index = 0; index < max; index++) {
+    if (Date.now() - started >= budgetMs) { stoppedBy = "budget"; break; }
+    const result = await dispatchLeadEmailNotification(options);
+    if (result.outcome === "empty" || result.outcome === "unconfigured") { stoppedBy = "queue"; exhausted = true; break; }
+    results.push(result.outcome);
+  }
+  return {
+    attempted: results.length,
+    sent: results.filter(outcome => outcome === "sent").length,
+    failed: results.filter(outcome => outcome === "failed").length,
+    stoppedBy,
+    last: exhausted ? "empty" as const : results.length ? results[results.length - 1] : "empty" as const,
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ * Caixa de leads interna (somente leitura, protegida por chave)
+ * ------------------------------------------------------------------ */
+
+export type AdminLeadView = {
+  leadId: string;
+  name: string;
+  contactType: LeadInput["contactType"];
+  contact: string;
+  alternateContact?: string;
+  summary: string;
+  createdAt: string;
+  sourcePath: string;
+  locale: LeadInput["locale"];
+  notification: LeadRecord["notification"];
+  emailNotification: "pending" | "sent" | "failed";
+  emailAttempts: number;
+};
+
+/** Constant-time on the SHA-256 digests so length never leaks. */
+export function adminKeyMatches(provided: string | null | undefined, expected: string | undefined): boolean {
+  if (!provided || !expected || expected.length < 16) return false;
+  const a = createHash("sha256").update(provided).digest(), b = createHash("sha256").update(expected).digest();
+  try { return timingSafeEqual(a, b); } catch { return false; }
+}
+
+/** Read-only projection for the internal inbox; never exposes client keys or salts. */
+export async function listLeadsForAdmin(options: { env?: NodeJS.ProcessEnv } = {}): Promise<AdminLeadView[]> {
+  const env = options.env ?? process.env, cfg = await prepare(env);
+  const state = await loadState(cfg.file, "0000-00-00");
+  return Object.values(state.leads)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .map(lead => ({
+      leadId: lead.leadId,
+      name: lead.name,
+      contactType: lead.contactType,
+      contact: lead.contact,
+      ...(lead.alternateContact ? { alternateContact: lead.alternateContact } : {}),
+      summary: lead.summary,
+      createdAt: lead.createdAt,
+      sourcePath: lead.sourcePath,
+      locale: lead.locale,
+      notification: lead.notification,
+      emailNotification: lead.emailNotification ?? "pending",
+      emailAttempts: lead.emailAttempts ?? 0,
+    }));
 }

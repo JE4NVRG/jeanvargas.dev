@@ -1,0 +1,150 @@
+.box {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 132px 24px 96px;
+  color: #f5f5f1;
+  background: #04070b;
+  min-height: 100svh;
+}
+
+.head {
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8b939d;
+}
+
+.head h1 {
+  margin-top: 10px;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.meta {
+  margin-top: 10px;
+  color: #9aa1aa;
+  font-size: 13px;
+}
+
+.warning {
+  padding: 14px 16px;
+  border: 1px solid rgb(226 133 106 / 45%);
+  background: rgb(226 133 106 / 8%);
+  color: #f0c4b6;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.empty {
+  color: #9aa1aa;
+  font-size: 14px;
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.item {
+  padding: 20px 22px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: #080c11;
+}
+
+.itemHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.itemHead h2 {
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.date {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  color: #8b939d;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #c0c3c7;
+}
+
+.contacts a {
+  color: #e1cda8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.summary {
+  margin-top: 14px;
+  max-width: 70ch;
+  color: #dfe3e8;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #7e8792;
+}
+
+.uuid {
+  color: #5f6873;
+}
+
+.reply {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 18px;
+  background: #e1cda8;
+  color: #0a0f15;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.reply:hover,
+.reply:focus-visible {
+  background: #f2efe7;
+}
+
+.reply:focus-visible,
+.contacts a:focus-visible {
+  outline: 2px solid #e1cda8;
+  outline-offset: 4px;
+}
+
+.noReply {
+  margin-top: 14px;
+  color: #8b939d;
+  font-size: 12px;
+}
