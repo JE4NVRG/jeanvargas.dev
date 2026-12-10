@@ -17,6 +17,7 @@ import { ProjectMediaFrame } from "@/components/projects/project-media-frame";
 import { RelatedServices } from "@/components/projects/related-services";
 import { COMPANY } from "@/data/company";
 import { contactEmailHref } from "@/lib/contact-email";
+import { ELOZI_OPEN_CHAT_EVENT } from "@/lib/communication/elozi-widget";
 
 function StatusBadge({ status, locale }: { status: Project["status"]; locale: "en" | "pt" }) {
   const config = {
@@ -221,7 +222,7 @@ export function CaseStudy({ slug }: CaseStudyProps) {
             </p>
 
             <div className="mt-7">
-              {project.slug === "nora" ? <div className="flex flex-wrap gap-3"><button type="button" onClick={() => window.dispatchEvent(new Event("je4ndev:open-nora"))} data-cta="nora-case-try" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-semibold text-black hover:bg-cyan-200"><MessageCircle size={17} aria-hidden="true"/>{locale === "pt" ? "Teste a Nora" : "Try Nora"}</button><a href={contactEmailHref(locale, "Nora")} data-analytics-event="lead-cta-click" data-cta="nora-case-email" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm text-zinc-200 hover:bg-white/5"><Mail size={17} aria-hidden="true"/>{locale === "pt" ? "Quero um assistente assim" : "Build an assistant for me"}</a></div> : <ProjectLinks project={project} labels={projectLinkLabels} />}
+              {project.slug === "nora" ? <div className="flex flex-wrap gap-3"><button type="button" onClick={() => window.dispatchEvent(new Event(ELOZI_OPEN_CHAT_EVENT))} data-cta="nora-case-try" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-semibold text-black hover:bg-cyan-200"><MessageCircle size={17} aria-hidden="true"/>{locale === "pt" ? "Abrir chat ao vivo" : "Open live chat"}</button><Link href={locale === "pt" ? "/pt/contato" : "/en/contact"} data-analytics-event="portfolio-navigation-click" data-cta="nora-case-contact" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm text-zinc-200 hover:bg-white/5"><Mail size={17} aria-hidden="true"/>{locale === "pt" ? "Quero um assistente assim" : "Build an assistant for me"}</Link></div> : <ProjectLinks project={project} labels={projectLinkLabels} locale={locale} />}
               {project.slug === "urlpivot" ? (
                 <a href="https://urlpivot.app/p/urlpivot" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-cyan-200 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
                   {locale === "pt" ? "Ver Page oficial do URLPivot" : "View URLPivot's official Page"}
@@ -435,30 +436,59 @@ export function CaseStudy({ slug }: CaseStudyProps) {
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
-                <a
-                  href={`${COMPANY.whatsappUrl}?text=${encodeURIComponent(locale === "pt" ? `Olá! Quero conversar sobre um projeto parecido com ${project.title}.` : `Hi! I would like to discuss a project similar to ${project.title}.`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-analytics-event="lead-cta-click"
-                  data-cta="case-whatsapp"
-                  data-project={project.slug}
-                  data-offer="diagnosis-first-milestone"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {t.project.ctaWhatsapp}
-                </a>
-                <a
-                  href="mailto:jean@je4ndev.com"
-                  data-analytics-event="lead-cta-click"
-                  data-cta="case-email"
-                  data-project={project.slug}
-                  data-offer="diagnosis-first-milestone"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.12] px-6 py-3 text-sm font-medium text-zinc-300 transition-colors hover:border-white/[0.24] hover:text-white"
-                >
-                  <Mail className="h-4 w-4" />
-                  {t.project.ctaEmail}
-                </a>
+                {locale === "en" ? (
+                  <>
+                    <Link
+                      href="/en/contact"
+                      data-analytics-event="portfolio-navigation-click"
+                      data-cta="case-contact-form"
+                      data-project={project.slug}
+                      data-offer="diagnosis-first-milestone"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200"
+                    >
+                      <Mail className="h-4 w-4" />
+                      {t.project.ctaWhatsapp}
+                    </Link>
+                    <a
+                      href={contactEmailHref(locale, project.title)}
+                      data-analytics-event="lead-cta-click"
+                      data-cta="case-email"
+                      data-project={project.slug}
+                      data-offer="diagnosis-first-milestone"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.12] px-6 py-3 text-sm font-medium text-zinc-300 transition-colors hover:border-white/[0.24] hover:text-white"
+                    >
+                      <Mail className="h-4 w-4" />
+                      {t.project.ctaEmail}
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <a
+                      href={`${COMPANY.whatsappUrl}?text=${encodeURIComponent(`Olá! Quero conversar sobre um projeto parecido com ${project.title}.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-analytics-event="lead-cta-click"
+                      data-cta="case-whatsapp"
+                      data-project={project.slug}
+                      data-offer="diagnosis-first-milestone"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      {t.project.ctaWhatsapp}
+                    </a>
+                    <Link
+                      href="/pt/contato"
+                      data-analytics-event="portfolio-navigation-click"
+                      data-cta="case-contact-form"
+                      data-project={project.slug}
+                      data-offer="diagnosis-first-milestone"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.12] px-6 py-3 text-sm font-medium text-zinc-300 transition-colors hover:border-white/[0.24] hover:text-white"
+                    >
+                      <Mail className="h-4 w-4" />
+                      Usar o formulário
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </div>

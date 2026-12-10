@@ -12,8 +12,8 @@ test("MepMail is a primary product in the catalogue and both locale cases", () =
   assert.equal(project.featured, true);
   assert.equal(project.casePriority, 1);
   assert.equal(new Set(projects.map(p => p.casePriority)).size, projects.length);
-  assert.equal(project.links.live, "https://mepmail.je4ndev.com");
-  assert.equal(project.links.docs, "https://docs-mepmail.je4ndev.com");
+  assert.equal(project.links.live, "https://mepmail.dev");
+  assert.equal(project.links.docs, "https://docs.mepmail.dev");
   for (const locale of ["pt", "en"] as const) {
     assert.match(project.description[locale], /API/);
     assert.match(project.description[locale], /SMTP/);

@@ -11,10 +11,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
 };
 
-interface Props {
-  params: Promise<{ locale: string }>;
-}
-
 function dateLabel(iso: string) {
   const date = new Date(iso);
   if (!Number.isFinite(date.getTime())) return iso;
@@ -41,7 +37,7 @@ function replyHref(lead: AdminLeadView) {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export default async function LeadsBoxPage(_props: Props) {
+export default async function LeadsBoxPage() {
   const authorization = (await headers()).get("authorization") ?? "";
   const basic = authorization.startsWith("Basic ") ? Buffer.from(authorization.slice(6), "base64").toString("utf8") : "";
   const provided = authorization.startsWith("Bearer ")

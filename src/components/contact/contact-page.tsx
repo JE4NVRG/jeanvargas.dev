@@ -119,7 +119,7 @@ export function ContactPage({ locale }: { locale: ContactLocale }) {
   };
 
   return (
-    <main className="relative overflow-hidden pt-32 pb-24 sm:pt-40">
+    <main className="relative overflow-hidden pt-32 pb-36 sm:pt-40">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <div

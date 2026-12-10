@@ -41,7 +41,7 @@ These four featured projects show different kinds of work. Public pages and labe
 
 | Product | What you can explore | Links |
 | --- | --- | --- |
-| **MepMail** | Transactional email for applications and AI agents, with API, SMTP and MCP integration on Amazon SES. Maintained and operated on an attributed open-source foundation. | [Case study](https://je4ndev.com/en/projects/mepmail) · [Product](https://mepmail.je4ndev.com) |
+| **MepMail** | Transactional email for applications and AI agents, with API, SMTP and MCP integration on Amazon SES. Maintained and operated on an attributed open-source foundation. | [Case study](https://je4ndev.com/en/projects/mepmail) · [Product](https://mepmail.dev) |
 | **ArchScene** | An AI-assisted architectural rendering workflow with project organization and batch scene processing. | [Case study](https://je4ndev.com/en/projects/archscene) · [Product](https://archscene.com) |
 | **FullCommerce360** | Marketplace operations, product organization and connected accounts. Its presentation includes labelled demonstrations. | [Case study](https://je4ndev.com/en/projects/fullcommerce360) · [Product](https://fullcommerce360.com) |
 | **URLPivot** | Managed links with editable destinations, reusable QR codes and campaign Pages, with MCP integration for agents. | [Case study](https://je4ndev.com/en/projects/urlpivot) · [Product](https://urlpivot.app) |
@@ -100,7 +100,7 @@ AI processing and data retention are described in the [privacy policy](https://j
 
 Tell us what you want to build or make easier. A personal project, an independent practice and a business operation can all be starting points. We work remotely in English and Portuguese; scope and investment are agreed before the build.
 
-[Email Jean](mailto:jean@je4ndev.com) · [WhatsApp](https://wa.me/5511914826568) · [English website](https://je4ndev.com/en) · [GitHub @JE4NVRG](https://github.com/JE4NVRG) · [LinkedIn](https://www.linkedin.com/in/je4ndev/)
+[Email Jean](mailto:jean@je4ndev.com) · [WhatsApp](https://wa.me/5511948477047) · [English website](https://je4ndev.com/en) · [GitHub @JE4NVRG](https://github.com/JE4NVRG) · [LinkedIn](https://www.linkedin.com/in/je4ndev/)
 
 ## For developers
 

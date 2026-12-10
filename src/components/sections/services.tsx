@@ -9,6 +9,7 @@ import { useTranslation } from "@/i18n";
 
 import { COMPANY } from "@/data/company";
 import { contactEmailHref } from "@/lib/contact-email";
+import { ELOZI_OPEN_CHAT_EVENT } from "@/lib/communication/elozi-widget";
 
 const serviceIcons = [Globe, Server, Bot];
 
@@ -87,8 +88,8 @@ export function Services() {
                     ) : i === 2 ? (
                       <div className="mt-3 border-t border-white/[0.06] pt-3">
                         <p className="mb-3 text-sm leading-relaxed text-zinc-300">{locale === "pt" ? "Gostou da Nora? Podemos criar um assistente para sua rotina ou negócio." : "Like Nora? We can build an assistant for your everyday life or business."}</p>
-                        <button type="button" data-cta="service-nora-demo" onClick={() => window.dispatchEvent(new Event("je4ndev:open-nora"))} className="mb-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-cyan-200 transition-colors hover:text-white">
-                          {locale === "pt" ? "Experimente a Nora" : "Try Nora"}
+                        <button type="button" data-cta="service-nora-demo" onClick={() => window.dispatchEvent(new Event(ELOZI_OPEN_CHAT_EVENT))} className="mb-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-cyan-200 transition-colors hover:text-white">
+                          {locale === "pt" ? "Abrir chat ao vivo" : "Open live chat"}
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </button>
                         <Link href={`/${locale}/services/${locale === "pt" ? "agentes-ia-privados" : "private-ai-agents"}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-zinc-300 transition-colors hover:text-cyan-200">

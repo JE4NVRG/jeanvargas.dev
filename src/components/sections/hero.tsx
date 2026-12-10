@@ -1,293 +1,338 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
-import { useStudioMotionPreferences } from "@/components/ui/studio-motion-provider";
-import { shouldLoadStudioMedia } from "@/lib/studio-motion-policy";
 import { btnPrimary, btnSecondary } from "@/components/ui/button-classes";
 import { getProductPresentation } from "@/data/product-presentation";
 import { useTranslation } from "@/i18n";
-import { COMPANY } from "@/data/company";
-import { contactEmailHref } from "@/lib/contact-email";
 import { ELOZI_OPEN_CHAT_EVENT, eloziCopy } from "@/lib/communication/elozi-widget";
 import styles from "./brand-hero.module.css";
 
-const sceneQuery = "(min-width: 1024px) and (min-height: 700px)";
-function subscribeSceneViewport(callback: () => void) {
-  const query = window.matchMedia(sceneQuery);
-  query.addEventListener("change", callback);
-  return () => query.removeEventListener("change", callback);
-}
-function sceneViewportSnapshot() { return window.matchMedia(sceneQuery).matches; }
-function staticSceneSnapshot() { return false; }
+type HeroArchetypeId =
+  | "niche-saas"
+  | "spreadsheet-system"
+  | "code-first-ai"
+  | "high-clarity-web";
 
-const HERO_FILM = {
-  webm: "/media/je4ndev/hero/hero-idea-to-product-1080p.webm",
-  mp4: "/media/je4ndev/hero/hero-idea-to-product-1080p.mp4",
-  poster: "/media/je4ndev/hero/hero-idea-to-product-poster.avif",
-};
+interface HeroScenario {
+  id: HeroArchetypeId;
+  index: string;
+  chip: { en: string; pt: string };
+  productSlug: "archscene" | "fullcommerce360" | "mepmail" | "urlpivot";
+  productName: string;
+  productRole: { en: string; pt: string };
+  fallbackSrc: { en: string; pt: string };
+  fallbackAlt: { en: string; pt: string };
+  paperPrompt: { en: string; pt: string };
+  paperPillars: { en: readonly [string, string, string]; pt: readonly [string, string, string] };
+}
+
+const HERO_SCENARIOS: readonly HeroScenario[] = [
+  {
+    id: "niche-saas",
+    index: "01",
+    chip: { en: "Niche -> SaaS", pt: "Nicho -> SaaS" },
+    productSlug: "archscene",
+    productName: "ArchScene",
+    productRole: { en: "AI batch-render SaaS", pt: "SaaS de render em lote" },
+    fallbackSrc: {
+      en: "/projects/presentation/archscene-kitchen-cover-en.webp",
+      pt: "/projects/presentation/archscene-kitchen-cover-pt.webp",
+    },
+    fallbackAlt: {
+      en: "ArchScene real technical project input and matching render output",
+      pt: "Projeto técnico e render real correspondente publicados no ArchScene",
+    },
+    paperPrompt: {
+      en: "I solve this manually for clients today; I want one clean product workflow they can use directly.",
+      pt: "Hoje resolvo isso no manual para clientes; quero um fluxo de produto limpo que eles mesmos operem.",
+    },
+    paperPillars: {
+      en: ["Workflow / 1 core path", "Accounts / usage ledger", "Preview / live deploys"],
+      pt: ["Fluxo / 1 trilha real", "Contas / controle de uso", "Preview / deploy vivo"],
+    },
+  },
+  {
+    id: "spreadsheet-system",
+    index: "02",
+    chip: { en: "Sheet -> System", pt: "Planilha -> App" },
+    productSlug: "fullcommerce360",
+    productName: "FullCommerce360",
+    productRole: { en: "Operations & approvals", pt: "Operação e aprovações" },
+    fallbackSrc: {
+      en: "/projects/presentation/fullcommerce-operation-cover-en.webp",
+      pt: "/projects/presentation/fullcommerce-operation-cover-pt.webp",
+    },
+    fallbackAlt: {
+      en: "FullCommerce360 operations and product management screen with demonstration data",
+      pt: "Tela operacional do FullCommerce360 com dados de demonstração identificados",
+    },
+    paperPrompt: {
+      en: "Our operation lives in 6 spreadsheets and chat threads; one wrong edit breaks the whole week.",
+      pt: "Nossa operação roda em 6 planilhas e mensagens soltas; um erro manual quebra a semana inteira.",
+    },
+    paperPillars: {
+      en: ["Database / single truth", "Approvals / audit log", "Migration / CSV sync"],
+      pt: ["Banco / fonte única", "Aprovações / log real", "Migração / import CSV"],
+    },
+  },
+  {
+    id: "code-first-ai",
+    index: "03",
+    chip: { en: "Code-First AI", pt: "IA em Código" },
+    productSlug: "urlpivot",
+    productName: "Elozi",
+    productRole: { en: "Shared inbox & MCP agents", pt: "Caixa única e agentes MCP" },
+    fallbackSrc: {
+      en: "/projects/captures/elozi-home-latest.png",
+      pt: "/projects/captures/elozi-home-latest.png",
+    },
+    fallbackAlt: {
+      en: "Elozi live public product page showing shared inbox for teams and MCP agents",
+      pt: "Página pública ao vivo da Elozi mostrando caixa compartilhada para equipes e agentes MCP",
+    },
+    paperPrompt: {
+      en: "We want an AI assistant that reads our real docs and helps the team without going off-script.",
+      pt: "Queremos um assistente de IA que consulte nossos dados reais e ajude a equipe sem sair do roteiro.",
+    },
+    paperPillars: {
+      en: ["Tools / scoped MCP", "Human / live takeover", "Audit / execution logs"],
+      pt: ["Tools / MCP restrito", "Humano / handoff vivo", "Auditoria / logs reais"],
+    },
+  },
+  {
+    id: "high-clarity-web",
+    index: "04",
+    chip: { en: "Product Web", pt: "Site & Infra" },
+    productSlug: "mepmail",
+    productName: "MepMail",
+    productRole: { en: "Transactional email infra", pt: "Infra de e-mail transacional" },
+    fallbackSrc: {
+      en: "/projects/presentation/mepmail-public-product.webp",
+      pt: "/projects/presentation/mepmail-public-product.webp",
+    },
+    fallbackAlt: {
+      en: "MepMail live public product surface with verified transactional email and API docs",
+      pt: "Página pública do MepMail com e-mail transacional verificado e documentação API",
+    },
+    paperPrompt: {
+      en: "Our product is strong, but our current site feels generic and leaks qualified leads before contact.",
+      pt: "Nosso produto é forte, mas o site atual parece genérico e perde clientes qualificados antes do contato.",
+    },
+    paperPillars: {
+      en: ["Next.js / 390px + 1440px", "SEO + GEO / structured", "MepMail / real capture"],
+      pt: ["Next.js / mobile + desk", "SEO + GEO / estruturado", "MepMail / captura real"],
+    },
+  },
+];
 
 export function Hero() {
   const { t, locale } = useTranslation();
-  const root = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const profile = useStudioMotionPreferences();
-  const wideScene = useSyncExternalStore(subscribeSceneViewport, sceneViewportSnapshot, staticSceneSnapshot);
-  const immersive = wideScene && shouldLoadStudioMedia(profile);
-  // The film is a 30% blurred backdrop; it only enters after the page is idle.
-  const [filmReady, setFilmReady] = useState(false);
+  const [selectedId, setSelectedId] = useState<HeroArchetypeId>("niche-saas");
   const pt = locale === "pt";
+  const active = HERO_SCENARIOS.find((item) => item.id === selectedId) ?? HERO_SCENARIOS[0];
 
   // Presentation data can be unavailable in focused fixtures; the hero must still render.
-  const presentation = (slug: "mepmail" | "urlpivot" | "fullcommerce360") => {
-    try { return getProductPresentation(slug, locale); } catch { return undefined; }
+  const presentation = (slug: HeroScenario["productSlug"]) => {
+    try {
+      return getProductPresentation(slug, locale);
+    } catch {
+      return undefined;
+    }
   };
-  const mepmailImage = presentation("mepmail")?.images?.[0];
-  const urlpivotImage = presentation("urlpivot")?.images?.[0];
-  const fullcommerceImage = presentation("fullcommerce360")?.images?.[0];
 
-  const message = pt
-    ? "Olá! Quero conversar sobre um projeto. Minha necessidade é: "
-    : "Hi! I would like to discuss a project. What I need is: ";
+  const presentedImage = active.id === "code-first-ai" ? undefined : presentation(active.productSlug)?.images?.[0];
+  const imageSrc = presentedImage?.src ?? active.fallbackSrc[locale];
+  const imageAlt = presentedImage?.alt ?? active.fallbackAlt[locale];
+  const imageWidth = presentedImage?.width ?? 1600;
+  const imageHeight = presentedImage?.height ?? 1000;
+
+  function selectScenario(id: HeroArchetypeId) {
+    setSelectedId(id);
+    if (typeof window !== "undefined" && typeof window.CustomEvent === "function") {
+      window.dispatchEvent(new window.CustomEvent("je4ndev:select-archetype", { detail: { archetype: id } }));
+    }
+  }
 
   const copy = pt
     ? {
-      eyebrow: "Da ideia ao produto real",
-      lead: "Sites, sistemas e assistentes de IA para pessoas e negócios. Do primeiro escopo ao lançamento, com engenharia no mesmo time.",
-      proof: "MepMail, URLPivot, FullCommerce360 e ArchScene estão publicados. As telas desta página são capturas reais dos produtos.",
-      cue: "Role para ver o produto",
-      chapters: ["01 Ideia", "02 Experiência", "03 Produto"],
-      channel: "Da ideia ao produto real",
-      wireframeLabel: "Escopo · wireframe",
-      wireframeSubject: "Assunto",
-      wireframeSentence: "Preciso enviar do meu domínio, com log de entrega.",
-      wireframeFields: ["Domínio / verificado", "API / 1 chave", "Log / entrega"],
-      wireframeState: "Primeira versão",
-      wireframeNote: "Revisável, não final",
-      behind: "Atrás, o estado final da mesma moldura",
-      captionNumber: ["01", "02", "03"],
-      captionNames: ["MepMail · e-mail transacional", "URLPivot · links e QR estáveis", "FullCommerce360 · operação"],
-      footer: "Design, engenharia e IA. Do seu jeito.",
-      footerSide: "Brasil · remoto · PT / EN",
-      screensLabel: "Telas reais dos produtos publicados",
-    }
-    : {
-      eyebrow: "From idea to real product",
-      lead: "Websites, systems and AI assistants for people and businesses. From the first scope to launch, with engineering on the same team.",
-      proof: "MepMail, URLPivot, FullCommerce360 and ArchScene are live. The screens on this page are real captures of the products.",
-      cue: "Scroll to see the product",
-      chapters: ["01 Idea", "02 Experience", "03 Product"],
-      channel: "From idea to real product",
-      wireframeLabel: "Scope · wireframe",
-      wireframeSubject: "Subject",
-      wireframeSentence: "I need to send from my own domain, with delivery logs.",
-      wireframeFields: ["Domain / verified", "API / 1 key", "Log / delivery"],
-      wireframeState: "First version",
-      wireframeNote: "Reviewable, not final",
-      behind: "Behind it, the same frame at its final state",
-      captionNumber: ["01", "02", "03"],
-      captionNames: ["MepMail · transactional email", "URLPivot · stable links and QR", "FullCommerce360 · operations"],
-      footer: "Design, engineering and AI. Built your way.",
-      footerSide: "Brazil · remote · EN / PT",
-      screensLabel: "Real screens of the published products",
-    };
-
-  useEffect(() => {
-    if (!immersive) return;
-    let cancelled = false;
-    const start = () => { if (!cancelled) setFilmReady(true); };
-    const whenIdle = () => {
-      if (document.readyState === "complete") {
-        if (typeof requestIdleCallback === "function") requestIdleCallback(start, { timeout: 1500 });
-        else window.setTimeout(start, 1200);
-      } else {
-        window.addEventListener("load", () => {
-          if (typeof requestIdleCallback === "function") requestIdleCallback(start, { timeout: 1500 });
-          else window.setTimeout(start, 1200);
-        }, { once: true });
+        eyebrow: "Estúdio de produto digital · SaaS próprios no ar",
+        lead: "Construímos e operamos nossos próprios SaaS em produção — e aplicamos a mesma engenharia no seu SaaS, sistema interno, site ou assistente de IA em código.",
+        primaryCta: "Montar meu Marco 01",
+        proof: "MepMail, URLPivot, FullCommerce360, ArchScene e Elozi estão no ar. Escolha um cenário para ver escopo e prova real.",
+        wireframeLabel: "Escopo Marco 01 · preview vivo",
+        wireframeSubject: "Cenário escolhido",
+        wireframeState: "Revisável antes do build",
+        wireframeAction: "Abrir bancada completa",
+        liveTag: "No ar",
+        cue: "Ir para o Live Milestone Bench",
+        footer: "Engenharia de produto, design e IA em código.",
+        footerSide: "Brasil · remoto · PT / EN",
+        switcherLabel: "Escolha um cenário de produto",
       }
-    };
-    whenIdle();
-    return () => { cancelled = true; };
-  }, [immersive]);
-
-  useEffect(() => {
-    const element = root.current;
-    const surface = stage.current;
-    if (!element || !surface || !immersive) return;
-    let live = true;
-    let revert = () => {};
-    const chapters = Array.from(surface.querySelectorAll<HTMLElement>("[data-hero-chapter]"));
-
-    void import("@/lib/gsap").then(({ gsap, ScrollTrigger }) => {
-      if (!live) return;
-      element.dataset.motion = "on";
-      element.dataset.chapter = "1";
-      const context = gsap.context(() => {
-        const wireframe = surface.querySelector("[data-hero-wireframe]");
-        const mainShot = surface.querySelector("[data-hero-shot]");
-        const mainFrame = surface.querySelector("[data-hero-frame-main]");
-        const second = surface.querySelector("[data-hero-frame-second]");
-        const third = surface.querySelector("[data-hero-frame-third]");
-        const lines = surface.querySelectorAll("[data-hero-line]");
-        const enter = surface.querySelectorAll("[data-hero-enter]");
-
-        // Entrance: only after GSAP is on, so SSR and reduced motion keep the final state.
-        gsap.from(lines, { y: 18, autoAlpha: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 });
-        gsap.from(enter, { y: 12, autoAlpha: 0, duration: 0.7, ease: "power3.out", delay: 0.12, stagger: 0.06 });
-        gsap.set([wireframe, second, third], { autoAlpha: 1 });
-        gsap.set(mainShot, { opacity: 0.4, scale: 1.03 });
-
-        let current = 1;
-        const timeline = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: element, start: "top top", end: "bottom bottom", scrub: 0.75,
-            invalidateOnRefresh: true,
-            onUpdate: ({ progress }) => {
-              const next = progress < 0.35 ? 1 : progress < 0.6 ? 2 : 3;
-              if (next !== current) {
-                current = next;
-                element.dataset.chapter = String(next);
-                chapters.forEach((node, index) => { node.dataset.active = index + 1 === next ? "true" : "false"; });
-              }
-            },
-          },
-        });
-        timeline
-          .to(wireframe, { y: -48, rotate: 0, autoAlpha: 0, duration: 0.35 }, 0)
-          .to(mainShot, { opacity: 1, scale: 1, duration: 0.35 }, 0)
-          .to(mainFrame, { scale: 0.94, xPercent: 1.5, yPercent: -4, duration: 0.2 }, 0.35)
-          .fromTo(second, { y: 80, rotate: 3, autoAlpha: 0 }, { y: 0, rotate: 1.4, autoAlpha: 1, duration: 0.22 }, 0.50)
-          .fromTo(third, { y: 80, rotate: 3, autoAlpha: 0 }, { y: 0, rotate: 1.4, autoAlpha: 1, duration: 0.22 }, 0.56)
-          // Hold 0.72 -> 1: the frame the visitor reads.
-          .to({}, { duration: 0.28 }, 0.72);
-      }, element);
-      revert = () => context.revert();
-      ScrollTrigger.refresh();
-    }).catch(() => {
-      delete element.dataset.motion;
-      delete element.dataset.chapter;
-    });
-
-    return () => {
-      live = false;
-      revert();
-      delete element.dataset.motion;
-      delete element.dataset.chapter;
-    };
-  }, [immersive, locale]);
+    : {
+        eyebrow: "Product engineering studio · Own live SaaS",
+        lead: "Most dev shops ship code and vanish. We build and operate our own live SaaS — and engineer yours with the same production playbook, code-first AI, and transparent milestones.",
+        primaryCta: "Scope your Milestone 01",
+        proof: "MepMail, URLPivot, FullCommerce360, ArchScene and Elozi run in production. Pick a scenario to inspect scope and real proof.",
+        wireframeLabel: "Milestone 01 scope · live preview",
+        wireframeSubject: "Selected scenario",
+        wireframeState: "Reviewable before build",
+        wireframeAction: "Configure full blueprint",
+        liveTag: "Live",
+        cue: "Jump to the Live Milestone Bench",
+        footer: "Product engineering, design, and code-first AI.",
+        footerSide: "Brazil · remote · EN / PT",
+        switcherLabel: "Pick a product scenario",
+      };
 
   return (
-    <section ref={root} className={styles.hero} aria-labelledby="hero-heading">
-      {/* The MepMail screen is the largest paint; ask for it before the markup is parsed. */}
-      <link rel="preload" as="image" href="/media/je4ndev/hero/mepmail-hero-1200.avif" type="image/avif" fetchPriority="high" />
-      <div ref={stage} className={styles.stage}>
+    <section className={styles.hero} aria-labelledby="hero-heading">
+      <link
+        rel="preload"
+        as="image"
+        href={HERO_SCENARIOS[0].fallbackSrc[locale]}
+        type="image/webp"
+        fetchPriority="high"
+      />
+      <div className={styles.stage}>
         <div className={styles.grid} aria-hidden="true">
-          {Array.from({ length: 12 }).map((_, index) => <span key={index} />)}
+          {Array.from({ length: 12 }).map((_, index) => (
+            <span key={index} />
+          ))}
         </div>
 
-        {filmReady ? (
-          <div className={styles.filmLayer} aria-hidden="true">
-            <video className={styles.film} autoPlay muted loop playsInline preload="none" poster={HERO_FILM.poster} tabIndex={-1}>
-              <source src={HERO_FILM.webm} type="video/webm" />
-              <source src={HERO_FILM.mp4} type="video/mp4" />
-            </video>
-          </div>
-        ) : null}
-
         <div className={styles.opening}>
-          <nav className={styles.chapters} aria-label={pt ? "Capítulos do hero" : "Hero chapters"}>
-            {copy.chapters.map((label, index) => (
-              <span key={label} data-hero-chapter data-active={index === 0 ? "true" : "false"}>{label}</span>
-            ))}
-          </nav>
-          <div data-hero-heading>
-            <p className={styles.eyebrow}><span aria-hidden="true" />{copy.eyebrow}</p>
-            <h1 id="hero-heading" className={styles.title}>
-              <span className={styles.line} data-hero-line>{t.hero.title}</span>
-              <span className={`${styles.line} ${styles.accent}`} data-hero-line>{t.hero.titleHighlight}</span>
-            </h1>
-          </div>
-          <p className={styles.lead} data-hero-enter>{copy.lead}</p>
-          <div className={styles.actions} data-hero-enter>
+          <p className={styles.eyebrow}>
+            <span aria-hidden="true" />
+            {copy.eyebrow}
+          </p>
+          <h1 id="hero-heading" className={styles.title}>
+            <span className={styles.line}>{t.hero.title}</span>{" "}
+            <span className={`${styles.line} ${styles.accent}`}>{t.hero.titleHighlight}</span>
+          </h1>
+          <p className={styles.lead}>{copy.lead}</p>
+
+          <div className={styles.actions}>
             <a
-              href={pt ? COMPANY.whatsappUrl + "?text=" + encodeURIComponent(message) : contactEmailHref(locale)}
-              target={pt ? "_blank" : undefined}
-              rel={pt ? "noopener noreferrer" : undefined}
-              data-analytics-event="lead-cta-click"
-              data-cta={pt ? "hero-whatsapp" : "hero-email"}
-              data-offer="diagnosis-first-milestone"
+              href="#bench"
+              onClick={() => selectScenario(active.id)}
+              data-analytics-event="blueprint-generated"
+              data-cta="hero-open-bench"
+              data-offer="scope-clickable-slice"
               className={btnPrimary}
             >
-              {t.hero.secondaryCta}<ArrowUpRight size={16} aria-hidden="true" />
+              {copy.primaryCta}
+              <ArrowDown size={16} aria-hidden="true" />
             </a>
-            <a href="#work" data-analytics-event="portfolio-proof-cta" data-cta="hero-products" className={btnSecondary}>
-              {t.hero.cta}<ArrowDown size={16} aria-hidden="true" />
+            <a
+              href="#work"
+              data-analytics-event="portfolio-proof-cta"
+              data-cta="hero-products"
+              className={btnSecondary}
+            >
+              {t.hero.cta}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <p className={styles.proof} data-hero-enter>{copy.proof}</p>
+
+          <p className={styles.proof}>{copy.proof}</p>
+
           <button
             type="button"
             data-cta="hero-nora-demo"
             onClick={() => window.dispatchEvent(new Event(ELOZI_OPEN_CHAT_EVENT))}
             className={styles.nora}
-            data-hero-enter
           >
-            <MessageCircle size={14} aria-hidden="true" />{eloziCopy(locale).launcher}
+            <MessageCircle size={14} aria-hidden="true" />
+            {eloziCopy(locale).launcher}
           </button>
         </div>
 
-        <div className={styles.collage} role="group" aria-label={copy.screensLabel}>
-          <a className={styles.frameMain} href="#project-mepmail" data-hero-frame-main>
-            <span className={styles.caption}><b>{copy.captionNumber[0]}</b>{copy.captionNames[0]}</span>
-            <span className={styles.shot} data-hero-shot>
-              {/* Plain <picture>: the optimizer round-trip cost ~200 ms of LCP on a local build. */}
-              {mepmailImage ? (
-                <picture>
-                  <source srcSet="/media/je4ndev/hero/mepmail-hero-1200.avif" type="image/avif" />
-                  <img src="/media/je4ndev/hero/mepmail-hero-1200.webp?v=2" alt={mepmailImage.alt} width={1200} height={825} fetchPriority="high" decoding="async" />
-                </picture>
-              ) : null}
-            </span>
-          </a>
-
-          <div className={styles.wireframe} aria-hidden="true" data-hero-wireframe>
-            <div className={styles.paperHead}>
-              <span>{copy.wireframeLabel}</span>
-              <span className={styles.dots}><i /><i /><i /></span>
-            </div>
-            <div className={styles.paperField}>
-              <span className={styles.paperLabel}>{copy.wireframeSubject}</span>
-              <p>{copy.wireframeSentence}<span className={styles.caret} /></p>
-            </div>
-            <div className={styles.paperRule} />
-            <div className={styles.paperRules}><span /><span /></div>
-            <div className={styles.paperGrid}>
-              {copy.wireframeFields.map(field => (
-                <div key={field}><span className={styles.paperLabel}>{field.split(" / ")[0]}</span><small>{field.split(" / ")[1]}</small></div>
-              ))}
-            </div>
-            <div className={styles.paperFoot}>
-              <span>{copy.wireframeState}</span>
-              <span>{copy.wireframeNote}</span>
-            </div>
+        <div className={styles.workbench}>
+          <div className={styles.chips} role="group" aria-label={copy.switcherLabel}>
+            {HERO_SCENARIOS.map((scenario) => (
+              <button
+                key={scenario.id}
+                type="button"
+                aria-pressed={active.id === scenario.id}
+                onClick={() => selectScenario(scenario.id)}
+                data-analytics-event="blueprint-generated"
+                data-cta={`hero-chip-${scenario.id}`}
+                className={styles.chip}
+              >
+                <span>{scenario.chip[locale]}</span>
+                <span className={styles.chipIndex}>{scenario.index}</span>
+              </button>
+            ))}
           </div>
 
-          <a className={styles.frameSecond} href="#project-urlpivot" data-hero-frame-second>
-            <span className={styles.caption}><b>{copy.captionNumber[1]}</b>{copy.captionNames[1]}</span>
-            <span className={styles.shot}>
-              {urlpivotImage ? <Image src={urlpivotImage.src} alt={urlpivotImage.alt} width={urlpivotImage.width} height={urlpivotImage.height} sizes="(min-width: 1024px) 420px, 320px" loading="lazy" /> : null}
-            </span>
-          </a>
+          <div className={styles.visualStack}>
+            <a
+              className={styles.frameMain}
+              href="#bench"
+              onClick={() => selectScenario(active.id)}
+            >
+              <span className={styles.caption}>
+                <span>
+                  <b>{active.index}</b>
+                  {active.productName} · {active.productRole[locale]}
+                </span>
+                <span className={styles.captionLive}>
+                  <span className={styles.captionDot} aria-hidden="true" />
+                  {copy.liveTag}
+                </span>
+              </span>
+              <span className={styles.shot}>
+                <Image
+                  src={imageSrc}
+                  alt={imageAlt}
+                  width={imageWidth}
+                  height={imageHeight}
+                  sizes="(min-width: 1024px) 680px, calc(100vw - 48px)"
+                  priority={active.id === "niche-saas"}
+                />
+              </span>
+            </a>
 
-          <a className={styles.frameThird} href="#project-fullcommerce360" data-hero-frame-third>
-            <span className={styles.caption}><b>{copy.captionNumber[2]}</b>{copy.captionNames[2]}</span>
-            <span className={styles.shot}>
-              {fullcommerceImage ? <Image src={fullcommerceImage.src} alt={fullcommerceImage.alt} width={fullcommerceImage.width} height={fullcommerceImage.height} sizes="(min-width: 1024px) 300px, 320px" loading="lazy" /> : null}
-            </span>
-          </a>
+            <div className={styles.wireframe}>
+              <div className={styles.paperHead}>
+                <span>{copy.wireframeLabel}</span>
+                <span className={styles.dots} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </div>
+              <div className={styles.paperField}>
+                <span className={styles.paperLabel}>{copy.wireframeSubject}</span>
+                <p>{active.paperPrompt[locale]}</p>
+              </div>
+              <div className={styles.paperGrid}>
+                {active.paperPillars[locale].map((field) => {
+                  const [label, detail] = field.split(" / ");
+                  return (
+                    <div key={field}>
+                      <span className={styles.paperLabel}>{label}</span>
+                      <small>{detail}</small>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className={styles.paperFoot}>
+                <span>{copy.wireframeState}</span>
+                <a
+                  href="#bench"
+                  onClick={() => selectScenario(active.id)}
+                  className={styles.paperLink}
+                >
+                  {copy.wireframeAction}
+                  <ArrowDown size={11} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className={styles.footer}>
@@ -295,7 +340,10 @@ export function Hero() {
             <p>{copy.footer}</p>
             <p>{copy.footerSide}</p>
           </div>
-          <a className={styles.cue} href="#work"><span className={styles.rule} aria-hidden="true" />{copy.cue}</a>
+          <a className={styles.cue} href="#bench" onClick={() => selectScenario(active.id)}>
+            <span className={styles.rule} aria-hidden="true" />
+            {copy.cue}
+          </a>
         </div>
       </div>
     </section>

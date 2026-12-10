@@ -48,7 +48,7 @@ test("compact public knowledge carries MepMail capability, attribution and usefu
  // 62 chars of headroom, so adding any real product failed the test. The real
  // invariant is a prompt budget with room to grow the catalog.
  const MAX_PROMPT_CHARS=24576;
- for(const locale of ["pt","en"] as const){const s=buildMessages(locale,[{role:"user",content:"MepMail Resend SDK"}])[0].content;assert.match(s,/Resend/);assert.match(s,/AGPL/);assert.match(s,/docs-mepmail\.je4ndev\.com/);assert.match(s,/own-product/);assert.match(s,/parity|paridade/);assert.ok(s.length<MAX_PROMPT_CHARS,`${locale} prompt is ${s.length} chars, budget ${MAX_PROMPT_CHARS}`);}
+ for(const locale of ["pt","en"] as const){const s=buildMessages(locale,[{role:"user",content:"MepMail Resend SDK"}])[0].content;assert.match(s,/Resend/);assert.match(s,/AGPL/);assert.match(s,/docs\.mepmail\.dev/);assert.match(s,/own-product/);assert.match(s,/parity|paridade/);assert.ok(s.length<MAX_PROMPT_CHARS,`${locale} prompt is ${s.length} chars, budget ${MAX_PROMPT_CHARS}`);}
 });
 test("functional customer exclusion does not revoke unrelated payment or negative login constraints",()=>{
  const known={...prior,constraints:"Com pagamento para clientes. Sem login de clientes."};const latest="Sem notificações automáticas para os clientes.";

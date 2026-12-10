@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { BotVerification } from "@/components/concierge/bot-verification";
 import { isValidLeadContact, leadRequestBody, parseLeadReceipt } from "@/components/concierge/lead-contract";
@@ -8,6 +8,18 @@ import { dispatchNoraAnalyticsSignal } from "@/lib/analytics/funnel";
 
 type Locale = "pt" | "en";
 type Snapshot = { csrfToken: string; protection?: { siteKey: string } };
+
+function subscribeLocation() {
+  return () => {};
+}
+
+function getSummaryParamSnapshot() {
+  return new URLSearchParams(window.location.search).get("summary")?.trim().slice(0, 1500) ?? "";
+}
+
+function getEmptySummarySnapshot() {
+  return "";
+}
 
 const fieldClass =
   "mt-2 w-full rounded-2xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-cyan-300/60 focus:outline-none focus:ring-2 focus:ring-cyan-300/20";
@@ -19,7 +31,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [summary, setSummary] = useState("");
+  const initialSummary = useSyncExternalStore(
+    subscribeLocation,
+    getSummaryParamSnapshot,
+    getEmptySummarySnapshot,
+  );
+  const [summaryDraft, setSummaryDraft] = useState<string | null>(null);
+  const summary = summaryDraft ?? initialSummary;
   const [consent, setConsent] = useState(false);
   const [token, setToken] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -277,7 +295,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
             aria-invalid={attempted && summary.trim().length < 10}
             aria-describedby={error ? "contact-form-error" : undefined}
             value={summary}
-            onChange={(event) => setSummary(event.target.value)}
+            onChange={(event) => setSummaryDraft(event.target.value)}
             className={`${fieldClass} min-h-32 resize-y`}
             maxLength={1500}
             placeholder={

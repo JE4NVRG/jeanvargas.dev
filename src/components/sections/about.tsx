@@ -5,81 +5,112 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { useTranslation } from "@/i18n";
 
-const techDots = [
-  { name: "Next.js", color: "bg-white" },
-  { name: "TypeScript", color: "bg-blue-500" },
-  { name: "Supabase", color: "bg-green-500" },
-  { name: "Node.js", color: "bg-emerald-500" },
-  { name: "OpenAI", color: "bg-purple-500" },
-  { name: "React", color: "bg-cyan-500" },
-];
+const OPERATING_RULES = [
+  {
+    index: "01",
+    title: { pt: "Liderança direta", en: "Direct leadership" },
+    detail: {
+      pt: "Você fala direto com Jean Carlos Vargas — arquitetura, engenharia e revisão no mesmo fluxo.",
+      en: "You work directly with Jean Carlos Vargas — architecture, code, and delivery review in one loop.",
+    },
+  },
+  {
+    index: "02",
+    title: { pt: "Produtos próprios no ar", en: "Skin in the game" },
+    detail: {
+      pt: "Operamos MepMail, URLPivot, Elozi, ArchScene, FullCommerce360 e FamilyPoints em produção real.",
+      en: "We run MepMail, URLPivot, Elozi, ArchScene, FullCommerce360, and FamilyPoints in live production.",
+    },
+  },
+  {
+    index: "03",
+    title: { pt: "Código auditável, sem lock-in", en: "Code-first, zero lock-in" },
+    detail: {
+      pt: "Engenharia própria em TypeScript/Next.js e APIs controladas — sem dependência de caixas-pretas no-code.",
+      en: "Own auditable code, explicit permissions, and live previews — never fragile no-code glue.",
+    },
+  },
+  {
+    index: "04",
+    title: { pt: "Handoff completo", en: "Clean ownership" },
+    detail: {
+      pt: "Repositório, documentação e acessos definidos em contrato desde o primeiro marco.",
+      en: "Repository, documentation, and infrastructure access defined upfront from Milestone 01.",
+    },
+  },
+] as const;
 
 export function About() {
   const { t, locale } = useTranslation();
+  const pt = locale === "pt";
 
   return (
-    <section id="about" className="relative py-32">
+    <section id="about" className="relative border-t border-white/[0.05] py-28 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid items-center gap-16 md:grid-cols-2">
-          {/* Brand panel */}
+        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          {/* Editorial Founder-Led Operating Plate (monochrome wordmark per DESIGN.md) */}
           <SectionReveal>
-            <div className="relative mx-auto w-full max-w-[460px]">
-              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-2 shadow-2xl shadow-black/30">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#050505]">
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-8 text-center">
-                    <span className="font-sans text-[34px] font-semibold uppercase leading-none tracking-[0.3em] text-[#d8c098]">
-                      JE4NDEV
-                    </span>
-                    <span className="text-sm leading-6 text-zinc-400">
-                      {locale === "pt"
-                        ? "Sites, sistemas e assistentes de IA"
-                        : "Websites, systems and AI assistants"}
-                    </span>
-                    <span className="mt-2 h-px w-16 bg-white/10" />
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-                      {techDots.map((tech) => (
-                        <div key={tech.name} className="flex items-center gap-2 text-sm text-zinc-400">
-                          <span className={`h-2 w-2 rounded-full ${tech.color}`} />
-                          {tech.name}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Experience badge */}
-              <div className="absolute -bottom-4 -right-4 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-2 backdrop-blur-sm">
-                <span className="text-sm font-bold text-green-400">
-                  {t.about.experience}
+            <div className="relative mx-auto w-full max-w-[520px] rounded-3xl border border-white/[0.08] bg-[#0a0a0a]/90 p-6 backdrop-blur sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-5">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-400">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  {pt ? "Estúdio liderado pelo fundador" : "Founder-led product studio"}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  {t.about.experience} · PT / EN
                 </span>
               </div>
+
+              <div className="py-6">
+                <span className="block font-sans text-3xl font-semibold uppercase leading-none tracking-[0.28em] text-white sm:text-[34px]">
+                  JE4NDEV
+                </span>
+                <p className="mt-3 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                  Jean Carlos Vargas · VRG Soluções · {pt ? "Brasil · Remoto" : "Brazil · Remote"}
+                </p>
+              </div>
+
+              <dl className="divide-y divide-white/[0.06] border-t border-white/[0.07]">
+                {OPERATING_RULES.map((rule) => (
+                  <div key={rule.index} className="grid grid-cols-[2rem_1fr] gap-3 py-3.5">
+                    <dt className="font-mono text-xs text-cyan-200/80">{rule.index}</dt>
+                    <dd>
+                      <p className="text-sm font-semibold text-zinc-100">{rule.title[locale]}</p>
+                      <p className="mt-1 text-xs leading-5 text-zinc-400">{rule.detail[locale]}</p>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </SectionReveal>
 
           {/* Content */}
-          <SectionReveal delay={0.15}>
+          <SectionReveal delay={0.12}>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-purple-500">
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-200/85">
                 {t.about.label}
               </p>
-              <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 {t.about.name}
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-zinc-400">
+              <p className="mt-6 text-base leading-relaxed text-zinc-300 sm:text-lg">
                 {t.about.bio}
               </p>
               <a
                 href={COMPANY.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={locale === "pt" ? "Ver projetos no GitHub (abre em nova aba)" : "View projects on GitHub (opens in a new tab)"}
+                aria-label={
+                  pt
+                    ? "Ver projetos no GitHub (abre em nova aba)"
+                    : "View projects on GitHub (opens in a new tab)"
+                }
                 data-analytics-event="portfolio-navigation-click"
                 data-cta="about-github"
                 className="mt-7 inline-flex min-h-11 items-center gap-3 rounded-full border border-white/15 bg-white/[0.03] px-5 text-sm font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 <Github size={18} aria-hidden="true" />
-                {locale === "pt" ? "Ver projetos no GitHub" : "View projects on GitHub"}
+                {pt ? "Ver projetos no GitHub" : "View projects on GitHub"}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>

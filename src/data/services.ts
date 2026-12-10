@@ -40,16 +40,16 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Custom software & SaaS MVP development | JE4NDEV",
     },
     metaDescription: {
-      pt: "Transforme conhecimento de setor e um problema recorrente em um primeiro produto testável. Escopo de MVP, sistema ou SaaS com usuários, regras e critérios observáveis — sem promessa de aderência de mercado ou receita.",
-      en: "Build custom software or a SaaS MVP around your users and workflow. JE4NDEV scopes, designs and delivers remote projects in English and Portuguese.",
+      pt: "Transforme conhecimento de setor em um primeiro MVP SaaS ou sistema sob medida testável. Escopo enxuto por marcos, arquitetura evolutiva e código próprio.",
+      en: "Turn your domain knowledge into a focused SaaS MVP or custom software system. Founder-led scoping, clean architecture, and remote delivery in English and Portuguese.",
     },
     hero: {
-      pt: "Do fluxo manual a um produto que sua operação consegue usar, medir e evoluir.",
-      en: "Turn the workflow you know into software people can use. Start with a focused MVP, then improve it with real feedback.",
+      pt: "Transforme seu conhecimento de setor em software próprio — começando pelo menor fluxo testável, sólido para escalar.",
+      en: "Turn the workflow you know into software people rely on. Cut the idea to a focused first slice you can test early and scale cleanly.",
     },
     intro: {
-      pt: "Para fundadores que conhecem de perto um setor, têm acesso a usuários ou a um problema recorrente e querem explorar um produto próprio. Você traz contexto, conhecimento e acesso ao domínio; juntos delimitamos hipóteses, um MVP e sinais que possam ser observados. O projeto transforma o recorte acordado em software, mas não garante product-market fit, receita ou adoção. Hospedagem, serviços externos e manutenção contínua têm custos e condições próprios.",
-      en: "For founders with an idea, professionals with domain knowledge and teams outgrowing spreadsheets. We work together on users, the core workflow and a first release you can test. You work directly with the person building it, with clear milestones and reviews in English or Portuguese. The proposal defines ownership, hosting, integrations and ongoing support.",
+      pt: "Para fundadores e especialistas que conhecem um setor por dentro, têm acesso a usuários reais e querem transformar um problema recorrente em produto próprio ou substituir planilhas por um sistema sob medida. Cortamos sua ideia até o primeiro MVP verificável — com hipóteses claras, regras de negócio reais e código seu desde o início. Hospedagem, serviços de terceiros e evolução contínua ficam transparentes na proposta.",
+      en: "For founders with domain knowledge and teams outgrowing spreadsheets. We narrow your idea into a verifiable first MVP around real users, clear hypotheses, and clean production architecture — directly with the engineer building it. Ownership, hosting, third-party services, and ongoing evolution are laid out clearly in the proposal.",
     },
     buyerFit: [
       {
@@ -161,12 +161,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Connect your tools and reduce repetitive work with AI automation and API integrations. Scoped workflows, exception handling and remote delivery in English.",
     },
     hero: {
-      pt: "Automatize o caminho repetitivo sem perder controle sobre exceções, acesso e decisão humana.",
-      en: "Make your tools work together. Automate repeatable steps and give your team a clear way to handle exceptions.",
+      pt: "Automatize o trabalho repetitivo com código auditável — mantendo logs, tratamento de exceções e decisão humana no controle.",
+      en: "Connect your tools with auditable code. Automate repeatable steps while keeping logs, retries, and human review firmly in control.",
     },
     intro: {
-      pt: "Para empresas que querem criar um sistema para clientes ou equipe e automatizar rotinas com integrações ou bots. O escopo conecta APIs e ferramentas existentes, explicita o que o sistema e o bot podem fazer e prevê acompanhamento de falhas e exceções. Hermes, OpenClaw ou outra ferramenta só entram quando forem adequados ao processo e forem nomeados na proposta; contas de terceiros, volume de uso e manutenção têm condições próprias.",
-      en: "For teams moving the same information between spreadsheets, inboxes and business systems. We map the workflow, connect the APIs you can access and build the agreed automation with validation and a path for human review. AI is added when it helps with interpretation or generation. Usage, third-party accounts and maintenance are defined in the proposal.",
+      pt: "Para operações que perdem horas movendo dados entre planilhas, WhatsApp, CRM, ERP e gateways. Projetamos integrações em código próprio com validação, logs e tratamento de exceções — usando IA apenas onde interpretação ou geração realmente traz ganho. Hermes, OpenClaw ou outra ferramenta entram apenas quando fizerem sentido técnico e constarem na proposta, com contas externas e manutenção acordadas com transparência.",
+      en: "For teams copying the same data across spreadsheets, inboxes, and business tools. We connect your APIs with auditable code, retries, and clear human fallback — adding AI where interpretation or generation genuinely helps. Third-party usage, accounts, and ongoing maintenance are defined upfront in the proposal.",
     },
     buyerFit: [
       {
@@ -267,12 +267,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Get a custom AI assistant for your website, team or personal workflow. Explore Nora and discuss context, integrations, memory and human handoff with JE4NDEV.",
     },
     hero: {
-      pt: "Organize tarefas, tenha apoio para estudar e pesquisar ou facilite etapas do trabalho com um assistente configurado para sua rotina, seus documentos e as ferramentas que você autorizar.",
-      en: "An assistant built around your context: answer questions, collect a useful brief or help with a task using the tools you authorize.",
+      pt: "Um assistente de IA moldado aos seus documentos, tarefas e ferramentas autorizadas — com permissões claras e controle humano.",
+      en: "An AI assistant engineered around your context: answer questions, qualify briefs, or execute bounded workflows using only the tools you authorize.",
     },
     intro: {
-      pt: "Atendemos pessoas físicas e jurídicas. Podemos criar um assistente para sua organização pessoal, estudos e pesquisas, para o trabalho de um profissional autônomo ou para tarefas de uma equipe. Começamos pelo que ele deve ajudar a fazer e definimos contexto, documentos, integrações e permissões. Hermes, OpenClaw ou outra ferramenta podem ser avaliados conforme a tarefa, o ambiente e os acessos necessários. Custos e condições de provedores externos são definidos antes.",
-      en: "For individuals, independent professionals and businesses. Start with a website assistant like Nora, support for your documents or a specific team workflow. We define what it should know, which tools it can use, how memory works and when a person should take over. The interface, deployment, provider usage and maintenance are agreed before the build.",
+      pt: "Para equipes, profissionais autônomos e pessoas físicas que querem um assistente útil de verdade — conectado aos seus documentos, rotina ou sistemas internos, nunca um chatbot genérico. Definimos a tarefa exata, política de memória, integrações e permissões antes do build; Hermes ou OpenClaw podem ser avaliados quando adequados ao ambiente. Custos de provedor externo e manutenção ficam claros na proposta.",
+      en: "For businesses, independent professionals, and individuals who need a grounded assistant — from a live website concierge like Nora to a permissioned team workflow. We define the exact task, memory policy, tools, and human handoff before building, evaluating Hermes or OpenClaw when fit for the runtime. Provider usage and ongoing maintenance are agreed upfront.",
     },
     buyerFit: [
       {
@@ -394,12 +394,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Present your services or product with a custom website built for clear messaging, responsive browsing and contact. Remote design and development in English.",
     },
     hero: {
-      pt: "Um site que apresenta seu trabalho ou sua empresa e ajuda cada visitante a encontrar o próximo passo.",
-      en: "Show people what you do, why it matters and how to take the next step. A website designed around your offer.",
+      pt: "Um site rápido e direto ao ponto que explica seu valor em segundos e conduz o visitante certo ao contato.",
+      en: "A fast, high-clarity website that explains what you do in seconds and moves the right visitor straight to action.",
     },
     intro: {
-      pt: "Para pessoas físicas, profissionais autônomos e empresas que precisam de uma presença digital clara, seja um portfólio pessoal ou um site para apresentar serviços, produtos e informações institucionais. Definimos páginas, conteúdo disponível, identidade visual, formulários e integrações antes de construir. Redação especializada, fotografia, domínio, hospedagem, manutenção contínua e serviços de terceiros só fazem parte quando estiverem descritos na proposta.",
-      en: "For individuals, independent professionals and businesses that need a portfolio, service website or product presence. We agree on the audience, content, visual identity and contact flow, then build and review a responsive site together. English and Portuguese versions, technical SEO and a custom assistant can be scoped when useful. Content production, hosting and ongoing support are listed in the proposal.",
+      pt: "Para empresas, founders e profissionais autônomos que precisam de uma presença digital autoral — rápida no celular, clara na proposta de valor e estruturada para gerar conversas qualificadas. Alinhamos páginas, identidade visual, formulários e integrações antes de construir, deixando redação, fotografia, domínio, hospedagem e manutenção definidos com clareza na proposta.",
+      en: "For companies, founders, and independent professionals who need a sharp product or service website. We align on audience, page structure, visual identity, and contact flow, then ship a fast, responsive site you can review live. Bilingual EN/PT setup, technical SEO, and live chat can be included cleanly in scope alongside transparent hosting and support terms.",
     },
     buyerFit: [
       { pt: "Você depende de redes sociais ou indicações, mas ainda não tem um lugar próprio para apresentar seu trabalho ou sua oferta.", en: "You rely on social media or referrals but lack a dedicated place to showcase your work or offer." },
@@ -452,12 +452,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Launch a focused landing page for your service, product or campaign. Clear messaging, responsive design and an agreed contact flow, with delivery in English.",
     },
     hero: {
-      pt: "Uma página de campanha com mensagem consistente e um próximo passo fácil de entender.",
-      en: "Give one offer a clear story and one useful next step. A focused page for a launch, service or campaign.",
+      pt: "Uma página focada em uma única oferta, com prova verificável e um próximo passo sem atrito.",
+      en: "Give one offer a sharp narrative, real proof, and one frictionless next step — engineered for speed on desktop and mobile.",
     },
     intro: {
-      pt: "Para lançar uma oferta, evento, produto ou campanha que precisa de uma página própria em vez de dispersar a mensagem em vários canais. Definimos público, promessa verificável, conteúdo, CTA e integrações de acordo com os materiais disponíveis. Mídia paga, estratégia de campanha, redação, produção de conteúdo, ferramentas externas e operação contínua não estão incluídas sem previsão na proposta.",
-      en: "For a product, event, offer or campaign that needs its own page instead of splitting the message across channels. We define the audience, supportable message, content, CTA and integrations based on available materials. Paid media, campaign strategy, copywriting, content production, external tools and ongoing operation are excluded unless specified in the proposal.",
+      pt: "Para lançar um produto, serviço ou campanha que precisa de uma página dedicada em vez de diluir a atenção em vários links. Estruturamos público, argumento verificável, fluxo de captura e integrações sob medida para a sua oferta — com escopo claro do que entra no desenvolvimento e o que fica a cargo de mídia ou conteúdo.",
+      en: "For a product launch, offer, or campaign that needs a dedicated destination instead of splitting attention across generic pages. We structure the audience narrative, verifiable proof, responsive layout, and capture flow around your available assets, keeping development deliverables distinct from media buying or ongoing campaign operations.",
     },
     buyerFit: [
       { pt: "Uma campanha precisa de uma página de destino com uma oferta e ação principais bem definidas.", en: "A campaign needs a destination page with one clearly defined offer and primary action." },

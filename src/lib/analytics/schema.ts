@@ -9,6 +9,8 @@ const tokenSchema = z
 const pathSchema = z.string().min(1).max(256).startsWith("/");
 
 export const ANALYTICS_EVENT_NAMES = [
+  "blueprint-generated",
+  "blueprint-shared",
   "email-click",
   "lead-cta-click",
   "nora-contact-form-open",

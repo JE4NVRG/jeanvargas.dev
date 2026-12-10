@@ -109,7 +109,7 @@ export default async function ProjectPage({ params }: Props) {
       },
       author: {
         "@type": "Person",
-        name: "JE4NDEV",
+        name: "Jean Carlos Vargas",
         url: SITE_URL,
       },
       ...(project.links.live ? { sameAs: [project.links.live] } : {}),

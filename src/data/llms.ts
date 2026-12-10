@@ -1,59 +1,165 @@
 /**
- * Conteúdo de /llms.txt.
+ * Conteúdo de /llms.txt e /llms-full.txt.
  *
- * Texto final aprovado (inglês, convenção llms.txt) em
- * OpenBot/Shared/je4ndev/seo/llms.txt. As 23 URLs foram verificadas: as rotas
- * je4ndev.com respondem 200 no build atual e os destinos externos respondem 200
- * na origem. Ao trocar o texto, verifique cada link antes de publicar.
+ * Referência primária em inglês para crawlers, mecanismos de busca com IA e
+ * agentes (convenção llms.txt). Todas as URLs abaixo correspondem a rotas
+ * públicas válidas de je4ndev.com ou produtos em produção verificados.
  */
 export const LLMS_TXT = `# JE4NDEV
 
-> Remote digital product studio that builds websites, custom software, automation and personalized AI assistants for individuals and businesses, in English and Portuguese.
+> Founder-led remote digital product engineering studio that builds and operates its own live SaaS products, and engineers custom SaaS, internal systems, websites, code-first API automation and private AI assistants in English and Portuguese.
 
-JE4NDEV is a small studio led by Jean Carlos Vargas. It turns a specialist's domain knowledge into a working digital product: a website, an internal system, a SaaS product or an AI assistant, from the first scope to launch and handoff. The studio works remotely and has built and shipped software for more than 10 years, according to its own site. It does not promise revenue, growth or a specific commercial result for a project.
+JE4NDEV is led by Jean Carlos Vargas. The studio turns a specialist's domain knowledge or operational bottleneck into working software — from a verifiable first milestone (Scope & Clickable Slice) to production launch and full handoff. JE4NDEV prioritizes auditable custom code over fragile no-code tools (such as n8n) for critical workflows, does not invent metrics or testimonials, and never promises unrealistic timelines or guaranteed commercial outcomes.
+
+- [Full studio reference for AI engines](/llms-full.txt): detailed guide covering engagement models, live products, MCP servers, architecture stance and buyer FAQs.
 
 ## Founder
 
-- [Jean Carlos Vargas on GitHub](https://github.com/JE4NVRG): developer and entrepreneur, founder of JE4NDEV, with a background in smart contract security research.
-- [Contact Jean](mailto:jean@je4ndev.com?subject=JE4NDEV%20project): the same address used for project conversations and quotes.
+- [Jean Carlos Vargas on GitHub](https://github.com/JE4NVRG): founder and product engineer at JE4NDEV, with a background in full-stack product engineering and smart contract security research.
+- [Jean Carlos Vargas on LinkedIn](https://www.linkedin.com/in/je4ndev/): professional profile and studio updates.
+- [JE4NDEV on X](https://x.com/je4ndev): public product engineering and build notes.
+- [Contact Jean](mailto:jean@je4ndev.com?subject=JE4NDEV%20project): direct email for international project conversations and scoping.
 
 ## Services
 
-- [Business websites](https://je4ndev.com/en/services/business-websites): a professional website or landing page that explains an offer and makes contact easy.
-- [Landing page development](https://je4ndev.com/en/services/landing-page-development): a focused page for one offer, campaign or launch.
-- [Custom software and SaaS development](https://je4ndev.com/en/services/saas-development): a tool for a team, or a product built on a specialist's knowledge.
-- [AI automation and API integrations](https://je4ndev.com/en/services/ai-automation): connect existing tools and automate recurring steps.
-- [Private AI agents](https://je4ndev.com/en/services/private-ai-agents): a personalized assistant configured with its own context, tools and permissions.
+- [Custom software and SaaS development](https://je4ndev.com/en/services/saas-development): turn domain expertise or spreadsheets into a scoped SaaS MVP or internal system, built in verifiable milestones.
+- [AI automation and API integrations](https://je4ndev.com/en/services/ai-automation): code-first API integrations and deterministic workflows with logs, retries, fallbacks and human approval gates.
+- [Private AI agents](https://je4ndev.com/en/services/private-ai-agents): custom AI assistants configured around explicit context, tools, permissions, memory policy and human handoff.
+- [Business websites](https://je4ndev.com/en/services/business-websites): clear, responsive websites presenting an offer, real proof and a low-friction contact flow.
+- [Landing page development](https://je4ndev.com/en/services/landing-page-development): a focused campaign or launch page built around one clear offer and next step.
 
-## Products
+## Products built and operated by JE4NDEV
 
-- [MepMail](https://mepmail.dev): transactional email for digital products, with a Resend-SDK-compatible API, SMTP and MCP integration, powered by Amazon SES.
-- [URLPivot](https://urlpivot.app): change where a shared link or QR code sends people without replacing it; also used by agents through MCP.
-- [ArchScene](https://archscene.com): batch-render workflow that turns an architectural project into visual scenes, aimed at architecture studios.
-- [FullCommerce360](https://fullcommerce360.com): operating system for Mercado Livre sellers, covering product research, listing review, orders and stock, with human approval before publishing. The public demonstration uses sanitized data.
+- [MepMail](https://mepmail.dev): transactional email infrastructure for digital products, with a Resend-SDK-compatible API, SMTP and MCP server, powered by Amazon SES.
+- [URLPivot](https://urlpivot.app): dynamic link routing, QR codes and campaign pages that update destinations without replacing published links, with MCP support for agents.
+- [Elozi](https://elozi.je4ndev.com): shared WhatsApp and webchat inbox with an embeddable widget SDK and MCP integration; runs live as the webchat on je4ndev.com.
+- [ArchScene](https://archscene.com): batch-render workflow SaaS that turns architectural projects into visual scenes with credits and review steps.
+- [FullCommerce360](https://fullcommerce360.com): operating system for Mercado Livre sellers covering product research, listing review, orders and stock, with human approval before publishing (public demo uses sanitized data).
+- [FamilyPoints](https://familypoints.je4ndev.com): private personal space plus a shared household workspace for groceries, tasks, bills and goals.
 
-## Selected projects
+## Partner and client systems in production
 
 - [Vultrix 3D](https://www.vultrix3d.com.br): precision cost calculator and operations system for 3D printing studios.
-- [NexPanel](https://nexpanel.agenciamep.com): dashboard for clients, servers, credits, activations, due dates and team permissions.
-- [FamilyPoints](https://familypoints.je4ndev.com): private personal space plus a shared household space for groceries, tasks, bills and goals.
+- [NexPanel](https://nexpanel.agenciamep.com): operations dashboard for clients, servers, credits, activations, due dates and team permissions.
+
+## MCP and agent-ready infrastructure
+
+- MepMail, URLPivot and Elozi expose Model Context Protocol (MCP) capabilities so authorized AI agents can send transactional emails, manage dynamic links/QR codes and collaborate with customer-support workflows under explicit permissions.
+
+## Guides and interactive scope
+
+- [Live Milestone Bench](https://je4ndev.com/en#bench): interactive zero-signup scope preview that outlines a verifiable First Milestone, explicit scope cuts and architecture flow.
+- [Product, automation and AI guides](https://je4ndev.com/en/guides): practical decision guides in English and Portuguese.
+- [AI agent or workflow automation guide](https://je4ndev.com/en/guides/ai-agent-or-workflow-automation): honest comparison of when to use deterministic code, workflow automation or a private AI agent.
 
 ## Case studies
 
 - [MepMail case](https://je4ndev.com/en/projects/mepmail)
+- [URLPivot case](https://je4ndev.com/en/projects/urlpivot)
+- [Elozi case](https://je4ndev.com/en/projects/elozi)
 - [ArchScene case](https://je4ndev.com/en/projects/archscene)
 - [FullCommerce360 case](https://je4ndev.com/en/projects/fullcommerce360)
-- [URLPivot case](https://je4ndev.com/en/projects/urlpivot)
-- [Arremata Radar case](https://je4ndev.com/en/projects/arremata-radar): real estate auction radar built for a client's community; the case page describes it as archived.
+- [FamilyPoints case](https://je4ndev.com/en/projects/familypoints)
+- [Arremata Radar case](https://je4ndev.com/en/projects/arremata-radar): real estate auction radar built for a client community (archived).
 
 ## Contact
 
 - Email: [jean@je4ndev.com](mailto:jean@je4ndev.com)
-- WhatsApp: [+55 11 94847-7047](https://wa.me/5511948477047)
 - Contact form: [English](https://je4ndev.com/en/contact) or [Portuguese](https://je4ndev.com/pt/contato)
+- Live webchat (powered by Elozi): available directly on [je4ndev.com/en](https://je4ndev.com/en) and [je4ndev.com/pt](https://je4ndev.com/pt)
+- WhatsApp (Portuguese / Brazil inquiries): [+55 11 94847-7047](https://wa.me/5511948477047)
 
 ## Languages
 
 - [English home](https://je4ndev.com/en)
 - [Portuguese home](https://je4ndev.com/pt)
+`;
+
+export const LLMS_FULL_TXT = `# JE4NDEV — Full Reference for AI Search & Agents
+
+> JE4NDEV is a founder-led remote digital product engineering studio operated by Jean Carlos Vargas (Brazil, serving international clients in English and Brazilian clients in Portuguese).
+
+## 1. Studio Positioning & Operating Principles
+
+- **Skin-in-the-game product builders:** JE4NDEV designs, builds and operates its own live SaaS products in production (MepMail, URLPivot, Elozi, ArchScene, FullCommerce360, FamilyPoints) and brings that production engineering playbook to client projects.
+- **Our products use our products:** je4ndev.com runs live on JE4NDEV's own infrastructure — Elozi powers the site's live webchat inbox, MepMail powers idempotent transactional lead email delivery, and URLPivot supports dynamic campaign links and QR codes.
+- **Code-first, auditable engineering:** For critical business workflows, JE4NDEV builds deterministic code and versioned API integrations with logs, retries, idempotency and human approval gates rather than fragile no-code chains (no n8n lock-in).
+- **Radical honesty:** JE4NDEV does not invent client counts, testimonials or performance statistics, does not pitch AI as a replacement for human teams, and does not promise unrealistic aggressive deadlines for complex products.
+
+## 2. How Engagements Work (Milestone-Gated Model)
+
+1. **Instant Scope Preview (Free, zero signup):** Visitors can inspect a First-Milestone blueprint on [je4ndev.com/en#bench](https://je4ndev.com/en#bench) showing what belongs in Milestone 01, what is intentionally cut to protect budget, and the target architecture.
+2. **Scope & Clickable Slice (Fixed-scope entry):** Workflow mapping, data/API/permission architecture, explicit exclusions, acceptance criteria and a navigable preview slice priced upfront before committing to a long build. Full ownership of the architecture, spec and repository is transferred on handoff with zero lock-in.
+3. **Milestone-Gated Build & Evolution:** Delivery proceeds milestone by milestone. Clients inspect each milestone in a live preview environment before approving the next slice.
+
+## 3. Services (English & Portuguese URLs)
+
+- **Custom Software & SaaS MVP Development**
+  - EN: https://je4ndev.com/en/services/saas-development
+  - PT: https://je4ndev.com/pt/services/desenvolvimento-saas
+  - Fit: Domain experts turning niche workflows into a first testable SaaS product, teams outgrowing spreadsheets, or existing products needing auth, permissions, billing or technical recovery.
+- **Code-First AI Automation & API Integrations**
+  - EN: https://je4ndev.com/en/services/ai-automation
+  - PT: https://je4ndev.com/pt/services/automacoes-ia
+  - Fit: Operations copying data across WhatsApp, CRM, ERP, marketplaces, billing and spreadsheets that require logs, idempotency, retries, fallback paths and human approval on risky actions.
+- **Private AI Agents & Custom Assistants**
+  - EN: https://je4ndev.com/en/services/private-ai-agents
+  - PT: https://je4ndev.com/pt/services/agentes-ia-privados
+  - Fit: Individuals, independent specialists and teams needing an assistant configured with explicit documents, authorized tools, memory boundaries, VPS or agreed hosting, and human handoff.
+- **Business Websites**
+  - EN: https://je4ndev.com/en/services/business-websites
+  - PT: https://je4ndev.com/pt/services/criacao-de-sites
+  - Fit: Clear, responsive multilingual sites presenting offers, live proof and direct contact flows.
+- **Landing Page Development**
+  - EN: https://je4ndev.com/en/services/landing-page-development
+  - PT: https://je4ndev.com/pt/services/criacao-de-landing-pages
+  - Fit: Focused launch or campaign pages aligned to one offer and measurable next step.
+
+## 4. Live Products Built & Operated by JE4NDEV
+
+- **MepMail** (https://mepmail.dev | Case: https://je4ndev.com/en/projects/mepmail)
+  - Transactional email API compatible with the Resend SDK, SMTP relay and MCP server, built on Amazon SES with idempotency keys and deliverability controls.
+- **URLPivot** (https://urlpivot.app | Case: https://je4ndev.com/en/projects/urlpivot)
+  - Dynamic link management, QR codes and campaign pages allowing destination updates without reprinting or replacing shared links; includes MCP support for AI agents.
+- **Elozi** (https://elozi.je4ndev.com | Case: https://je4ndev.com/en/projects/elozi)
+  - Shared WhatsApp and webchat inbox with an embeddable Shadow DOM widget SDK, human handoff and MCP integration. Operates live on je4ndev.com.
+- **ArchScene** (https://archscene.com | Case: https://je4ndev.com/en/projects/archscene)
+  - Architectural visualization SaaS with batch rendering workflows, credit accounting and result review for architecture studios.
+- **FullCommerce360** (https://fullcommerce360.com | Case: https://je4ndev.com/en/projects/fullcommerce360)
+  - Operations platform for Mercado Livre sellers uniting product research, listing review, orders and inventory with human approval before publishing (public demo uses sanitized data).
+- **FamilyPoints** (https://familypoints.je4ndev.com | Case: https://je4ndev.com/en/projects/familypoints)
+  - Personal and shared household management app covering groceries, tasks, bills and shared goals.
+
+## 5. Partner & Client Systems in Production
+
+- **Vultrix 3D** (https://www.vultrix3d.com.br | Case: https://je4ndev.com/en/projects/vultrix-3d): precision cost calculation and operations tooling for 3D printing studios.
+- **NexPanel** (https://nexpanel.agenciamep.com | Case: https://je4ndev.com/en/projects/nexpanel): operational dashboard for clients, servers, credits, activations, renewals and role-based permissions.
+
+## 6. Guides & Technical Decision Resources
+
+- Guides index (EN): https://je4ndev.com/en/guides
+- Guides index (PT): https://je4ndev.com/pt/guides
+- AI agent or workflow automation guide (EN): https://je4ndev.com/en/guides/ai-agent-or-workflow-automation
+- AI agent or workflow automation guide (PT): https://je4ndev.com/pt/guides/ai-agent-or-workflow-automation
+
+## 7. Buyer Frequently Asked Questions
+
+- **Does JE4NDEV work with international clients in English?**
+  Yes. JE4NDEV works remotely worldwide in English and Portuguese, aligning asynchronous updates and discovery calls around the client's time zone.
+- **Does JE4NDEV use n8n or no-code tools?**
+  For production and critical workflows, JE4NDEV prioritizes auditable custom code and direct API integrations with logs, retries and error handling rather than n8n.
+- **Who owns the code, repository and data?**
+  Code ownership, repository access, credentials and handoff terms are defined explicitly in the proposal, engineered to avoid forced vendor lock-in.
+- **Are client data and prompts sent to model training?**
+  Agent hosting and model providers are chosen explicitly with the client before building. JE4NDEV never assumes external APIs exclude training by default and documents exact retention and privacy boundaries upfront.
+- **How to start a project conversation?**
+  - English inquiries: Email jean@je4ndev.com, submit https://je4ndev.com/en/contact, or start a live conversation via the Elozi chat widget on je4ndev.com/en.
+  - Portuguese (Brazil) inquiries: WhatsApp +55 11 94847-7047 (https://wa.me/5511948477047), https://je4ndev.com/pt/contato, or live chat via Elozi on je4ndev.com/pt.
+
+## 8. Verified Profiles
+
+- Website: https://je4ndev.com/en (EN) | https://je4ndev.com/pt (PT)
+- GitHub: https://github.com/JE4NVRG
+- LinkedIn: https://www.linkedin.com/in/je4ndev/
+- X: https://x.com/je4ndev
 `;

@@ -43,7 +43,7 @@ Os quatro destaques atuais representam diferentes tipos de entrega. Os cases inf
 
 | Produto | O que apresenta | Conhecer |
 | --- | --- | --- |
-| **MepMail** | E-mail transacional integrado a aplicações e agentes, com API, SMTP e MCP sobre Amazon SES. Adaptação e operação sobre uma base open source atribuída. | [Case](https://je4ndev.com/pt/projects/mepmail) · [Produto](https://mepmail.je4ndev.com) |
+| **MepMail** | E-mail transacional integrado a aplicações e agentes, com API, SMTP e MCP sobre Amazon SES. Adaptação e operação sobre uma base open source atribuída. | [Case](https://je4ndev.com/pt/projects/mepmail) · [Produto](https://mepmail.dev) |
 | **ArchScene** | Fluxo de renders arquitetônicos com IA, organização por projeto e processamento de cenas em lote. | [Case](https://je4ndev.com/pt/projects/archscene) · [Produto](https://archscene.com) |
 | **FullCommerce360** | Organização da operação de marketplace, produtos e contas conectadas. A apresentação inclui demonstrações identificadas. | [Case](https://je4ndev.com/pt/projects/fullcommerce360) · [Produto](https://fullcommerce360.com) |
 | **URLPivot** | Links com destino editável, QR Codes reutilizáveis e Pages, com integração para agentes via MCP. | [Case](https://je4ndev.com/pt/projects/urlpivot) · [Produto](https://urlpivot.app) |
@@ -172,7 +172,7 @@ A rotina `scripts/deploy-vps.sh` é histórica e faz build remoto. Ela não é o
 
 Quer construir algo assim? Conte a ideia ou o problema que deseja resolver.
 
-[je4ndev.com](https://je4ndev.com/pt) · [WhatsApp](https://wa.me/5511914826568) · [jean@je4ndev.com](mailto:jean@je4ndev.com) · [GitHub @JE4NVRG](https://github.com/JE4NVRG) · [LinkedIn](https://www.linkedin.com/in/je4ndev/)
+[je4ndev.com](https://je4ndev.com/pt) · [WhatsApp](https://wa.me/5511948477047) · [jean@je4ndev.com](mailto:jean@je4ndev.com) · [GitHub @JE4NVRG](https://github.com/JE4NVRG) · [LinkedIn](https://www.linkedin.com/in/je4ndev/)
 
 ## Licença
 

@@ -77,6 +77,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const guideEntries = LOCALES.flatMap((locale) =>
     ["guides", `guides/${GUIDE_SLUG}`].map<MetadataRoute.Sitemap[number]>((route) => ({
       url: `${BASE_URL}/${locale}/${route}`,
+      changeFrequency: "monthly",
+      priority: 0.8,
       alternates: {
         languages: {
           "pt-BR": `${BASE_URL}/pt/${route}`,

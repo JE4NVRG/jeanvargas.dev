@@ -17,23 +17,26 @@ interface ProjectLinksProps {
   project: Project;
   labels: LinkLabels;
   compact?: boolean;
+  locale?: "en" | "pt";
 }
 
-function getContactUrl(project: Project) {
-  const message = `Olá! Quero conversar sobre um sistema parecido com ${project.title}.`;
+function getContactUrl(project: Project, locale: "en" | "pt" = "pt") {
+  const message = locale === "en"
+    ? `Hi! I would like to discuss a system similar to ${project.title}.`
+    : `Olá! Quero conversar sobre um sistema parecido com ${project.title}.`;
   return `${WHATSAPP_BASE}?text=${encodeURIComponent(message)}`;
 }
 
-export function getPrimaryProjectUrl(project: Project) {
+export function getPrimaryProjectUrl(project: Project, locale: "en" | "pt" = "pt") {
   if (project.primaryCta === "live") return project.links.live;
   if (project.primaryCta === "github") return project.links.github;
   if (project.primaryCta === "docs") return project.links.docs;
-  if (project.primaryCta === "contact") return getContactUrl(project);
+  if (project.primaryCta === "contact") return getContactUrl(project, locale);
   return undefined;
 }
 
-export function ProjectLinks({ project, labels, compact = false }: ProjectLinksProps) {
-  const primaryUrl = getPrimaryProjectUrl(project);
+export function ProjectLinks({ project, labels, compact = false, locale = "pt" }: ProjectLinksProps) {
+  const primaryUrl = getPrimaryProjectUrl(project, locale);
   const primaryLabel =
     project.primaryCta === "live"
       ? labels.live

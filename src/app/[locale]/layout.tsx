@@ -175,7 +175,11 @@ function buildStructuredData(locale: Locale) {
           },
         })),
       },
-      sameAs: ["https://www.linkedin.com/in/je4ndev/"],
+      sameAs: [
+        "https://www.linkedin.com/in/je4ndev/",
+        "https://github.com/JE4NVRG",
+        "https://x.com/je4ndev",
+      ],
       founder: { "@id": `${SITE_URL}/#jean` },
       areaServed: ["BR", "Worldwide"],
     },
@@ -187,7 +191,11 @@ function buildStructuredData(locale: Locale) {
       jobTitle: isEn ? "Founder and product engineer" : "Fundador e engenheiro de produto",
       url: `${SITE_URL}/${locale}`,
       worksFor: { "@id": `${SITE_URL}/#organization` },
-      sameAs: ["https://www.linkedin.com/in/je4ndev/", "https://github.com/JE4NVRG"],
+      sameAs: [
+        "https://www.linkedin.com/in/je4ndev/",
+        "https://github.com/JE4NVRG",
+        "https://x.com/je4ndev",
+      ],
     },
     {
       "@context": "https://schema.org",
@@ -198,6 +206,73 @@ function buildStructuredData(locale: Locale) {
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: isEn ? "en" : "pt-BR",
     },
+    ...[
+      {
+        slug: "mepmail",
+        name: "MepMail",
+        url: "https://mepmail.dev",
+        category: "DeveloperApplication",
+        description: isEn
+          ? "Transactional email infrastructure with a Resend-SDK-compatible API, SMTP and MCP integration powered by Amazon SES."
+          : "Infraestrutura de e-mail transacional com API compatível com Resend SDK, SMTP e MCP sobre Amazon SES.",
+      },
+      {
+        slug: "urlpivot",
+        name: "URLPivot",
+        url: "https://urlpivot.app",
+        category: "BusinessApplication",
+        description: isEn
+          ? "Dynamic links, QR codes and campaign pages whose destinations update without replacing published URLs, with MCP support."
+          : "Links dinâmicos, QR codes e páginas de campanha com atualização de destino sem trocar URLs publicadas e suporte a MCP.",
+      },
+      {
+        slug: "elozi",
+        name: "Elozi",
+        url: "https://elozi.je4ndev.com",
+        category: "BusinessApplication",
+        description: isEn
+          ? "Shared WhatsApp and webchat inbox with an embeddable widget SDK, human handoff and MCP integration."
+          : "Caixa compartilhada de WhatsApp e webchat com SDK incorporável, transição para atendimento humano e integração MCP.",
+      },
+      {
+        slug: "archscene",
+        name: "ArchScene",
+        url: "https://archscene.com",
+        category: "DesignApplication",
+        description: isEn
+          ? "Batch architectural rendering SaaS with credit accounting and review workflows for architecture studios."
+          : "SaaS de renderização arquitetônica em lote com créditos e revisão de resultados para escritórios de arquitetura.",
+      },
+      {
+        slug: "fullcommerce360",
+        name: "FullCommerce360",
+        url: "https://fullcommerce360.com",
+        category: "BusinessApplication",
+        description: isEn
+          ? "Operating system for Mercado Livre sellers combining product research, listing review, orders and stock with human approval."
+          : "Sistema operacional para vendedores do Mercado Livre reunindo pesquisa, revisão de anúncios, pedidos e estoque com aprovação humana.",
+      },
+      {
+        slug: "familypoints",
+        name: "FamilyPoints",
+        url: "https://familypoints.je4ndev.com",
+        category: "LifestyleApplication",
+        description: isEn
+          ? "Personal and shared household workspace for groceries, tasks, bills and family goals."
+          : "Espaço pessoal e doméstico compartilhado para compras, tarefas, contas e metas da família.",
+      },
+    ].map((product) => ({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#product-${product.slug}`,
+      name: product.name,
+      url: product.url,
+      applicationCategory: product.category,
+      operatingSystem: "Web",
+      description: product.description,
+      creator: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    })),
   ];
 }
 
@@ -220,18 +295,6 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Reserve the scrubbed hero height before the first paint. The scroll scene
-            grows the hero from 797px to 230svh once GSAP attaches (~0.8s), which used
-            to shift the whole page by 758px (CLS 0.808 desktop). This mirrors
-            sceneQuery plus shouldLoadStudioMedia, so reduced-motion, save-data and
-            coarse-pointer visitors keep the compact hero and never get a dead
-            pinned stage. Kept as an attribute (not a class) so CSS modules stay free
-            of global class names. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var d=document.documentElement,c=navigator.connection||{},q=window.matchMedia('(min-width:1024px) and (min-height:700px)');var on=function(){return q.matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!window.matchMedia('(pointer: coarse)').matches&&!c.saveData&&['slow-2g','2g','3g'].indexOf(c.effectiveType||'')<0;};if(on())d.setAttribute('data-hero-scene','');q.addEventListener('change',function(e){if(!e.matches)d.removeAttribute('data-hero-scene');});}catch(e){}})()`,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildStructuredData(activeLocale)) }}

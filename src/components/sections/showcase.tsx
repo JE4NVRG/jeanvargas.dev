@@ -173,11 +173,24 @@ function ShowcaseItem({ project, index, total, alignRight, locale, viewLabel, t 
             ))}
           </div>
 
-          <a href={`${COMPANY.whatsappUrl}?text=${encodeURIComponent(t.work.likeWhatsappTemplate.replace("{project}", project.title))}`}
-            target="_blank" rel="noopener noreferrer" data-analytics-event="lead-cta-click" data-cta="project-build-similar" data-project={project.slug} data-offer="diagnosis-first-milestone"
-            className={styles.buildCta}>
-            {locale === "pt" ? "Quero construir algo assim" : "Let's build something like this"}<ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          {locale === "en" ? (
+            <Link
+              href="/en/contact"
+              data-analytics-event="portfolio-navigation-click"
+              data-cta="project-build-similar"
+              data-project={project.slug}
+              data-offer="diagnosis-first-milestone"
+              className={styles.buildCta}
+            >
+              Let&apos;s build something like this<ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          ) : (
+            <a href={`${COMPANY.whatsappUrl}?text=${encodeURIComponent(t.work.likeWhatsappTemplate.replace("{project}", project.title))}`}
+              target="_blank" rel="noopener noreferrer" data-analytics-event="lead-cta-click" data-cta="project-build-similar" data-project={project.slug} data-offer="diagnosis-first-milestone"
+              className={styles.buildCta}>
+              Quero construir algo assim<ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link

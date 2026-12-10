@@ -351,7 +351,7 @@ export function ProjectUniverse() {
           })}
         </div>
 
-        {isDefaultView && filtered.length > 3 ? (
+        {isDefaultView && filtered.length > 6 ? (
           <div className="mt-8 flex justify-center">
             <button
               type="button"

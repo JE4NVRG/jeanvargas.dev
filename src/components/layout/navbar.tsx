@@ -305,28 +305,35 @@ export function Navbar() {
                 <div className="flex-1" />
 
                 {/* CTA */}
-                <motion.a
-                  href="mailto:jean@je4ndev.com"
-                  data-analytics-event="lead-cta-click"
-                  data-cta="mobile-menu-email"
-                  data-offer="diagnosis-first-milestone"
-                  className={btnPrimary}
+                <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.35 }}
                 >
-                  jean@je4ndev.com
-                </motion.a>
+                  <Link
+                    href={contactPageHref}
+                    onClick={closeMobile}
+                    data-analytics-event="portfolio-navigation-click"
+                    data-cta="mobile-menu-contact"
+                    className={`${btnPrimary} w-full`}
+                  >
+                    {t.nav.contact}
+                  </Link>
+                </motion.div>
 
-                {/* Social hint */}
-                <motion.p
-                  className="mt-4 text-center text-xs text-zinc-400"
+                {/* Direct email hint */}
+                <motion.a
+                  href={`mailto:${COMPANY.email}`}
+                  data-analytics-event="lead-cta-click"
+                  data-cta="mobile-menu-email"
+                  data-offer="diagnosis-first-milestone"
+                  className="mt-4 text-center text-xs text-zinc-400 transition-colors hover:text-zinc-200"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.4 }}
                 >
-                  je4ndev.com
-                </motion.p>
+                  {COMPANY.email}
+                </motion.a>
               </div>
             </motion.div>
           </motion.div>

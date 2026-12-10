@@ -372,19 +372,57 @@ export default async function ServicePage({ params }: Props) {
                 ? "Descreva o fluxo atual, quem usa e onde ele trava. Eu devolvo perguntas objetivas e um primeiro marco possível."
                 : "Describe the current workflow, who uses it and where it breaks. I will return objective questions and a possible first milestone.")}
           </p>
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-analytics-event="lead-cta-click"
-            data-cta={`service-page-${offer.id}-footer`}
-            data-service={offer.id}
-            data-offer="diagnosis-first-milestone"
-            className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-cyan-100"
-          >
-            <MessageCircle className="h-4 w-4" />
-            {isPt ? "Descrever meu caso" : "Describe my case"}
-          </a>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            {isPt ? (
+              <>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-analytics-event="lead-cta-click"
+                  data-cta={`service-page-${offer.id}-footer`}
+                  data-service={offer.id}
+                  data-offer="diagnosis-first-milestone"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-cyan-100"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Descrever meu caso
+                </a>
+                <Link
+                  href="/pt/contato"
+                  data-analytics-event="portfolio-navigation-click"
+                  data-cta={`service-page-${offer.id}-footer-form`}
+                  data-service={offer.id}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.04]"
+                >
+                  Prefiro usar o formulário
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/en/contact"
+                  data-analytics-event="portfolio-navigation-click"
+                  data-cta={`service-page-${offer.id}-footer-form`}
+                  data-service={offer.id}
+                  data-offer="diagnosis-first-milestone"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-cyan-100"
+                >
+                  Describe my case
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href={contactEmailHref(locale, offer.label[locale])}
+                  data-analytics-event="lead-cta-click"
+                  data-cta={`service-page-${offer.id}-footer-email`}
+                  data-service={offer.id}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.04]"
+                >
+                  Send an email
+                </a>
+              </>
+            )}
+          </div>
         </div>
       </section>
     </main>

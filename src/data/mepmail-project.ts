@@ -62,16 +62,16 @@ export const mepMailProject: Project = {
     { value: "AGPL", label: { pt: "Base open source atribuída", en: "Attributed open-source foundation" }, color: "pink", verified: true },
   ],
   links: {
-    live: "https://mepmail.je4ndev.com",
+    live: "https://mepmail.dev",
     github: "https://github.com/JE4NVRG/mepmail",
-    docs: "https://docs-mepmail.je4ndev.com",
+    docs: "https://docs.mepmail.dev",
   },
   primaryCta: "live",
   image: "/projects/captures/mepmail-templates-public.webp",
   coverImage: "/projects/captures/mepmail-home-latest.webp",
   assetReview: {
     status: "approved",
-    sourceUrl: "https://mepmail.je4ndev.com",
+    sourceUrl: "https://mepmail.dev",
     reviewedAt: "2026-09-30",
     note: {
       pt: "Galeria real de templates apresentada na página pública atual do MepMail. Mostra templates, não métricas comerciais ou uma jornada de cliente validada neste case.",
