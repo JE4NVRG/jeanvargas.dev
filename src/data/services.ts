@@ -36,12 +36,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Custom software and SaaS MVP development",
     },
     metaTitle: {
-      pt: "Desenvolvimento de SaaS sob medida | JE4NDEV",
-      en: "Custom software & SaaS MVP development | JE4NDEV",
+      pt: "Desenvolvimento de SaaS e MVP Sob Medida | JE4NDEV",
+      en: "Custom SaaS MVP & Software Engineering Studio | JE4NDEV",
     },
     metaDescription: {
-      pt: "Transforme conhecimento de setor em um primeiro MVP SaaS ou sistema sob medida testável. Escopo enxuto por marcos, arquitetura evolutiva e código próprio.",
-      en: "Turn your domain knowledge into a focused SaaS MVP or custom software system. Founder-led scoping, clean architecture, and remote delivery in English and Portuguese.",
+      pt: "Transforme conhecimento de setor em um MVP SaaS ou sistema sob medida. Operamos 6 produtos no ar e entregamos o Marco 1 em código próprio, sem lock-in.",
+      en: "Turn domain knowledge into a live SaaS MVP or custom system. We run 6 own products and ship a fixed-scope Milestone 1 in your repo — zero lock-in.",
     },
     hero: {
       pt: "Transforme seu conhecimento de setor em software próprio — começando pelo menor fluxo testável, sólido para escalar.",
@@ -153,12 +153,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "AI workflow automation and API integrations",
     },
     metaTitle: {
-      pt: "Automação com IA e integrações | JE4NDEV",
-      en: "AI automation and integrations | JE4NDEV",
+      pt: "Automação em Código, APIs e IA para Operações | JE4NDEV",
+      en: "Code-First AI Automation & API Integrations | JE4NDEV",
     },
     metaDescription: {
-      pt: "Conecte APIs e ferramentas para reduzir tarefas repetitivas. Automações com IA, acompanhamento de execução e tratamento de exceções para sua operação.",
-      en: "Connect your tools and reduce repetitive work with AI automation and API integrations. Scoped workflows, exception handling and remote delivery in English.",
+      pt: "Integre APIs, ERP, CRM e WhatsApp em código auditável com logs, retry e aprovação humana — sem depender de fluxos frágeis. Escopo fechado por marcos.",
+      en: "Connect APIs, CRMs and spreadsheets with auditable code, retries and human review — no fragile no-code glue. Fixed-scope Milestone 1 in EN and PT.",
     },
     hero: {
       pt: "Automatize o trabalho repetitivo com código auditável — mantendo logs, tratamento de exceções e decisão humana no controle.",
@@ -259,12 +259,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Custom AI assistants for your website, work or everyday life",
     },
     metaTitle: {
-      pt: "Assistentes e agentes de IA personalizados | JE4NDEV",
-      en: "Custom AI assistants for websites & teams | JE4NDEV",
+      pt: "Assistentes e Agentes de IA Privados Sob Medida | JE4NDEV",
+      en: "Custom Private AI Assistants & Bounded Agents | JE4NDEV",
     },
     metaDescription: {
-      pt: "Assistentes de IA para pessoas físicas e empresas: tarefas, estudos, pesquisas e trabalho. Contexto, integrações e permissões definidos para sua rotina.",
-      en: "Get a custom AI assistant for your website, team or personal workflow. Explore Nora and discuss context, integrations, memory and human handoff with JE4NDEV.",
+      pt: "Crie um assistente de IA privado para sua equipe ou rotina com permissões, ferramentas autorizadas, revisão humana e hospedagem definida em proposta.",
+      en: "Build a private AI assistant for your website, docs or team workflow with bounded tools, explicit permissions, memory controls and human handoff.",
     },
     hero: {
       pt: "Um assistente de IA moldado aos seus documentos, tarefas e ferramentas autorizadas — com permissões claras e controle humano.",
@@ -386,12 +386,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Custom website design and development",
     },
     metaTitle: {
-      pt: "Criação de sites para profissionais e empresas | JE4NDEV",
-      en: "Custom website design & development | JE4NDEV",
+      pt: "Criação de Sites Profissionais Sob Medida e Rápidos | JE4NDEV",
+      en: "Custom Business Websites Built for Clarity & Speed | JE4NDEV",
     },
     metaDescription: {
-      pt: "Apresente seu trabalho ou sua empresa com um site responsivo e claro. Portfólios, serviços e produtos com estrutura, conteúdo e integrações definidos por escopo.",
-      en: "Present your services or product with a custom website built for clear messaging, responsive browsing and contact. Remote design and development in English.",
+      pt: "Sites profissionais sob medida em Next.js, rápidos no celular e focados em conversão — sem templates genéricos. Veja 6 produtos reais no ar e peça seu escopo.",
+      en: "Custom Next.js websites built for speed, clear messaging and qualified leads — no bloated templates. Inspect our 6 live products and scope Milestone 1.",
     },
     hero: {
       pt: "Um site rápido e direto ao ponto que explica seu valor em segundos e conduz o visitante certo ao contato.",
@@ -444,12 +444,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Landing page development for campaigns and offers",
     },
     metaTitle: {
-      pt: "Criação de landing pages para campanhas | JE4NDEV",
-      en: "Landing page development for campaigns | JE4NDEV",
+      pt: "Criação de Landing Pages Rápidas para Campanhas | JE4NDEV",
+      en: "High-Speed Landing Page Development for Launches | JE4NDEV",
     },
     metaDescription: {
-      pt: "Apresente uma oferta em uma página focada, com mensagem, prova e chamada para ação alinhadas à campanha. Conteúdo e integrações definidos por escopo.",
-      en: "Launch a focused landing page for your service, product or campaign. Clear messaging, responsive design and an agreed contact flow, with delivery in English.",
+      pt: "Landing pages sob medida em código limpo para campanhas e lançamentos: carregamento rápido no celular, mensagem clara e captura integrada sob escopo.",
+      en: "Custom landing pages engineered for fast mobile loads, sharp offer messaging and clean lead capture — built from real product code, scoped upfront.",
     },
     hero: {
       pt: "Uma página focada em uma única oferta, com prova verificável e um próximo passo sem atrito.",

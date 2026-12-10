@@ -12,6 +12,7 @@
     "audit:projects": "tsx scripts/audit-projects.ts",
     "audit:seo": "tsx scripts/audit-seo.ts",
     "audit:links": "tsx scripts/audit-projects.ts --check-links",
+    "ping:indexnow": "tsx scripts/ping-indexnow.ts",
     "validate:campaign-links": "tsx scripts/validate-campaign-links.ts",
     "funnel:lead": "tsx scripts/funnel-lead.ts",
     "report:analytics": "tsx scripts/analytics-report.ts",

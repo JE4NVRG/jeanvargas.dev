@@ -1,0 +1,172 @@
+{
+  "category": "SaaS & Product",
+  "readingTime": "7 min read",
+  "publishedAt": "2026-12-10",
+  "benchArchetype": "niche-saas",
+  "directAnswer": "Turn niche domain expertise into a SaaS MVP by packaging one recurring painful workflow your peers already pay time or money to solve, cutting the first release to a single end-to-end user loop, and testing it with real domain users before building admin extras. Software executes your hypothesis; market validation still comes from real usage.",
+  "title": "How to turn niche domain expertise into a SaaS MVP",
+  "description": "A founder-engineer playbook for turning vertical industry knowledge into a focused SaaS MVP — what ships in Milestone 1, what to cut and live proof.",
+  "lead": "The strongest vertical SaaS products rarely start from generic brainstorming. They start from operators, consultants and specialists who watch the same expensive workflow break every week — and decide to package their method into software.",
+  "sections": [
+    {
+      "id": "domain-edge-not-feature-list",
+      "title": "Your unfair advantage is domain edge, not a 40-feature spec",
+      "paragraphs": [
+        "Most first-time founders fail by trying to compete with broad horizontal tools on feature count. A niche specialist has a different advantage: you already know the exact terminology, edge cases, file formats and failure modes your peers deal with every day.",
+        "Before writing code, narrow the idea to three concrete facts: who feels the recurring pain, what messy input they start with, and what concrete output makes them come back next week."
+      ],
+      "bullets": [
+        "Start with access to real users: 5 to 10 practitioners you can put a preview link in front of matter more than a slide deck.",
+        "Package one painful step first — not the entire industry ERP.",
+        "Separate product hypotheses from promises: software lets you test demand cleanly, but it never guarantees product-market fit or revenue on its own."
+      ],
+      "links": []
+    },
+    {
+      "id": "slice-the-mvp",
+      "title": "Cut your idea down to a verifiable Milestone 1",
+      "paragraphs": [
+        "A common trap is funding six months of dark-room engineering — complete with referral programs, multi-tier affiliate dashboards and custom theme builders — before a single user completes the core workflow.",
+        "Instead, structure Milestone 1 around one narrow, production-grade loop: onboarding into the core action, delivering the primary output, persisting the user's history and gating usage cleanly (auth, roles and simple credits or billing when part of the test)."
+      ],
+      "bullets": [
+        "What stays IN Milestone 1: authentication, the single core domain workflow, real error states, usage tracking and a navigable production preview.",
+        "What stays OUT until users pull for it: native mobile apps, complex team hierarchies, white-label themes and secondary analytics suites.",
+        "Engineer the core cleanly anyway: cutting scope is not an excuse for throwaway code or fragile no-code glue."
+      ],
+      "links": [
+        {
+          "label": "Custom SaaS MVP development at JE4NDEV",
+          "href": "/en/services/saas-development"
+        }
+      ]
+    },
+    {
+      "id": "two-real-vertical-patterns",
+      "title": "Two real vertical patterns: ArchScene and Arremata Radar",
+      "paragraphs": [
+        "Turning domain knowledge into software shows up differently across verticals. In architecture, studios needed batch visual renders tied directly to SketchUp scenes and private review galleries — which shaped ArchScene around scene intake, visible credit accounting before each AI action, and client-ready review.",
+        "In Brazilian real-estate auctions, a consultant who kept recommending third-party research tools to his audience partnered to build Arremata Radar (an archived historical case whose public deployment is currently paused) to unify scattered official listings, provenance and explainable priority signals in one proprietary radar."
+      ],
+      "bullets": [],
+      "links": [
+        {
+          "label": "Explore the live ArchScene case",
+          "href": "/en/projects/archscene"
+        },
+        {
+          "label": "Read the archived Arremata Radar case",
+          "href": "/en/projects/arremata-radar"
+        }
+      ]
+    },
+    {
+      "id": "protect-your-capital",
+      "title": "De-risk the build with milestone gates and full ownership",
+      "paragraphs": [
+        "When hiring an engineering partner, your biggest risk is lock-in and opacity: paying months upfront without seeing real software or holding the repository. Require an explicit scope boundary, live preview deployments and full code and data ownership documented upfront.",
+        "Approve Milestone 2 only after you have opened Milestone 1 in the browser and put it in front of real domain peers. Real user feedback is the only signal that tells you what to build next."
+      ],
+      "bullets": [],
+      "links": []
+    }
+  ],
+  "comparison": {
+    "title": "Compare paths from domain expertise to software",
+    "afterSection": "slice-the-mvp",
+    "columns": [
+      "Factor",
+      "Manual consulting / sheets",
+      "Bloated 6-month build",
+      "Focused Milestone 1 SaaS MVP"
+    ],
+    "rows": [
+      [
+        "Time to user signal",
+        "Immediate, but tied to your hours",
+        "Delayed until dozens of features finish",
+        "Early preview around one real workflow"
+      ],
+      [
+        "Capital risk",
+        "Low cash, high personal time ceiling",
+        "High upfront bet before real feedback",
+        "Bounded fixed-scope entry per milestone"
+      ],
+      [
+        "Technical foundation",
+        "Breaks as soon as clients scale",
+        "Often over-engineered for wrong assumptions",
+        "Clean production code ready to evolve"
+      ],
+      [
+        "Scope discipline",
+        "Ad-hoc per client",
+        "Scope creep before launch",
+        "Explicit IN vs. OUT list agreed upfront"
+      ],
+      [
+        "Ownership & asset value",
+        "Depends on your availability",
+        "Risk of agency lock-in if poorly structured",
+        "Your repo, database, domain and roadmap"
+      ]
+    ],
+    "note": "A focused Milestone 1 minimizes wasted capital while preserving clean engineering foundations. Adoption and revenue still depend on real demand and distribution."
+  },
+  "case": {
+    "title": "ArchScene: turning an architecture studio workflow into a live vertical SaaS",
+    "afterSection": "two-real-vertical-patterns",
+    "label": "JE4NDEV's own live product (public beta)",
+    "paragraphs": [
+      "ArchScene was built as a focused workbench for architecture studios: take SketchUp scenes and technical exports, run asynchronous render batches, compare before-and-after outputs and organize private review galleries.",
+      "Instead of hiding pricing or bloating v1 with unrelated CAD tools, the live beta centers on the core loop — five free trial credits without a card, visible credit cost before every AI action, Stripe billing and a dated public changelog."
+    ],
+    "limitations": [
+      "Public proof demonstrates the live product workflow, reviewed render examples and dated changelog — not guaranteed fidelity for every architectural scene.",
+      "Private studio files, internal queue details and billing metrics are not published."
+    ],
+    "note": "ArchScene shows how a narrow vertical workflow becomes a structured SaaS product operated in production. It is not a guarantee of commercial performance for another niche.",
+    "link": {
+      "label": "Inspect the ArchScene case study",
+      "href": "/en/projects/archscene"
+    }
+  },
+  "faqs": [
+    {
+      "question": "Do I need a fully validated SaaS idea before starting?",
+      "answer": "No. You do not need every answer upfront, but you should bring real domain knowledge, a recurring problem you understand firsthand and access to people who experience it. Together we define a testable hypothesis and the smallest first slice worth putting in front of them."
+    },
+    {
+      "question": "What should stay OUT of Milestone 1?",
+      "answer": "Cut everything that is not required for a real user to complete the core value loop: native mobile apps, complex multi-level referral schemes, custom white-label engines, deep BI dashboards and secondary integrations that can wait until Milestone 2."
+    },
+    {
+      "question": "Do I keep full ownership of the code, repository and domain?",
+      "answer": "Yes — ownership, repository access, hosting accounts and handoff terms are defined explicitly in the proposal before work begins. The architecture avoids forced lock-in to JE4NDEV."
+    },
+    {
+      "question": "Does building an MVP guarantee product-market fit or revenue?",
+      "answer": "No. Good scoping and clean engineering reduce capital waste and let you test your hypothesis with real users faster, but product-market fit, adoption and revenue always depend on market demand, positioning and distribution."
+    }
+  ],
+  "cta": {
+    "title": "Scope the first testable slice of your niche SaaS",
+    "text": "Share the industry pain you know inside out and the users you can reach. We help you cut the idea down to a clean Milestone 1 — with explicit exclusions, verifiable deliverables and code you own from day one.",
+    "label": "Discuss my SaaS MVP by email",
+    "email": "jean@je4ndev.com",
+    "subject": "Turn niche domain expertise into a SaaS MVP",
+    "body": "Hi Jean,\n\nThe industry / niche I know well:\nThe recurring workflow or pain point:\nWho experiences it and how I can reach the first 5-10 test users:\nCore input -> output for Milestone 1:\nIntegrations or constraints to keep in mind:\n\nPreferred language and time zone if a short review call helps:\n",
+    "note": "The button opens an email draft. Review before sending; opening it does not send a message or book a call.",
+    "links": [
+      {
+        "label": "Custom software & SaaS MVP development",
+        "href": "/en/services/saas-development"
+      },
+      {
+        "label": "Custom business websites",
+        "href": "/en/services/business-websites"
+      }
+    ]
+  }
+}

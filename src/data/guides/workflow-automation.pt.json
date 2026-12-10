@@ -1,4 +1,9 @@
 {
+  "category": "Automação e IA",
+  "readingTime": "6 min de leitura",
+  "publishedAt": "2026-10-01",
+  "benchArchetype": "code-first-ai",
+  "directAnswer": "Use automação determinística quando entradas e regras de encaminhamento são previsíveis. Adicione uma etapa de IA apenas para interpretar texto livre dentro de um fluxo fixo em código. Escolha um agente de IA com limites apenas quando precisar selecionar ferramentas autorizadas dinamicamente — mantendo aprovação humana em toda ação sensível.",
   "title": "Agente de IA ou automação: qual faz sentido para sua rotina?",
   "description": "Compare automação, fluxos com IA e agentes. Um exemplo de suporte e a Nora, assistente da JE4NDEV, ajudam a decidir por onde começar.",
   "lead": "Use regras para etapas previsíveis. Acrescente IA quando for preciso interpretar linguagem. Avalie um agente quando ele precisar escolher o próximo passo com base nas informações das ferramentas autorizadas. Comece por uma tarefa e defina quem confere o resultado.",

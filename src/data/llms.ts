@@ -49,8 +49,12 @@ JE4NDEV is led by Jean Carlos Vargas. The studio turns a specialist's domain kno
 ## Guides and interactive scope
 
 - [Live Milestone Bench](https://je4ndev.com/en#bench): interactive zero-signup scope preview that outlines a verifiable First Milestone, explicit scope cuts and architecture flow.
-- [Product, automation and AI guides](https://je4ndev.com/en/guides): practical decision guides in English and Portuguese.
-- [AI agent or workflow automation guide](https://je4ndev.com/en/guides/ai-agent-or-workflow-automation): honest comparison of when to use deterministic code, workflow automation or a private AI agent.
+- [Product, automation and AI playbooks](https://je4ndev.com/en/guides): 5 practical decision playbooks in English and Portuguese.
+- [AI agent or workflow automation](https://je4ndev.com/en/guides/ai-agent-or-workflow-automation): honest comparison of deterministic rules, AI-assisted workflows and bounded AI agents.
+- [When to replace spreadsheets with a custom internal system](https://je4ndev.com/en/guides/replace-spreadsheets-with-custom-system): decide when manual spreadsheets cost more than a scoped custom system and how to slice Milestone 01.
+- [How to turn niche domain expertise into a SaaS MVP](https://je4ndev.com/en/guides/turn-niche-expertise-into-saas-mvp): turn recurring industry pain and workflow expertise into a first testable SaaS slice.
+- [Code-first automation vs. n8n and Zapier](https://je4ndev.com/en/guides/code-first-automation-vs-n8n-zapier): why critical operations move from visual no-code chains to versioned code with idempotency, retries and logs.
+- [MCP-ready product architecture](https://je4ndev.com/en/guides/mcp-ready-product-architecture): design safe Model Context Protocol (MCP) tools with scoped tokens, tenant isolation and audit logs.
 
 ## Case studies
 
@@ -135,12 +139,14 @@ export const LLMS_FULL_TXT = `# JE4NDEV — Full Reference for AI Search & Agent
 - **Vultrix 3D** (https://www.vultrix3d.com.br | Case: https://je4ndev.com/en/projects/vultrix-3d): precision cost calculation and operations tooling for 3D printing studios.
 - **NexPanel** (https://nexpanel.agenciamep.com | Case: https://je4ndev.com/en/projects/nexpanel): operational dashboard for clients, servers, credits, activations, renewals and role-based permissions.
 
-## 6. Guides & Technical Decision Resources
+## 6. Guides & Technical Decision Playbooks
 
-- Guides index (EN): https://je4ndev.com/en/guides
-- Guides index (PT): https://je4ndev.com/pt/guides
-- AI agent or workflow automation guide (EN): https://je4ndev.com/en/guides/ai-agent-or-workflow-automation
-- AI agent or workflow automation guide (PT): https://je4ndev.com/pt/guides/ai-agent-or-workflow-automation
+- Playbooks index: https://je4ndev.com/en/guides (EN) | https://je4ndev.com/pt/guides (PT)
+- **AI agent or workflow automation**: https://je4ndev.com/en/guides/ai-agent-or-workflow-automation (EN) | https://je4ndev.com/pt/guides/ai-agent-or-workflow-automation (PT) — when rules beat AI and when a bounded agent with human approval is warranted.
+- **Replace spreadsheets with a custom internal system**: https://je4ndev.com/en/guides/replace-spreadsheets-with-custom-system (EN) | https://je4ndev.com/pt/guides/replace-spreadsheets-with-custom-system (PT) — diagnosing spreadsheet bottlenecks and scoping a low-risk Milestone 01 system.
+- **Turn niche expertise into a SaaS MVP**: https://je4ndev.com/en/guides/turn-niche-expertise-into-saas-mvp (EN) | https://je4ndev.com/pt/guides/turn-niche-expertise-into-saas-mvp (PT) — translating specialist domain workflows into a verifiable first SaaS slice without overbuilding.
+- **Code-first automation vs. n8n & Zapier**: https://je4ndev.com/en/guides/code-first-automation-vs-n8n-zapier (EN) | https://je4ndev.com/pt/guides/code-first-automation-vs-n8n-zapier (PT) — comparing visual no-code prototypes against versioned code, idempotency keys, durable queues and structured logs.
+- **MCP-ready product architecture**: https://je4ndev.com/en/guides/mcp-ready-product-architecture (EN) | https://je4ndev.com/pt/guides/mcp-ready-product-architecture (PT) — exposing safe, tenant-scoped Model Context Protocol tools anchored in JE4NDEV's live MepMail, URLPivot and Elozi stack.
 
 ## 7. Buyer Frequently Asked Questions
 

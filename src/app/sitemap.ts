@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { serviceOffers } from "@/data/services";
-import { GUIDE_SLUG } from "@/data/guides";
+import { GUIDE_SLUGS } from "@/data/guides";
 
 const BASE_URL = "https://je4ndev.com";
 const LOCALES = ["pt", "en"] as const;
@@ -59,26 +59,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  const legalEntries = (["termos", "privacidade"] as const).flatMap((path) =>
-    LOCALES.map<MetadataRoute.Sitemap[number]>((locale) => ({
-      url: `${BASE_URL}/${locale}/${path}`,
-      changeFrequency: "yearly",
-      priority: 0.4,
-      alternates: {
-        languages: {
-          "pt-BR": `${BASE_URL}/pt/${path}`,
-          "en-US": `${BASE_URL}/en/${path}`,
-          "x-default": `${BASE_URL}/pt/${path}`,
-        },
-      },
-    })),
-  );
-
   const guideEntries = LOCALES.flatMap((locale) =>
-    ["guides", `guides/${GUIDE_SLUG}`].map<MetadataRoute.Sitemap[number]>((route) => ({
+    ["guides", ...GUIDE_SLUGS.map((slug) => `guides/${slug}`)].map<MetadataRoute.Sitemap[number]>((route) => ({
       url: `${BASE_URL}/${locale}/${route}`,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
       alternates: {
         languages: {
           "pt-BR": `${BASE_URL}/pt/${route}`,
@@ -102,5 +87,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  return [...homeEntries, ...serviceEntries, ...projectEntries, ...guideEntries, ...contactEntries, ...legalEntries];
+  return [...homeEntries, ...serviceEntries, ...projectEntries, ...guideEntries, ...contactEntries];
 }

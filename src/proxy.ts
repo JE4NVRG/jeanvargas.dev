@@ -139,6 +139,6 @@ function isSupported(value: string | undefined | null): value is Locale {
 
 export const config = {
   matcher: [
-    "/((?!api|_next|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|favicon\\.ico|favicon-16x16\\.png|favicon-32x32\\.png|apple-touch-icon\\.png|brand-icon\\.svg|je4ndev-logo\\.svg|og-image\\.png|site\\.webmanifest|icon\\.svg|images|projects|videos|media|brand).*)",
+    "/((?!api|_next|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|je4ndev-indexnow-9f4c2a8e7b1d6035\\.txt|favicon\\.ico|favicon-16x16\\.png|favicon-32x32\\.png|apple-touch-icon\\.png|brand-icon\\.svg|je4ndev-logo\\.svg|og-image\\.png|site\\.webmanifest|icon\\.svg|images|projects|videos|media|brand).*)",
   ],
 };

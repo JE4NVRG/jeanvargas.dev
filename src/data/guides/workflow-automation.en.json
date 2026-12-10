@@ -1,4 +1,9 @@
 {
+  "category": "Automation & AI",
+  "readingTime": "6 min read",
+  "publishedAt": "2026-10-01",
+  "benchArchetype": "code-first-ai",
+  "directAnswer": "Use deterministic workflow automation when inputs and routing rules are predictable. Add an AI step only when free-text language requires interpretation inside a fixed code path. Choose a bounded AI agent only when the system must pick permitted tools dynamically—and keep human approval gates on every sensitive write or customer action.",
   "title": "AI agent or workflow automation: which do you need?",
   "description": "Compare workflow automation, AI-assisted workflows and agents. Use a support example and JE4NDEV's live Nora assistant to decide what to build first.",
   "lead": "Use rules for predictable steps. Add AI where language needs interpretation. Evaluate an agent when it must choose the next step using information from approved tools. Start by mapping one task and deciding who checks the result.",

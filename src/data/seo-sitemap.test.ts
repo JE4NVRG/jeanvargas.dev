@@ -3,7 +3,7 @@ import test from "node:test";
 import sitemap from "@/app/sitemap";
 import { projects } from "@/data/projects";
 import { serviceOffers } from "@/data/services";
-import { GUIDE_SLUG } from "@/data/guides";
+import { GUIDE_SLUGS } from "@/data/guides";
 
 const BASE = "https://je4ndev.com";
 const entries = sitemap();
@@ -19,9 +19,8 @@ test("sitemap preserves all expected localized routes exactly once", () => {
     ]),
     ...["pt", "en"].flatMap((locale) => [
       `${BASE}/${locale}/guides`,
-      `${BASE}/${locale}/guides/${GUIDE_SLUG}`,
+      ...GUIDE_SLUGS.map((slug) => `${BASE}/${locale}/guides/${slug}`),
     ]),
-    ...["pt", "en"].flatMap((locale) => ["termos", "privacidade"].map((slug) => `${BASE}/${locale}/${slug}`)),
     `${BASE}/pt/contato`,
     `${BASE}/en/contact`,
   ];
@@ -29,6 +28,16 @@ test("sitemap preserves all expected localized routes exactly once", () => {
   assert.equal(new Set(entries.map((entry) => entry.url)).size, entries.length, "URLs must be unique");
   assert.deepEqual([...byUrl.keys()].sort(), expected.sort());
   assert.ok(entries.every((entry) => new URL(entry.url).host === "je4ndev.com"));
+  assert.ok(
+    entries.every((entry) => !entry.url.endsWith("/termos") && !entry.url.endsWith("/privacidade")),
+    "legal pages stay accessible in footer but are excluded from sitemap to focus crawl budget",
+  );
+  const guideEntries = entries.filter((entry) => entry.url.includes("/guides"));
+  assert.equal(guideEntries.length, (GUIDE_SLUGS.length + 1) * 2);
+  for (const entry of guideEntries) {
+    assert.equal(entry.changeFrequency, "monthly");
+    assert.equal(entry.priority, 0.85);
+  }
 });
 
 test("sitemap does not fabricate lastModified timestamps", () => {

@@ -1,0 +1,165 @@
+{
+  "category": "SaaS & MCP Architecture",
+  "readingTime": "7 min read",
+  "publishedAt": "2026-12-10",
+  "benchArchetype": "niche-saas",
+  "directAnswer": "An MCP-ready SaaS exposes a small, typed set of domain tools over the Model Context Protocol backed by scoped tokens, per-tenant authorization, idempotency and audit logs. Rather than handing an AI agent raw REST credentials, you expose safe intent-level operations with explicit read/write boundaries and human confirmation on high-impact actions.",
+  "title": "MCP-Ready Product Architecture: Letting AI Agents Use Your SaaS Safely",
+  "description": "Design an MCP-ready SaaS so AI agents can interact safely with your product using scoped tokens, typed tools, audit trails and human approval gates.",
+  "lead": "Users increasingly expect their AI assistants to read status, trigger updates and work inside the software they already pay for. Here is how to design Model Context Protocol (MCP) capabilities into a SaaS without weakening security or tenant isolation.",
+  "sections": [
+    {
+      "id": "why-mcp-matters",
+      "title": "Why raw REST APIs are awkward for AI agents",
+      "paragraphs": [
+        "Most REST APIs were designed for frontend screens and predictable backend jobs: dozens of granular endpoints, implicit field rules and broad API keys that grant full account access.",
+        "When an AI agent calls a raw API directly, it burns context guessing parameters and carries far more permission than the task requires. MCP gives your product a structured contract where each tool states its exact input schema, purpose and limits."
+      ],
+      "bullets": [],
+      "links": []
+    },
+    {
+      "id": "domain-tools",
+      "title": "Design around safe domain actions, not database tables",
+      "paragraphs": [
+        "Resist the urge to auto-generate one MCP tool per CRUD endpoint. Instead, expose a narrow set of high-signal actions that mirror real operator intent—such as sending a templated transactional message, updating a link destination or inspecting an open conversation.",
+        "Keep read tools strictly read-only, validate every argument with typed schemas on the server, and return concise structured responses so the agent does not hallucinate missing state."
+      ],
+      "bullets": [
+        "Separate read-only lookup tools from state-changing write tools.",
+        "Enforce tenant scoping from the authenticated token, never from model-supplied IDs.",
+        "Accept idempotency keys on every write tool that triggers external side effects.",
+        "Return clear machine-readable error codes when limits or permissions block a call."
+      ],
+      "links": []
+    },
+    {
+      "id": "permissions-and-gates",
+      "title": "Scoped tokens, rate limits and human confirmation",
+      "paragraphs": [
+        "Never reuse an admin session cookie or a master API key for an agent connection. Issue dedicated, revocable tokens tied to specific scopes—for example, allowed to draft or create links, but forbidden from deleting domains or changing billing.",
+        "For high-impact actions such as bulk sends, refunds or publishing external changes, return a preview or pending approval record so a human operator confirms execution inside your product."
+      ],
+      "bullets": [],
+      "links": []
+    },
+    {
+      "id": "audit-and-observability",
+      "title": "Make every agent call inspectable by the customer",
+      "paragraphs": [
+        "Trust in agent-connected software comes from visibility. Record which token invoked which tool, the validated parameters, the resulting resource ID and whether the call succeeded, retried or was rejected.",
+        "Showing agent activity alongside human activity in the product's audit log lets teams adopt AI workflows confidently and revoke a misconfigured client in one click."
+      ],
+      "bullets": [],
+      "links": []
+    },
+    {
+      "id": "first-milestone-mcp",
+      "title": "How to add MCP to a new or existing SaaS in Milestone 01",
+      "paragraphs": [
+        "You do not need to rebuild your entire product to become MCP-ready. Start by identifying the 3 to 5 recurring operator actions that already have clean server-side domain services.",
+        "Wrap those services behind a thin MCP layer that reuses your existing auth, tenant isolation and validation—then test error states, unauthorized tenant probes and retry idempotency before exposing it to users."
+      ],
+      "bullets": [],
+      "links": []
+    }
+  ],
+  "comparison": {
+    "title": "Comparing how AI agents connect to a SaaS product",
+    "afterSection": "permissions-and-gates",
+    "columns": [
+      "Control",
+      "Raw REST key handed to agent",
+      "Scoped MCP server",
+      "MCP + Human approval gate"
+    ],
+    "rows": [
+      [
+        "Tool contract",
+        "Dozens of low-level endpoints; high parameter ambiguity",
+        "Narrow, typed domain tools with explicit schemas",
+        "Typed domain tools plus explicit draft/confirm lifecycle"
+      ],
+      [
+        "Permission scope",
+        "Often broad account-wide API key",
+        "Per-token read/write scopes bound to one tenant",
+        "Scoped token plus human sign-off on risky actions"
+      ],
+      [
+        "Tenant isolation",
+        "Risk of leaking cross-tenant params if checked loosely",
+        "Derived strictly from server-verified token claims",
+        "Server-verified tenant claims + operator confirmation"
+      ],
+      [
+        "Retry safety",
+        "Depends on whether every endpoint enforces idempotency",
+        "Idempotency key built into write tool contracts",
+        "Idempotent commit executed only after approval"
+      ],
+      [
+        "Audit trail",
+        "Mixed with generic HTTP access logs",
+        "Structured tool-call log tied to token and resource",
+        "Full trail of agent proposal and human approver"
+      ]
+    ],
+    "note": "MCP improves ergonomics and discoverability, but real safety always comes from server-side authorization, validation and tenant isolation."
+  },
+  "case": {
+    "title": "MepMail, URLPivot & Elozi: MCP built into JE4NDEV's live product stack",
+    "afterSection": "audit-and-observability",
+    "label": "JE4NDEV's own live products",
+    "paragraphs": [
+      "JE4NDEV ships MCP integration across its own live infrastructure products: MepMail exposes transactional email operations over an Amazon SES-backed API and MCP; URLPivot lets authorized agents create and update dynamic links and QR destinations through MCP; and Elozi brings MCP collaboration to a shared WhatsApp and webchat inbox.",
+      "Building and operating these products directly means every architectural decision—scoped tokens, idempotent sends, explicit error handling and human handoff—is tested under real usage before being adapted for client SaaS products."
+    ],
+    "limitations": [
+      "MCP client ecosystems evolve quickly; transport versions, client support and auth flows must be scoped per target environment.",
+      "Adding an MCP surface does not replace core product security—underlying API authorization and rate limiting remain mandatory."
+    ],
+    "note": "MepMail, URLPivot and Elozi are live products operated by JE4NDEV. They illustrate implemented MCP patterns, not a universal certification or growth guarantee.",
+    "link": {
+      "label": "Explore the MepMail architecture case",
+      "href": "/en/projects/mepmail"
+    }
+  },
+  "faqs": [
+    {
+      "question": "Should every SaaS MVP launch with an MCP server on day one?",
+      "answer": "Not always. Start with clean server-side domain services and tenant isolation in Milestone 01; add MCP immediately when developers, agencies or AI-assisted operators are core users, or layer it cleanly in Milestone 02."
+    },
+    {
+      "question": "Does MCP replace a REST API or web dashboard?",
+      "answer": "No. Your web UI, REST API and MCP tools should all call the same validated domain layer so permissions, billing limits and audit logs behave identically across every channel."
+    },
+    {
+      "question": "How do you stop an agent from accessing another tenant's records?",
+      "answer": "Tenant identity is always resolved server-side from the authenticated scoped token and enforced at the database/query layer—never trusted from arguments generated by the model."
+    },
+    {
+      "question": "Can JE4NDEV add an MCP server to an existing SaaS codebase?",
+      "answer": "Yes. We audit your existing auth, domain boundaries and rate limits first, then scope a bounded set of high-value MCP tools with automated security and contract tests."
+    }
+  ],
+  "cta": {
+    "title": "Plan an MCP-ready architecture for your product",
+    "text": "Tell us what your SaaS does and which 3 to 5 actions users or agents should safely run. We will scope a Milestone 01 architecture with scoped tokens, clean domain boundaries and real proof.",
+    "label": "Discuss MCP architecture by email",
+    "email": "jean@je4ndev.com",
+    "subject": "MCP-ready SaaS architecture — project scope",
+    "body": "Hi Jean,\n\nMy product or SaaS idea:\nCore actions an AI agent or user should run:\nCurrent stack / auth setup (if existing):\nSensitive actions that need human approval:\nTimeline or constraints:\n",
+    "note": "Want a structured First-Milestone scope first? Open the Live Milestone Bench above or send details through the contact form.",
+    "links": [
+      {
+        "label": "Custom software and SaaS development",
+        "href": "/en/services/saas-development"
+      },
+      {
+        "label": "Private AI agents and assistants",
+        "href": "/en/services/private-ai-agents"
+      }
+    ]
+  }
+}

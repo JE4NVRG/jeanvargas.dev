@@ -45,11 +45,11 @@ export async function generateMetadata({ params }: { params: RouteParams }): Pro
   const isEn = locale === "en";
   const canonical = `${SITE_URL}/${locale}`;
   const title = isEn
-    ? "JE4NDEV | Websites, systems and personalized AI assistants"
-    : "JE4NDEV | Sites, sistemas e assistentes de IA personalizados";
+    ? "JE4NDEV | Custom SaaS, Internal Systems & Code-First AI Studio"
+    : "JE4NDEV | Estúdio de SaaS, Sites Profissionais e IA em Código";
   const description = isEn
-    ? "Websites, custom systems, automation and personalized AI assistants for individuals and businesses. Turn your idea into a product or simplify your everyday work."
-    : "Sites, sistemas, automações e assistentes de IA personalizados para pessoas físicas e jurídicas. Transforme sua ideia em produto ou simplifique sua rotina.";
+    ? "Founder-led studio running 6 live SaaS products. We build custom SaaS, internal systems & code-first AI workflows — preview your First Milestone live."
+    : "Estúdio com 6 produtos próprios no ar. Criamos sites profissionais, SaaS, sistemas sob medida e IA em código — simule seu Primeiro Marco ao vivo.";
   const keywords = isEn
     ? [
         "JE4NDEV",
