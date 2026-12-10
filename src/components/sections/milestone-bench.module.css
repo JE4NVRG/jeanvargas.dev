@@ -572,6 +572,188 @@
   color: #fff;
 }
 
+.utilityButtonAccent {
+  border-color: rgb(94 234 212 / 35%);
+  background: rgb(94 234 212 / 7%);
+  color: #e6fffb;
+}
+
+.utilityButtonAccent[aria-expanded="true"] {
+  border-color: rgb(94 234 212 / 65%);
+  background: rgb(94 234 212 / 14%);
+  color: #fff;
+}
+
+/* ---------- inline live MepMail delivery drawer ---------- */
+
+.mailPanel {
+  margin-top: 1rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1rem;
+  background: #0a0a0a;
+  padding: 1rem 1.125rem;
+}
+
+.mailHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e1cda8;
+}
+
+.mailHeaderLead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mailForm {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 0.875rem;
+}
+
+.mailInputRow {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.mailInput {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 0.75rem;
+  background: #050505;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: #fff;
+}
+
+.mailInput::placeholder {
+  color: #71717a;
+}
+
+.mailInput:focus {
+  outline: none;
+  border-color: rgb(94 234 212 / 65%);
+  box-shadow: 0 0 0 2px rgb(94 234 212 / 15%);
+}
+
+.mailConsent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding-block: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #a1a1aa;
+  cursor: pointer;
+}
+
+.mailConsent input {
+  margin-top: 0.1875rem;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  accent-color: #5eead4;
+}
+
+.mailSubmit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #050505;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+
+.mailSubmit:hover:not(:disabled) {
+  background: #aff1ea;
+}
+
+.mailSubmit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mailError {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #fcd34d;
+}
+
+.mailFallbackLink {
+  color: #5eead4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mailReceipt {
+  margin-top: 0.875rem;
+  border: 1px solid rgb(16 185 129 / 35%);
+  border-radius: 0.75rem;
+  background: rgb(16 185 129 / 6%);
+  padding: 0.875rem 1rem;
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.mailReceiptLine {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: #a7f3d0;
+  overflow-wrap: anywhere;
+}
+
+.mailReceiptMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.6875rem;
+  color: #a1a1aa;
+}
+
+.mailReceiptLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #5eead4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.mailReceiptLink:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .mailInputRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
 .receiptBar {
   display: flex;
   flex-wrap: wrap;
@@ -636,7 +818,8 @@
   .constraintButton,
   .checkboxMark,
   .viewTab,
-  .utilityButton {
+  .utilityButton,
+  .mailSubmit {
     transition: none;
   }
 }

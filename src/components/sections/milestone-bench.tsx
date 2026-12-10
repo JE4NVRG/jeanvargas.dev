@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -10,9 +10,12 @@ import {
   ExternalLink,
   FileCode2,
   Link2,
+  Mail,
   MessageCircle,
   Minus,
 } from "lucide-react";
+import { BotVerification } from "@/components/concierge/bot-verification";
+import { isValidLeadContact } from "@/components/concierge/lead-contract";
 import { btnPrimary, btnSecondary } from "@/components/ui/button-classes";
 import { COMPANY } from "@/data/company";
 import {
@@ -229,6 +232,69 @@ export function BlueprintArchitectureSvg({
   );
 }
 
+type VisitorSnapshot = { csrfToken: string; protection?: { siteKey: string } };
+
+type BlueprintDeliveryReceipt = {
+  ok: true;
+  provider: "mepmail";
+  idempotencyKey: string;
+  messageId: string;
+  latencyMs: number;
+  shareUrl: string;
+  shortened: boolean;
+};
+
+function parseDeliveryReceipt(payload: unknown): BlueprintDeliveryReceipt | null {
+  if (!payload || typeof payload !== "object") return null;
+  const candidate = payload as Record<string, unknown>;
+  if (
+    candidate.ok !== true ||
+    candidate.provider !== "mepmail" ||
+    typeof candidate.idempotencyKey !== "string" ||
+    typeof candidate.messageId !== "string" ||
+    typeof candidate.latencyMs !== "number" ||
+    typeof candidate.shareUrl !== "string" ||
+    typeof candidate.shortened !== "boolean"
+  ) {
+    return null;
+  }
+  return {
+    ok: true,
+    provider: "mepmail",
+    idempotencyKey: candidate.idempotencyKey,
+    messageId: candidate.messageId,
+    latencyMs: candidate.latencyMs,
+    shareUrl: candidate.shareUrl,
+    shortened: candidate.shortened,
+  };
+}
+
+function sendBlueprintDeliveredAnalytics(locale: BlueprintLocale, archetype: BlueprintArchetypeId) {
+  if (typeof window === "undefined") return;
+  try {
+    if (window.sessionStorage.getItem("portfolio-analytics-excluded") === "1") return;
+  } catch {
+    // Storage may be disabled; proceed with non-blocking beacon.
+  }
+  const body = JSON.stringify({
+    event: "blueprint-delivered",
+    path: window.location.pathname || `/${locale}`,
+    locale,
+    cta: `bench-mepmail-${archetype}`,
+    offer: "scope-clickable-slice",
+  });
+  if (navigator.sendBeacon) {
+    const queued = navigator.sendBeacon("/api/analytics", new Blob([body], { type: "application/json" }));
+    if (queued) return;
+  }
+  void fetch("/api/analytics", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body,
+    keepalive: true,
+  }).catch(() => undefined);
+}
+
 export function BlueprintShareActions({
   blueprint,
   locale,
@@ -239,12 +305,176 @@ export function BlueprintShareActions({
   compact?: boolean;
 }) {
   const [statusMessage, setStatusMessage] = useState("");
+  const [mailOpen, setMailOpen] = useState(false);
+  const [snapshot, setSnapshot] = useState<VisitorSnapshot | null>(null);
+  const [bootstrapping, setBootstrapping] = useState(false);
+  const [bootstrapFailed, setBootstrapFailed] = useState(false);
+  const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [token, setToken] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [mailError, setMailError] = useState<{ text: string; showFallback?: boolean } | null>(null);
+  const [receiptState, setReceiptState] = useState<{ path: string; data: BlueprintDeliveryReceipt } | null>(null);
+  const inFlight = useRef(false);
+  const mailPanelId = useId();
   const pt = locale === "pt";
 
   const shareUrl = `${BLUEPRINT_SITE_ORIGIN}${blueprint.canonicalPath}`;
   const brief = buildBlueprintBrief(blueprint, BLUEPRINT_SITE_ORIGIN);
   const contactHref = `${pt ? "/pt/contato" : "/en/contact"}?summary=${encodeURIComponent(brief)}`;
   const whatsappHref = `${COMPANY.whatsappUrl}?text=${encodeURIComponent(brief)}`;
+  const activeReceipt = receiptState?.path === blueprint.canonicalPath ? receiptState.data : null;
+
+  async function ensureBootstrap(force = false) {
+    if ((!force && snapshot) || bootstrapping) return;
+    setBootstrapping(true);
+    setBootstrapFailed(false);
+    try {
+      const response = await fetch("/api/concierge/visitor", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ action: "bootstrap" }),
+      });
+      if (!response.ok) throw new Error("bootstrap");
+      const data = (await response.json()) as VisitorSnapshot;
+      setSnapshot(data);
+    } catch {
+      setBootstrapFailed(true);
+    } finally {
+      setBootstrapping(false);
+    }
+  }
+
+  function handleToggleMailPanel() {
+    const next = !mailOpen;
+    setMailOpen(next);
+    setMailError(null);
+    if (next) {
+      void ensureBootstrap();
+    }
+  }
+
+  async function handleDeliverBlueprint(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (inFlight.current) return;
+
+    const trimmedEmail = email.trim();
+    if (!isValidLeadContact("email", trimmedEmail)) {
+      setMailError({
+        text: pt ? "Informe um e-mail válido para receber o blueprint." : "Enter a valid email to receive the blueprint.",
+      });
+      return;
+    }
+    if (!consent) {
+      setMailError({
+        text: pt
+          ? "Confirme o envio único do blueprint para continuar."
+          : "Confirm single-use blueprint delivery to continue.",
+      });
+      return;
+    }
+    if (!snapshot) {
+      setMailError({
+        text: pt
+          ? "Inicializando verificação de segurança. Aguarde um instante e tente novamente."
+          : "Initializing security session. Wait a moment and try again.",
+      });
+      void ensureBootstrap(true);
+      return;
+    }
+    if (snapshot.protection && !token) {
+      setMailError({
+        text: pt
+          ? "A verificação de segurança ainda está carregando. Aguarde um instante e tente de novo."
+          : "Security verification is still completing. Wait a moment and try again.",
+      });
+      setAttempt((value) => value + 1);
+      return;
+    }
+
+    inFlight.current = true;
+    setBusy(true);
+    setMailError(null);
+
+    try {
+      const response = await fetch("/api/blueprint/deliver", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          ...(snapshot?.csrfToken ? { "x-nora-csrf": snapshot.csrfToken } : {}),
+          ...(token ? { "x-nora-turnstile": token } : {}),
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          locale,
+          email: trimmedEmail,
+          archetype: blueprint.archetype,
+          constraints: blueprint.constraints,
+          consent: true,
+        }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const payload: unknown = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        if (response.status === 401) {
+          setSnapshot(null);
+          setMailError({
+            text: pt
+              ? "Sua sessão expirou. Aguarde um instante e clique em enviar novamente."
+              : "Your session expired. Wait a moment and send again.",
+            showFallback: true,
+          });
+          void ensureBootstrap(true);
+        } else if (response.status === 403) {
+          setToken("");
+          setAttempt((value) => value + 1);
+          setMailError({
+            text: pt
+              ? "Não foi possível validar a verificação de segurança. Tente novamente em instantes."
+              : "Security verification could not be validated. Please try again in a moment.",
+          });
+        } else if (response.status === 429) {
+          setMailError({
+            text: pt
+              ? "Limite diário de envios atingido para este IP ou e-mail. Você pode seguir direto pelo formulário."
+              : "Daily delivery limit reached for this IP or email. You can continue via the contact form.",
+            showFallback: true,
+          });
+        } else {
+          setMailError({
+            text: pt
+              ? "O envio direto via MepMail está indisponível agora. Leve o blueprint pelo formulário abaixo."
+              : "Direct MepMail delivery is temporarily unavailable. Continue with the prefilled contact form.",
+            showFallback: true,
+          });
+        }
+        return;
+      }
+
+      const parsed = parseDeliveryReceipt(payload);
+      if (!parsed) throw new Error("receipt");
+      setReceiptState({ path: blueprint.canonicalPath, data: parsed });
+      setStatusMessage(
+        pt
+          ? `200 OK · MepMail enviado (${parsed.latencyMs}ms)`
+          : `200 OK · MepMail dispatched (${parsed.latencyMs}ms)`,
+      );
+      sendBlueprintDeliveredAnalytics(locale, blueprint.archetype);
+    } catch {
+      setMailError({
+        text: pt
+          ? "Falha de conexão ao disparar via MepMail. Continue com o blueprint pelo formulário."
+          : "Connection failed while dispatching via MepMail. Continue with the prefilled contact form.",
+        showFallback: true,
+      });
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
+  }
 
   async function handleCopyLink() {
     const ok = await copyText(shareUrl);
@@ -329,6 +559,17 @@ export function BlueprintShareActions({
       <div className={styles.utilityRow}>
         <button
           type="button"
+          aria-expanded={mailOpen}
+          aria-controls={mailPanelId}
+          onClick={handleToggleMailPanel}
+          className={`${styles.utilityButton} ${styles.utilityButtonAccent}`}
+        >
+          <Mail size={14} aria-hidden="true" />
+          {pt ? "Receber blueprint via MepMail" : "Send blueprint via MepMail"}
+        </button>
+
+        <button
+          type="button"
           onClick={() => void handleCopyLink()}
           data-analytics-event="blueprint-shared"
           data-cta="bench-copy-link"
@@ -372,6 +613,122 @@ export function BlueprintShareActions({
           </Link>
         ) : null}
       </div>
+
+      {mailOpen ? (
+        <div id={mailPanelId} className={styles.mailPanel}>
+          <div className={styles.mailHeader}>
+            <span className={styles.mailHeaderLead}>
+              <span className={styles.eyebrowDot} aria-hidden="true" />
+              {pt ? "Entrega real via MepMail · API própria" : "Live MepMail delivery · Own API"}
+            </span>
+            <span>{pt ? "Sem newsletter" : "No newsletter"}</span>
+          </div>
+
+          {activeReceipt ? (
+            <div className={styles.mailReceipt} role="status" aria-live="polite">
+              <p className={styles.mailReceiptLine}>
+                <span className={styles.eyebrowDot} aria-hidden="true" />
+                <span>
+                  200 OK · MepMail dispatched · key {activeReceipt.idempotencyKey} · {activeReceipt.latencyMs}ms
+                </span>
+              </p>
+              <div className={styles.mailReceiptMeta}>
+                <span>msg {activeReceipt.messageId}</span>
+                <a
+                  href={activeReceipt.shareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.mailReceiptLink}
+                >
+                  {activeReceipt.shortened
+                    ? pt
+                      ? "Abrir link curto (URLPivot)"
+                      : "Open short link (URLPivot)"
+                    : pt
+                      ? "Abrir link compartilhável"
+                      : "Open shareable link"}
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={(event) => void handleDeliverBlueprint(event)} noValidate className={styles.mailForm}>
+              <div className={styles.mailInputRow}>
+                <input
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  aria-label={pt ? "Seu e-mail para receber o blueprint" : "Your email to receive this blueprint"}
+                  placeholder={pt ? "voce@empresa.com" : "you@company.com"}
+                  className={styles.mailInput}
+                />
+                <button
+                  type="submit"
+                  disabled={busy || bootstrapping || bootstrapFailed || !snapshot}
+                  className={styles.mailSubmit}
+                >
+                  {busy
+                    ? pt
+                      ? "Enviando…"
+                      : "Dispatching…"
+                    : pt
+                      ? "Enviar agora"
+                      : "Send now"}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </button>
+              </div>
+
+              <label className={styles.mailConsent}>
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(event) => setConsent(event.target.checked)}
+                />
+                <span>
+                  {pt
+                    ? "Envio único deste blueprint via MepMail. Sem newsletter."
+                    : "Single delivery of this blueprint via MepMail. No newsletter."}
+                </span>
+              </label>
+
+              {snapshot?.protection ? (
+                <BotVerification
+                  siteKey={snapshot.protection.siteKey}
+                  locale={locale}
+                  attempt={attempt}
+                  onToken={setToken}
+                />
+              ) : null}
+
+              {bootstrapFailed ? (
+                <p className={styles.mailError} role="alert">
+                  {pt
+                    ? "Não foi possível iniciar a verificação de segurança agora. "
+                    : "Could not initialize security verification right now. "}
+                  <Link href={contactHref} className={styles.mailFallbackLink}>
+                    {pt ? "Usar o formulário de contato" : "Use the contact form"}
+                  </Link>
+                </p>
+              ) : null}
+
+              {mailError ? (
+                <p className={styles.mailError} role="alert">
+                  {mailError.text}{" "}
+                  {mailError.showFallback ? (
+                    <Link href={contactHref} className={styles.mailFallbackLink}>
+                      {pt ? "Abrir formulário" : "Open contact form"}
+                    </Link>
+                  ) : null}
+                </p>
+              ) : null}
+            </form>
+          )}
+        </div>
+      ) : null}
 
       <div className={styles.receiptBar} aria-live="polite">
         <span className={styles.receiptPath}>

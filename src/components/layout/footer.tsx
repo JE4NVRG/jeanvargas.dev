@@ -51,6 +51,57 @@ export function Footer() {
           </Link>
         </nav>
 
+        <div
+          aria-label={locale === "pt" ? "Stack própria em produção" : "Own stack in production"}
+          className="mt-7 flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 border-y border-white/[0.06] py-3.5 font-mono text-[11px] text-zinc-400"
+        >
+          <span className="inline-flex items-center gap-2 uppercase tracking-[0.12em] text-zinc-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)]" aria-hidden="true" />
+            {locale === "pt" ? "Operando na nossa própria stack" : "Running on our own stack"}
+          </span>
+          <a
+            href="https://mepmail.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event="portfolio-proof-cta"
+            data-cta="footer-stack-mepmail"
+            data-project="mepmail"
+            className="transition-colors hover:text-[#5eead4]"
+          >
+            MepMail (API + MCP)
+          </a>
+          <a
+            href="https://elozi.je4ndev.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event="portfolio-proof-cta"
+            data-cta="footer-stack-elozi"
+            data-project="elozi"
+            className="transition-colors hover:text-[#5eead4]"
+          >
+            Elozi (Webchat + MCP)
+          </a>
+          <a
+            href="https://urlpivot.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event="portfolio-proof-cta"
+            data-cta="footer-stack-urlpivot"
+            data-project="urlpivot"
+            className="transition-colors hover:text-[#5eead4]"
+          >
+            URLPivot (MCP)
+          </a>
+          <a
+            href="/llms.txt"
+            data-analytics-event="portfolio-navigation-click"
+            data-cta="footer-stack-llms"
+            className="transition-colors hover:text-[#e1cda8]"
+          >
+            llms.txt
+          </a>
+        </div>
+
         <p className="mt-4 text-center text-[11px] leading-5 text-zinc-500">
           {t.footer.copyright}
         </p>
