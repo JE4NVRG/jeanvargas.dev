@@ -261,6 +261,15 @@ function buildStructuredData(locale: Locale) {
           ? "Personal and shared household workspace for groceries, tasks, bills and family goals."
           : "Espaço pessoal e doméstico compartilhado para compras, tarefas, contas e metas da família.",
       },
+      {
+        slug: "worktree-sweeper",
+        name: "Worktree Sweeper",
+        url: "https://sweeper.je4ndev.com",
+        category: "DeveloperApplication",
+        description: isEn
+          ? "Desktop tray app, JSON CLI and MCP server to safely clean dead AI coding agent worktrees, stale sessions and build caches."
+          : "App de bandeja, CLI JSON e servidor MCP para limpar com segurança worktrees mortas, sessões antigas e caches de agentes de IA.",
+      },
     ].map((product) => ({
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",

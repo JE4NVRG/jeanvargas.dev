@@ -48,6 +48,12 @@ const OWNED_PRODUCTS: LiveProductItem[] = [
     label: "familypoints.je4ndev.com",
     role: { pt: "App de rotinas em família", en: "Gamified family routines app" },
   },
+  {
+    name: "Worktree Sweeper",
+    href: "https://sweeper.je4ndev.com",
+    label: "sweeper.je4ndev.com",
+    role: { pt: "Limpeza de worktrees & caches de IA · MCP", en: "Safe AI worktree & cache cleanup · MCP" },
+  },
 ];
 
 const PARTNER_SYSTEMS: LiveProductItem[] = [
@@ -120,7 +126,7 @@ export function Partners() {
                     : "01 · Built & operated by JE4NDEV"}
                 </h3>
                 <span className="font-mono text-[11px] text-zinc-500">
-                  {pt ? "6 produtos próprios no ar" : "6 in-house live products"}
+                  {pt ? "7 produtos próprios no ar" : "7 in-house live products"}
                 </span>
               </div>
               {renderGrid(OWNED_PRODUCTS, "sm:grid-cols-2 lg:grid-cols-3")}

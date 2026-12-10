@@ -36,6 +36,7 @@ JE4NDEV is led by Jean Carlos Vargas. The studio turns a specialist's domain kno
 - [ArchScene](https://archscene.com): batch-render workflow SaaS that turns architectural projects into visual scenes with credits and review steps.
 - [FullCommerce360](https://fullcommerce360.com): operating system for Mercado Livre sellers covering product research, listing review, orders and stock, with human approval before publishing (public demo uses sanitized data).
 - [FamilyPoints](https://familypoints.je4ndev.com): private personal space plus a shared household workspace for groceries, tasks, bills and goals.
+- [Worktree Sweeper](https://sweeper.je4ndev.com): desktop tray utility, JSON CLI and MCP server for safely reclaiming disk space from dead AI coding agent worktrees, stale sessions and build caches.
 
 ## Partner and client systems in production
 
@@ -133,6 +134,8 @@ export const LLMS_FULL_TXT = `# JE4NDEV — Full Reference for AI Search & Agent
   - Operations platform for Mercado Livre sellers uniting product research, listing review, orders and inventory with human approval before publishing (public demo uses sanitized data).
 - **FamilyPoints** (https://familypoints.je4ndev.com | Case: https://je4ndev.com/en/projects/familypoints)
   - Personal and shared household management app covering groceries, tasks, bills and shared goals.
+- **Worktree Sweeper** (https://sweeper.je4ndev.com)
+  - Desktop tray app, JSON CLI and MCP server to safely inspect and clean orphaned AI coding worktrees, stale agent sessions and heavy build caches while locking live PIDs and uncommitted trees.
 
 ## 5. Partner & Client Systems in Production
 
