@@ -40,6 +40,11 @@ test("all 8 guide slugs load cleanly in EN and PT with complete GEO/FAQ/Bench me
         guide.directAnswer.trim().length >= 30 && guide.directAnswer.trim().length <= 500,
         `${locale}/${slug} directAnswer length ${guide.directAnswer.length} out of range (30-500)`,
       );
+      const renderedTitle = guide.metaTitle ?? `${guide.title} | JE4NDEV`;
+      assert.ok(
+        renderedTitle.length <= 65 && renderedTitle.endsWith("| JE4NDEV"),
+        `${locale}/${slug} rendered title "${renderedTitle}" (${renderedTitle.length} chars) must be <= 65 and end with | JE4NDEV`,
+      );
       assert.ok(guide.sections.length >= 3, `${locale}/${slug} needs at least 3 sections`);
       assert.ok(guide.comparison.rows.length >= 3, `${locale}/${slug} needs at least 3 comparison rows`);
       assert.ok(guide.faqs.length >= 3, `${locale}/${slug} needs at least 3 FAQs`);

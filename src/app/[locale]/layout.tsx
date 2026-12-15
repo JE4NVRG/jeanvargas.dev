@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: { params: RouteParams }): Pro
   const isEn = locale === "en";
   const canonical = `${SITE_URL}/${locale}`;
   const title = isEn
-    ? "JE4NDEV | Custom SaaS, Internal Systems & Code-First AI Studio"
+    ? "JE4NDEV | Custom SaaS & Code-First AI Studio"
     : "JE4NDEV | Estúdio de SaaS, Sites Profissionais e IA em Código";
   const description = isEn
     ? "Founder-led studio running 8 live products. We build custom SaaS, internal systems & code-first AI workflows — preview your First Milestone live."
@@ -180,6 +180,9 @@ function buildStructuredData(locale: Locale) {
         "https://www.linkedin.com/in/je4ndev/",
         "https://github.com/JE4NVRG",
         "https://x.com/je4ndev",
+        "https://play.google.com/store/apps/developer?id=Je4nDev",
+        "https://apps.microsoft.com/detail/9P7XF885JGXQ",
+        "https://www.npmjs.com/package/worktree-sweeper",
       ],
       founder: { "@id": `${SITE_URL}/#jean` },
       areaServed: ["BR", "Worldwide"],
@@ -196,6 +199,8 @@ function buildStructuredData(locale: Locale) {
         "https://www.linkedin.com/in/je4ndev/",
         "https://github.com/JE4NVRG",
         "https://x.com/je4ndev",
+        "https://play.google.com/store/apps/developer?id=Je4nDev",
+        "https://www.npmjs.com/package/worktree-sweeper",
       ],
     },
     {

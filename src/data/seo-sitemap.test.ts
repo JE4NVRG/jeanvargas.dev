@@ -40,8 +40,16 @@ test("sitemap preserves all expected localized routes exactly once", () => {
   }
 });
 
-test("sitemap does not fabricate lastModified timestamps", () => {
-  assert.ok(entries.every((entry) => entry.lastModified === undefined));
+test("sitemap emits deterministic ISO lastModified timestamps instead of build-time new Date()", () => {
+  const secondRun = sitemap();
+  assert.deepEqual(
+    entries.map((entry) => entry.lastModified),
+    secondRun.map((entry) => entry.lastModified),
+  );
+  for (const entry of entries) {
+    assert.equal(typeof entry.lastModified, "string", `${entry.url} must define an ISO lastModified string`);
+    assert.match(String(entry.lastModified), /^\d{4}-\d{2}-\d{2}$/, `${entry.url} lastModified must be YYYY-MM-DD`);
+  }
 });
 
 test("every localized alternate pair is reciprocal and maps to the localized service slug", () => {

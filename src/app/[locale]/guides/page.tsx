@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isPt = locale === "pt";
   const title = isPt
     ? "8 Playbooks de SaaS, Agentes de IA, Apps e MCP | JE4NDEV"
-    : "8 Engineering Playbooks: SaaS, AI Agents, Apps & MCP | JE4NDEV";
+    : "8 Playbooks: SaaS, AI Agents, Apps & MCP | JE4NDEV";
   const description = isPt
     ? "8 playbooks práticos sobre SaaS, agentes de IA para empresas, apps na Google Play, automação em código e MCP — escritos a partir de 8 produtos reais no ar."
     : "8 practical engineering playbooks on SaaS MVPs, business AI agents, Google Play publishing, code-first automation & MCP — grounded in 8 live products.";

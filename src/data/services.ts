@@ -259,8 +259,8 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Custom AI agents for your business, website or daily workflow",
     },
     metaTitle: {
-      pt: "Agentes de IA Sob Medida para Sua Empresa (Código & MCP) | JE4NDEV",
-      en: "Custom Business AI Agents & Private Assistants (MCP) | JE4NDEV",
+      pt: "Agentes de IA Sob Medida para Empresas | JE4NDEV",
+      en: "Custom Business AI Agents & Private Assistants | JE4NDEV",
     },
     metaDescription: {
       pt: "Crie agentes de IA sob medida para sua empresa: WhatsApp, e-mail, CRM e documentos internos em código próprio com MCP, permissões, custos claros e gate humano.",
@@ -388,7 +388,7 @@ export const serviceOffers: ServiceOffer[] = [
     },
     metaTitle: {
       pt: "Criação de Aplicativos Android e Google Play Store | JE4NDEV",
-      en: "Custom Android & Mobile App Development + Play Store | JE4NDEV",
+      en: "Custom Android & Mobile App Development | JE4NDEV",
     },
     metaDescription: {
       pt: "Desenvolva seu aplicativo sob medida com backend próprio, QA em aparelho Android real e publicação na Google Play Store — código seu, sem lock-in.",

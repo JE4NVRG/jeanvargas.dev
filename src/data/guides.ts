@@ -90,6 +90,7 @@ export interface GuideDocument {
   publishedAt: string;
   benchArchetype: GuideBenchArchetype;
   directAnswer: string;
+  metaTitle?: string;
   title: string;
   description: string;
   lead: string;

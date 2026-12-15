@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { serviceOffers } from "@/data/services";
-import { GUIDE_SLUGS } from "@/data/guides";
+import { getGuide, GUIDE_SLUGS } from "@/data/guides";
 
 const BASE_URL = "https://je4ndev.com";
 const LOCALES = ["pt", "en"] as const;
+/** Deterministic content-update timestamp; never use new Date() per build. */
+export const LAST_CONTENT_UPDATE = "2026-12-15";
 
 /**
  * Sitemap dinamico — agora com rotas SSR localizadas em /pt e /en.
@@ -18,6 +20,7 @@ const LOCALES = ["pt", "en"] as const;
 export default function sitemap(): MetadataRoute.Sitemap {
   const homeEntries = LOCALES.map<MetadataRoute.Sitemap[number]>((locale) => ({
     url: `${BASE_URL}/${locale}`,
+    lastModified: LAST_CONTENT_UPDATE,
     changeFrequency: "weekly",
     priority: 1,
     alternates: {
@@ -32,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const projectEntries = LOCALES.flatMap((locale) =>
     projects.map<MetadataRoute.Sitemap[number]>((project) => ({
       url: `${BASE_URL}/${locale}/projects/${project.slug}`,
+      lastModified: project.assetReview.reviewedAt ?? LAST_CONTENT_UPDATE,
       changeFrequency: "monthly",
       priority: 0.8,
       alternates: {
@@ -47,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const serviceEntries = serviceOffers.flatMap((offer) =>
     LOCALES.map<MetadataRoute.Sitemap[number]>((locale) => ({
       url: `${BASE_URL}/${locale}/services/${offer.slugs[locale]}`,
+      lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: "monthly",
       priority: 0.9,
       alternates: {
@@ -59,23 +64,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  const guideEntries = LOCALES.flatMap((locale) =>
-    ["guides", ...GUIDE_SLUGS.map((slug) => `guides/${slug}`)].map<MetadataRoute.Sitemap[number]>((route) => ({
-      url: `${BASE_URL}/${locale}/${route}`,
+  const guideEntries = LOCALES.flatMap((locale) => [
+    {
+      url: `${BASE_URL}/${locale}/guides`,
+      lastModified: LAST_CONTENT_UPDATE,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      alternates: {
+        languages: {
+          "pt-BR": `${BASE_URL}/pt/guides`,
+          "en-US": `${BASE_URL}/en/guides`,
+          "x-default": `${BASE_URL}/en/guides`,
+        },
+      },
+    },
+    ...GUIDE_SLUGS.map<MetadataRoute.Sitemap[number]>((slug) => ({
+      url: `${BASE_URL}/${locale}/guides/${slug}`,
+      lastModified: getGuide(locale, slug)?.publishedAt ?? LAST_CONTENT_UPDATE,
       changeFrequency: "monthly",
       priority: 0.85,
       alternates: {
         languages: {
-          "pt-BR": `${BASE_URL}/pt/${route}`,
-          "en-US": `${BASE_URL}/en/${route}`,
-          "x-default": `${BASE_URL}/en/${route}`,
+          "pt-BR": `${BASE_URL}/pt/guides/${slug}`,
+          "en-US": `${BASE_URL}/en/guides/${slug}`,
+          "x-default": `${BASE_URL}/en/guides/${slug}`,
         },
       },
-    }))
-  );
+    })),
+  ]);
 
   const contactEntries = LOCALES.map<MetadataRoute.Sitemap[number]>((locale) => ({
     url: `${BASE_URL}${locale === "pt" ? "/pt/contato" : "/en/contact"}`,
+    lastModified: LAST_CONTENT_UPDATE,
     changeFrequency: "yearly",
     priority: 0.9,
     alternates: {

@@ -30,6 +30,10 @@ test("six service IDs, exact localized routes, titles and descriptions remain st
       assert.equal(getServiceOffer(locale, offer.slugs[locale]), offer);
       assertLocalized(offer.title, `${offer.id}.title`);
       assertLocalized(offer.metaTitle, `${offer.id}.metaTitle`);
+      assert.ok(
+        offer.metaTitle[locale].length <= 65 && offer.metaTitle[locale].endsWith("| JE4NDEV"),
+        `${offer.id}.metaTitle.${locale} "${offer.metaTitle[locale]}" (${offer.metaTitle[locale].length} chars) must be <= 65 and end with | JE4NDEV`,
+      );
       assertLocalized(offer.metaDescription, `${offer.id}.metaDescription`);
     }
   }

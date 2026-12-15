@@ -4,6 +4,7 @@
   "publishedAt": "2026-12-15",
   "benchArchetype": "code-first-ai",
   "directAnswer": "The real cost of a custom business AI agent splits into two separate budgets: a one-time engineering build (scoped around Milestone 01 integrations, guardrails and human handoff) and predictable monthly running costs (VPS/hosting plus metered LLM API usage). Bounding the agent to one workflow and typed MCP tools keeps both build and token bills predictable.",
+  "metaTitle": "Custom Business AI Agent Cost: Build & Run | JE4NDEV",
   "title": "How Much Does a Custom Business AI Agent Cost to Build and Run?",
   "description": "Break down the real build cost, monthly LLM API spend, hosting and hidden risks of creating a custom AI agent for your business before you commit.",
   "lead": "Most quotes for business AI agents either bundle opaque monthly agency retainers or underestimate integration, security and ongoing token costs. Here is how engineering teams break down build vs. run cost honestly before Milestone 01.",

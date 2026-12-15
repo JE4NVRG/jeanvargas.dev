@@ -4,6 +4,7 @@
   "publishedAt": "2026-12-15",
   "benchArchetype": "niche-saas",
   "directAnswer": "Para publicar um aplicativo Android na Google Play Store sem cair em ciclos de reprovação, trate a conformidade da loja como parte da engenharia do Marco 1: escolha o tipo certo de conta no Play Console (organização vs. regra de teste fechado em conta pessoal), preencha Data Safety e exclusão de conta sem divergências, gere um AAB assinado no API level atual e valide tudo em aparelho Android físico antes de submeter.",
+  "metaTitle": "Como publicar um app na Google Play sem reprovações | JE4NDEV",
   "title": "Como Criar e Publicar um Aplicativo na Google Play Store Sem Reprovações",
   "description": "Evite as reprovações mais comuns na Google Play: tipo de conta, teste fechado de 14 dias, Data Safety, exclusão de conta, AAB assinado e QA em Android real.",
   "lead": "Muitos projetos terminam o código do app e ficam semanas travados na revisão do Google Play Console por divergência no Data Safety, falta de link de exclusão de conta ou regras de teste fechado. Veja o checklist real que seguimos antes de clicar em Enviar.",

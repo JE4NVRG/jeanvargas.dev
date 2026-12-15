@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = getGuide(locale, slug);
   if (!guide) return {};
   const canonical = `${COMPANY.siteUrl}/${locale}/guides/${slug}`;
-  const title = `${guide.title} | JE4NDEV`;
+  const title = guide.metaTitle ?? `${guide.title} | JE4NDEV`;
   return {
     title,
     description: guide.description,
