@@ -48,8 +48,8 @@ export async function generateMetadata({ params }: { params: RouteParams }): Pro
     ? "JE4NDEV | Custom SaaS, Internal Systems & Code-First AI Studio"
     : "JE4NDEV | Estúdio de SaaS, Sites Profissionais e IA em Código";
   const description = isEn
-    ? "Founder-led studio running 6 live SaaS products. We build custom SaaS, internal systems & code-first AI workflows — preview your First Milestone live."
-    : "Estúdio com 6 produtos próprios no ar. Criamos sites profissionais, SaaS, sistemas sob medida e IA em código — simule seu Primeiro Marco ao vivo.";
+    ? "Founder-led studio running 8 live products. We build custom SaaS, internal systems & code-first AI workflows — preview your First Milestone live."
+    : "Estúdio com 8 produtos próprios no ar. Criamos sites profissionais, SaaS, sistemas sob medida e IA em código — simule seu Primeiro Marco ao vivo.";
   const keywords = isEn
     ? [
         "JE4NDEV",
@@ -153,6 +153,7 @@ function buildStructuredData(locale: Locale) {
       email: "jean@je4ndev.com",
       telephone: COMPANY.whatsappDisplay,
       image: `${SITE_URL}/og-image.png`,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-touch-icon.png`, width: 180, height: 180 },
       description: isEn
         ? "Websites, custom systems, automation and personalized AI assistants for individuals and businesses."
         : "Sites, sistemas sob medida, automações e assistentes de IA personalizados para pessoas físicas e jurídicas.",

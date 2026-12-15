@@ -18,8 +18,8 @@ const OPERATING_RULES = [
     index: "02",
     title: { pt: "Produtos próprios no ar", en: "Skin in the game" },
     detail: {
-      pt: "Operamos MepMail, URLPivot, Elozi, ArchScene, FullCommerce360 e FamilyPoints em produção real.",
-      en: "We run MepMail, URLPivot, Elozi, ArchScene, FullCommerce360, and FamilyPoints in live production.",
+      pt: "Operamos MepMail, URLPivot, Elozi, ArchScene, FullCommerce360, FamilyPoints, Movero e Worktree Sweeper em produção real.",
+      en: "We run MepMail, URLPivot, Elozi, ArchScene, FullCommerce360, FamilyPoints, Movero, and Worktree Sweeper in live production.",
     },
   },
   {
