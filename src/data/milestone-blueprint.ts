@@ -356,24 +356,24 @@ const ARCHETYPE_SEEDS: Record<BlueprintArchetypeId, ArchetypeSeed> = {
   "code-first-ai": {
     id: "code-first-ai",
     label: {
-      en: "Code-First AI & Private Assistant",
-      pt: "IA em Código e Assistente Privado",
+      en: "Business AI Agent & Private Assistant",
+      pt: "Agente de IA para Empresa e Assistente Privado",
     },
     shortLabel: {
-      en: "Code-First AI",
-      pt: "IA em Código",
+      en: "Business AI Agent",
+      pt: "Agente de IA",
     },
     hint: {
-      en: "Scoped AI agents, MCP tools, and shared inboxes with human approval gates.",
-      pt: "Agentes com escopo fechado, ferramentas MCP e caixa compartilhada com controle humano.",
+      en: "Custom AI agents for your company: WhatsApp, email, CRM & docs over MCP with human approval gates.",
+      pt: "Agentes de IA para sua empresa: WhatsApp, e-mail, CRM e docs via MCP com controle humano.",
     },
     headline: {
-      en: "Scoped private AI workflow with real permissions, logs, and human takeover",
-      pt: "Fluxo privado de IA com permissões reais, logs e controle humano a qualquer momento",
+      en: "Custom business AI agent with MCP tools, strict permissions, audit logs and human takeover",
+      pt: "Agente de IA para sua empresa com ferramentas MCP, permissões reais, logs e controle humano",
     },
     summary: {
-      en: "Build reliable automation in versioned code and MCP tools — never black-box brittle chains — so humans stay in control of customer replies and sensitive actions.",
-      pt: "Construímos automação confiável em código versionado e ferramentas MCP — nunca caixas-pretas frágeis — mantendo humanos no controle do atendimento e de ações sensíveis.",
+      en: "Build reliable business AI agents in versioned code and MCP tools — never brittle black-box chains — so your team stays in control of customer replies, emails and sensitive actions.",
+      pt: "Construímos agentes de IA confiáveis para empresas em código versionado e ferramentas MCP — nunca caixas-pretas frágeis — mantendo sua equipe no controle do atendimento, e-mails e ações sensíveis.",
     },
     paperPrompt: {
       en: "We want an AI assistant that reads our real docs and helps the team without going off-script.",

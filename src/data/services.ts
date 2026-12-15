@@ -3,7 +3,7 @@ export type ServiceLocale = "pt" | "en";
 type LocalizedText = Record<ServiceLocale, string>;
 
 export interface ServiceOffer {
-  id: "saas" | "automation" | "agents" | "websites" | "landing-pages";
+  id: "saas" | "automation" | "agents" | "mobile-apps" | "websites" | "landing-pages";
   slugs: Record<ServiceLocale, string>;
   label: LocalizedText;
   title: LocalizedText;
@@ -40,8 +40,8 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Custom SaaS MVP & Software Engineering Studio | JE4NDEV",
     },
     metaDescription: {
-      pt: "Transforme conhecimento de setor em um MVP SaaS ou sistema sob medida. Operamos 6 produtos no ar e entregamos o Marco 1 em código próprio, sem lock-in.",
-      en: "Turn domain knowledge into a live SaaS MVP or custom system. We run 6 own products and ship a fixed-scope Milestone 1 in your repo — zero lock-in.",
+      pt: "Transforme conhecimento de setor em um MVP SaaS ou sistema sob medida. Operamos 8 produtos no ar e entregamos o Marco 1 em código próprio, sem lock-in.",
+      en: "Turn domain knowledge into a live SaaS MVP or custom system. We run 8 own products and ship a fixed-scope Milestone 1 in your repo — zero lock-in.",
     },
     hero: {
       pt: "Transforme seu conhecimento de setor em software próprio — começando pelo menor fluxo testável, sólido para escalar.",
@@ -253,48 +253,48 @@ export const serviceOffers: ServiceOffer[] = [
   {
     id: "agents",
     slugs: { pt: "agentes-ia-privados", en: "private-ai-agents" },
-    label: { pt: "Assistentes e agentes de IA personalizados", en: "Personalized AI assistants and agents" },
+    label: { pt: "Agentes de IA para empresas e uso privado", en: "Custom business AI agents & private assistants" },
     title: {
-      pt: "Um assistente de IA personalizado para você ou sua empresa",
-      en: "Custom AI assistants for your website, work or everyday life",
+      pt: "Agentes de IA sob medida para sua empresa ou rotina",
+      en: "Custom AI agents for your business, website or daily workflow",
     },
     metaTitle: {
-      pt: "Assistentes e Agentes de IA Privados Sob Medida | JE4NDEV",
-      en: "Custom Private AI Assistants & Bounded Agents | JE4NDEV",
+      pt: "Agentes de IA Sob Medida para Sua Empresa (Código & MCP) | JE4NDEV",
+      en: "Custom Business AI Agents & Private Assistants (MCP) | JE4NDEV",
     },
     metaDescription: {
-      pt: "Crie um assistente de IA privado para sua equipe ou rotina com permissões, ferramentas autorizadas, revisão humana e hospedagem definida em proposta.",
-      en: "Build a private AI assistant for your website, docs or team workflow with bounded tools, explicit permissions, memory controls and human handoff.",
+      pt: "Crie agentes de IA sob medida para sua empresa: WhatsApp, e-mail, CRM e documentos internos em código próprio com MCP, permissões, custos claros e gate humano.",
+      en: "Build custom AI agents for your business: WhatsApp, email, CRM and internal docs in versioned code with MCP tools, permissions, clear costs and human handoff.",
     },
     hero: {
-      pt: "Um assistente de IA moldado aos seus documentos, tarefas e ferramentas autorizadas — com permissões claras e controle humano.",
-      en: "An AI assistant engineered around your context: answer questions, qualify briefs, or execute bounded workflows using only the tools you authorize.",
+      pt: "Crie agentes de IA para sua empresa em código próprio e MCP — conectados ao WhatsApp, e-mail, CRM e documentos reais, com permissões explícitas e controle humano.",
+      en: "Build custom AI agents for your business in versioned code and MCP — wired to WhatsApp, email, CRM and real docs with explicit permissions and human takeover.",
     },
     intro: {
-      pt: "Para equipes, profissionais autônomos e pessoas físicas que querem um assistente útil de verdade — conectado aos seus documentos, rotina ou sistemas internos, nunca um chatbot genérico. Definimos a tarefa exata, política de memória, integrações e permissões antes do build; Hermes ou OpenClaw podem ser avaliados quando adequados ao ambiente. Custos de provedor externo e manutenção ficam claros na proposta.",
-      en: "For businesses, independent professionals, and individuals who need a grounded assistant — from a live website concierge like Nora to a permissioned team workflow. We define the exact task, memory policy, tools, and human handoff before building, evaluating Hermes or OpenClaw when fit for the runtime. Provider usage and ongoing maintenance are agreed upfront.",
+      pt: "Para empresas, profissionais autônomos e pessoas físicas que querem um agente de IA útil de verdade — conectado ao atendimento no WhatsApp/webchat (como na Elozi), envio e triagem de e-mails (MepMail), CRM ou documentos internos, nunca um chatbot genérico nem fluxo frágil em no-code. Definimos a tarefa exata, política de memória, integrações, ferramentas MCP e permissões antes do build; Hermes ou OpenClaw podem ser avaliados quando adequados ao ambiente. Custos de provedor externo e manutenção ficam claros na proposta.",
+      en: "For companies, independent professionals and individuals who need a grounded business AI agent — wired to WhatsApp/webchat support (like Elozi), transactional email workflows (MepMail), CRM or internal docs, never a generic chatbot or brittle no-code chain. We define the exact task, memory policy, MCP tools, integrations and human handoff before building, evaluating Hermes or OpenClaw when fit for the runtime. Provider usage and ongoing maintenance are agreed upfront.",
     },
     buyerFit: [
       {
-        pt: "Você quer organizar tarefas ou consultar materiais de estudo e pesquisa com um assistente ajustado ao seu contexto.",
-        en: "You want to organize tasks or consult study and research materials with an assistant tailored to your context.",
+        pt: "Sua empresa quer um agente de IA no atendimento (WhatsApp/webchat), qualificação comercial ou suporte nível 1 com transferência imediata para a equipe humana.",
+        en: "Your business wants an AI agent for WhatsApp/webchat support, lead qualification or tier-1 triage with instant handoff to your human team.",
       },
       {
-        pt: "Você trabalha por conta própria e precisa de apoio para consultar documentos ou executar etapas repetitivas com ferramentas autorizadas.",
-        en: "You work independently and need help consulting documents or carrying out repetitive steps with authorized tools.",
+        pt: "Sua operação precisa de agentes que consultem documentos, ERP, CRM ou e-mail com ferramentas MCP autorizadas, logs de auditoria e aprovação humana antes de agir.",
+        en: "Your operations need agents that read internal docs, ERP, CRM or email via authorized MCP tools, with audit logs and human approval before acting.",
       },
       {
-        pt: "Sua empresa precisa de um agente que consulte documentos e sistemas, com permissões, limites e revisão humana definidos.",
-        en: "Your business needs an agent that can consult documents and systems with defined permissions, limits and human review.",
+        pt: "Você trabalha por conta própria ou quer um assistente privado para organizar tarefas, estudos, pesquisa e consulta segura aos seus próprios arquivos.",
+        en: "You work independently or want a private assistant to organize tasks, study, research and consult your own documents securely.",
       },
     ],
     deliverables: [
-      { pt: "Tarefa-alvo, usuário e critério de sucesso", en: "Target task, user and success criteria" },
-      { pt: "Identidade, contexto e política de memória", en: "Identity, context and memory policy" },
-      { pt: "Ferramentas autorizadas e permissões por perfil; Hermes ou OpenClaw podem ser avaliados quando adequados ao caso", en: "Permitted tools and role-based access; Hermes or OpenClaw can be evaluated when suitable for the use case" },
-      { pt: "Logs, limites, fallback e gates humanos", en: "Logs, limits, fallback and human gates" },
-      { pt: "Instalação em VPS do cliente ou ambiente definido na proposta", en: "Deployment to a client VPS or environment agreed in the proposal" },
-      { pt: "Documentação, instruções de acesso e transferência de controle", en: "Documentation, access instructions and transfer of control" },
+      { pt: "Mapeamento da tarefa-alvo, departamentos/usuários e critério objetivo de aceite", en: "Target task mapping, business roles/users and objective acceptance criteria" },
+      { pt: "Arquitetura do agente em código versionado: identidade, contexto aterrado e política de memória", en: "Versioned-code agent architecture: identity, grounded context and memory policy" },
+      { pt: "Ferramentas autorizadas, servidores MCP e permissões por perfil; Hermes ou OpenClaw podem ser avaliados quando adequados ao caso", en: "Permitted tools, MCP servers and role-based access; Hermes or OpenClaw can be evaluated when suitable for the use case" },
+      { pt: "Travas de segurança, logs de auditoria, controle de custos/latência, fallback e gates humanos", en: "Safety guardrails, audit logs, cost/latency controls, fallbacks and human gates" },
+      { pt: "Instalação em VPS do cliente ou ambiente definido na proposta (sem lock-in)", en: "Deployment to a client VPS or environment agreed in the proposal (zero lock-in)" },
+      { pt: "Documentação operacional, runbook de manutenção e transferência integral de acessos", en: "Operational documentation, maintenance runbook and full access transfer" },
     ],
     process: [
       {
@@ -365,16 +365,127 @@ export const serviceOffers: ServiceOffer[] = [
         },
       },
     ],
-    relatedProjectSlugs: ["nora", "hermes-agentes", "openclaw-gateway", "nexpanel"],
+    relatedProjectSlugs: ["elozi", "mepmail", "nora", "hermes-agentes", "openclaw-gateway"],
     relatedProjectReasons: {
+      elozi: { pt: "Caixa compartilhada de WhatsApp e webchat em produção onde humanos e agentes MCP trabalham juntos.", en: "Live shared WhatsApp and webchat inbox where human teams and MCP agents collaborate under workspace permissions." },
+      mepmail: { pt: "Infraestrutura de e-mail transacional com servidor MCP pronto para agentes enviarem e monitorarem notificações.", en: "Transactional email infrastructure exposing an MCP server so authorized agents can send and track operational mail." },
       nora: { pt: "Assistente em produção no site, com briefing de projeto, contato autorizado e retorno humano.", en: "A live website assistant with a project brief, consent-based contact capture and human follow-up." },
       "hermes-agentes": { pt: "Laboratório próprio que demonstra configuração de perfis, ferramentas e revisão; não é case de cliente.", en: "An in-house lab demonstrating profile, tool and review configuration; not a client case." },
       "openclaw-gateway": { pt: "Demonstra infraestrutura privada para conectar modelos e ferramentas; demonstração restrita.", en: "Demonstrates private infrastructure connecting models and tools; restricted demo." },
-      nexpanel: { pt: "Exemplo de sistema de operação em que agentes podem complementar fluxos, não substituir o produto.", en: "An operational system example where agents may complement workflows, not replace the product." },
     },
     whatsappPrompt: {
       pt: "Olá! Quero avaliar um agente de IA privado. A tarefa que ele precisa executar é: ",
       en: "Hi! I want to evaluate a private AI agent. The task it needs to execute is: ",
+    },
+  },
+  {
+    id: "mobile-apps",
+    slugs: { pt: "criacao-de-aplicativos", en: "mobile-app-development" },
+    label: { pt: "Aplicativos & Google Play Store", en: "Mobile apps & Google Play Store" },
+    title: {
+      pt: "Criação de aplicativos Android e publicação na Google Play Store",
+      en: "Custom Android & mobile app development and Google Play publishing",
+    },
+    metaTitle: {
+      pt: "Criação de Aplicativos Android e Google Play Store | JE4NDEV",
+      en: "Custom Android & Mobile App Development + Play Store | JE4NDEV",
+    },
+    metaDescription: {
+      pt: "Desenvolva seu aplicativo sob medida com backend próprio, QA em aparelho Android real e publicação na Google Play Store — código seu, sem lock-in.",
+      en: "Build a custom Android or cross-platform mobile app with its own backend, real-device QA and Google Play Store publishing — full repo ownership.",
+    },
+    hero: {
+      pt: "Do primeiro fluxo validado ao aplicativo publicado na Google Play Store — com backend próprio, testes em aparelho real e conformidade de loja.",
+      en: "From a scoped first milestone to a published Google Play Store release — engineered with your own backend, real Android device QA and store compliance.",
+    },
+    intro: {
+      pt: "Para fundadores, empresas e donos de SaaS que precisam colocar um aplicativo real no bolso do usuário — seja um app Android/multiplataforma novo (React Native/Expo ou PWA instalável) ou o companion mobile de um sistema web já existente. Cuidamos da arquitetura, autenticação, notificações, testes em dispositivo Android físico, política de privacidade, ficha Data Safety e preparação da publicação na Google Play Console, com escopo e contas de loja definidos antes do início.",
+      en: "For founders, businesses and SaaS teams that need a real mobile app in users' hands — either a new Android/cross-platform build (React Native/Expo or installable PWA) or a mobile companion for an existing web product. We engineer the app, backend, authentication, real Android device QA, privacy/Data Safety disclosures and Google Play Console release workflow, with scope and store account responsibilities agreed upfront.",
+    },
+    buyerFit: [
+      {
+        pt: "Você já tem um SaaS, comunidade ou operação web e precisa de um aplicativo mobile conectado ao mesmo banco e regras de negócio.",
+        en: "You already run a SaaS, community or web operation and need a mobile app connected to the same database and business rules.",
+      },
+      {
+        pt: "Você quer lançar um aplicativo Android sob medida na Google Play Store sem travar em reprovações de política, Data Safety ou testes fechados.",
+        en: "You want to launch a custom Android app on Google Play without getting stuck in policy rejections, Data Safety errors or closed-testing bottlenecks.",
+      },
+      {
+        pt: "Você precisa recuperar, atualizar API level/SDK ou profissionalizar um aplicativo existente com código limpo e repositório sob seu controle.",
+        en: "You need to recover, upgrade target API levels/SDKs or stabilize an existing app with clean code and full repository ownership.",
+      },
+    ],
+    deliverables: [
+      { pt: "Recorte do Marco 1 mobile: telas principais, navegação, estados offline/erro e critério de aceite", en: "Milestone 1 mobile slice: core screens, navigation, offline/error states and acceptance criteria" },
+      { pt: "App Android/multiplataforma em código próprio integrado ao backend, autenticação e banco", en: "Android/cross-platform app in your repo wired to backend, authentication and database" },
+      { pt: "QA funcional em dispositivo Android físico real (instalação, permissões, performance e telas pequenas)", en: "Functional QA on a real physical Android device (install, permissions, performance and small viewports)" },
+      { pt: "Preparação completa para Google Play Console: AAB assinado, Data Safety, classificação, screenshots e política de privacidade", en: "Complete Google Play Console readiness: signed AAB, Data Safety form, ratings, screenshots and privacy policy" },
+      { pt: "Trilha de teste fechado/interno e acompanhamento da submissão inicial à revisão da loja", en: "Internal/closed testing track setup and support through initial store review submission" },
+      { pt: "Documentação de build, keystore/signing sob controle do cliente e handoff completo", en: "Build documentation, client-controlled signing/keystore guidance and full handoff" },
+    ],
+    process: [
+      {
+        title: { pt: "Escopo mobile e loja", en: "Mobile & store scope" },
+        description: {
+          pt: "Definimos se o melhor caminho é app nativo/Expo ou PWA, mapeamos permissões sensíveis e validamos os requisitos da Google Play antes de escrever código.",
+          en: "We decide whether Expo/React Native or PWA fits best, audit sensitive permissions and check Google Play policy requirements before writing code.",
+        },
+      },
+      {
+        title: { pt: "Build + QA real", en: "Build & real-device QA" },
+        description: {
+          pt: "Construímos o primeiro marco com backend e testamos em aparelho Android físico para validar login, formulários, rede instável e layout real.",
+          en: "We build the first milestone with its backend and verify login, forms, unstable networks and real layouts on a physical Android device.",
+        },
+      },
+      {
+        title: { pt: "Publicação na Play Store", en: "Play Store submission" },
+        description: {
+          pt: "Empacotamos o AAB assinado, revisamos ficha Data Safety, metadados e assets de loja, e conduzimos os testes internos/fechados até a submissão.",
+          en: "We package the signed AAB, review Data Safety disclosures, store metadata and screenshots, and guide internal/closed testing through submission.",
+        },
+      },
+    ],
+    faq: [
+      {
+        question: { pt: "O aplicativo fica publicado na minha conta da Google Play?", en: "Is the app published under my own Google Play account?" },
+        answer: {
+          pt: "Sim, o recomendado é publicar na conta Google Play Console da sua empresa/organização para que você mantenha controle total do app, marca, assinatura e receita. A taxa única de registro de desenvolvedor e a aprovação da conta são responsabilidades do cliente junto ao Google.",
+          en: "Yes — publishing under your own Google Play Console account is strongly recommended so you keep full ownership of the app, brand, signing and revenue. Google's one-time developer registration fee and account verification stay with the client.",
+        },
+      },
+      {
+        question: { pt: "Vocês garantem aprovação imediata na Google Play Store ou número de downloads?", en: "Do you guarantee instant Google Play approval or download volume?" },
+        answer: {
+          pt: "Não. Entregamos o app em conformidade técnica, com QA em aparelho real, AAB assinado e ficha Data Safety revisada, o que reduz retrabalho e reprovações comuns. Porém, prazo de revisão, aprovação final da loja, posicionamento ASO e volume de downloads dependem exclusivamente das políticas do Google e da distribuição/demanda do produto.",
+          en: "No. We deliver a technically compliant build with real-device QA, signed AAB and reviewed Data Safety forms, reducing avoidable rejections. Final review timing, store approval, ASO rankings and download volume depend on Google's policies and your product distribution.",
+        },
+      },
+      {
+        question: { pt: "Preciso fazer Android e iOS ao mesmo tempo logo no Marco 1?", en: "Do I need both Android and iOS in Milestone 1?" },
+        answer: {
+          pt: "Na maioria dos projetos, começar validando o fluxo principal com base multiplataforma (React Native/Expo) e publicar primeiro na Google Play reduz custo e acelera o aprendizado real com usuários, deixando a publicação na Apple App Store como marco seguinte quando o fluxo estiver provado.",
+          en: "In most engagements, building on a cross-platform codebase (React Native/Expo) and shipping on Google Play first lowers upfront risk and validates real usage faster, with Apple App Store release scheduled cleanly as a follow-up milestone.",
+        },
+      },
+      {
+        question: { pt: "E a exigência de testes fechados da Google Play para contas pessoais?", en: "What about Google Play's closed-testing requirement for personal accounts?" },
+        answer: {
+          pt: "Contas pessoais recentes exigem teste fechado com testadores opt-in por 14 dias antes de liberar produção; contas de organização verificadas (com D-U-N-S) seguem trilha diferente. Mapeamos isso já no diagnóstico para não surpreender seu cronograma.",
+          en: "New personal developer accounts require a 14-day closed test with opted-in testers before production release, while verified organization accounts follow a separate track. We map this during diagnosis so your launch schedule has zero surprises.",
+        },
+      },
+    ],
+    relatedProjectSlugs: ["familypoints", "arremata-radar", "fullcommerce360"],
+    relatedProjectReasons: {
+      familypoints: { pt: "Produto mobile-first de rotinas diárias com autenticação, espaço privado/compartilhado e experiência de app.", en: "Mobile-first consumer routines product with auth, private/shared spaces and app-grade UX." },
+      "arremata-radar": { pt: "Plataforma instalável (PWA/manifest) com mapa satélite, filtros rápidos e ficha móvel para decisão em campo.", en: "Installable mobile-ready platform (PWA/manifest) with satellite map, fast filters and field-ready property cards." },
+      fullcommerce360: { pt: "Sistema operacional com backend, autenticação e fluxo estruturado pronto para extensão mobile.", en: "Operational system with backend, auth and structured workflows ready for mobile companion clients." },
+    },
+    whatsappPrompt: {
+      pt: "Olá! Quero avaliar a criação de um aplicativo Android / publicação na Google Play Store. O que o app precisa fazer é: ",
+      en: "Hi! I want to discuss building a custom Android / mobile app and publishing it on Google Play. What the app needs to do is: ",
     },
   },
   {
@@ -386,12 +497,12 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Custom website design and development",
     },
     metaTitle: {
-      pt: "Criação de Sites Profissionais Sob Medida e Rápidos | JE4NDEV",
+      pt: "Empresa de Criação de Sites Profissionais Sob Medida | JE4NDEV",
       en: "Custom Business Websites Built for Clarity & Speed | JE4NDEV",
     },
     metaDescription: {
-      pt: "Sites profissionais sob medida em Next.js, rápidos no celular e focados em conversão — sem templates genéricos. Veja 6 produtos reais no ar e peça seu escopo.",
-      en: "Custom Next.js websites built for speed, clear messaging and qualified leads — no bloated templates. Inspect our 6 live products and scope Milestone 1.",
+      pt: "Criação de sites profissionais sob medida em Next.js, rápidos no celular e focados em leads — sem templates genéricos. Veja 8 produtos no ar e peça escopo.",
+      en: "Custom Next.js websites built for speed, clear messaging and qualified leads — no bloated templates. Inspect our 8 live products and scope Milestone 1.",
     },
     hero: {
       pt: "Um site rápido e direto ao ponto que explica seu valor em segundos e conduz o visitante certo ao contato.",

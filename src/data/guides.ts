@@ -8,6 +8,12 @@ import codeFirstEn from "./guides/code-first-vs-nocode.en.json";
 import codeFirstPt from "./guides/code-first-vs-nocode.pt.json";
 import mcpReadyEn from "./guides/mcp-ready-product.en.json";
 import mcpReadyPt from "./guides/mcp-ready-product.pt.json";
+import aiAgentCostEn from "./guides/custom-ai-agent-cost.en.json";
+import aiAgentCostPt from "./guides/custom-ai-agent-cost.pt.json";
+import privateVsChatgptEn from "./guides/private-ai-agent-vs-chatgpt.en.json";
+import privateVsChatgptPt from "./guides/private-ai-agent-vs-chatgpt.pt.json";
+import publishAndroidEn from "./guides/publish-android-google-play.en.json";
+import publishAndroidPt from "./guides/publish-android-google-play.pt.json";
 
 export const GUIDE_SLUG = "ai-agent-or-workflow-automation";
 export const GUIDE_PUBLISHED = "2026-10-01";
@@ -18,6 +24,9 @@ export const GUIDE_SLUGS = [
   "turn-niche-expertise-into-saas-mvp",
   "code-first-automation-vs-n8n-zapier",
   "mcp-ready-product-architecture",
+  "custom-ai-agent-cost-and-architecture",
+  "private-ai-agent-vs-chatgpt-saas",
+  "publish-android-app-google-play",
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -115,6 +124,18 @@ const GUIDE_CATALOG: Record<GuideSlug, Record<GuideLocale, GuideDocument>> = {
   "mcp-ready-product-architecture": {
     en: mcpReadyEn as GuideDocument,
     pt: mcpReadyPt as GuideDocument,
+  },
+  "custom-ai-agent-cost-and-architecture": {
+    en: aiAgentCostEn as GuideDocument,
+    pt: aiAgentCostPt as GuideDocument,
+  },
+  "private-ai-agent-vs-chatgpt-saas": {
+    en: privateVsChatgptEn as GuideDocument,
+    pt: privateVsChatgptPt as GuideDocument,
+  },
+  "publish-android-app-google-play": {
+    en: publishAndroidEn as GuideDocument,
+    pt: publishAndroidPt as GuideDocument,
   },
 };
 

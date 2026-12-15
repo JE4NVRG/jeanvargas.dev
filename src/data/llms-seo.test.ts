@@ -11,8 +11,8 @@ import { config as proxyConfig } from "@/proxy";
 
 const INDEXNOW_KEY = "je4ndev-indexnow-9f4c2a8e7b1d6035";
 
-test("LLMS_TXT and LLMS_FULL_TXT cover live products, Elozi, MCP, all 5 playbooks and honest product separation", () => {
-  assert.equal(GUIDE_SLUGS.length, 5);
+test("LLMS_TXT and LLMS_FULL_TXT cover live products, Elozi, MCP, all 8 playbooks and honest product separation", () => {
+  assert.equal(GUIDE_SLUGS.length, 8);
   for (const [label, doc] of [
     ["LLMS_TXT", LLMS_TXT],
     ["LLMS_FULL_TXT", LLMS_FULL_TXT],
@@ -68,7 +68,7 @@ test("IndexNow key file exists with matching content and proxy matcher excludes 
   assert.equal(matcher.test("/en/guides"), true, "localized pages remain matched");
 });
 
-test("sitemap guide entries cover all 5 playbooks with explicit changeFrequency and priority", () => {
+test("sitemap guide entries cover all 8 playbooks with explicit changeFrequency and priority", () => {
   const guideEntries = sitemap().filter((entry) => entry.url.includes("/guides"));
   assert.equal(guideEntries.length, (GUIDE_SLUGS.length + 1) * 2);
   for (const entry of guideEntries) {

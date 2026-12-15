@@ -80,6 +80,10 @@ export function Services() {
                           {locale === "pt" ? "Sistemas sob medida" : "Custom systems"}
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
+                        <Link href={`/${locale}/services/${locale === "pt" ? "criacao-de-aplicativos" : "mobile-app-development"}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-zinc-300 transition-colors hover:text-cyan-200">
+                          {locale === "pt" ? "Aplicativos & Play Store" : "Mobile apps & Play Store"}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
                         <Link href={`/${locale}/services/${locale === "pt" ? "automacoes-ia" : "ai-automation"}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-zinc-300 transition-colors hover:text-cyan-200">
                           {locale === "pt" ? "Automações e integrações" : "Automation and integrations"}
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -87,13 +91,13 @@ export function Services() {
                       </div>
                     ) : i === 2 ? (
                       <div className="mt-3 border-t border-white/[0.06] pt-3">
-                        <p className="mb-3 text-sm leading-relaxed text-zinc-300">{locale === "pt" ? "Gostou da Nora? Podemos criar um assistente para sua rotina ou negócio." : "Like Nora? We can build an assistant for your everyday life or business."}</p>
+                        <p className="mb-3 text-sm leading-relaxed text-zinc-300">{locale === "pt" ? "Crie agentes de IA para sua empresa (WhatsApp, e-mail, CRM e docs) ou um assistente privado sob medida." : "Build custom AI agents for your business (WhatsApp, email, CRM and docs) or a private assistant."}</p>
                         <button type="button" data-cta="service-nora-demo" onClick={() => window.dispatchEvent(new Event(ELOZI_OPEN_CHAT_EVENT))} className="mb-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-cyan-200 transition-colors hover:text-white">
                           {locale === "pt" ? "Abrir chat ao vivo" : "Open live chat"}
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </button>
                         <Link href={`/${locale}/services/${locale === "pt" ? "agentes-ia-privados" : "private-ai-agents"}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-zinc-300 transition-colors hover:text-cyan-200">
-                          {locale === "pt" ? "Assistentes personalizados" : "Personalized AI assistants"}
+                          {locale === "pt" ? "Agentes de IA para empresas" : "Business AI agents"}
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
                         <Link href={`/${locale}/projects/nora`} data-cta="service-nora-case" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-cyan-200 hover:text-white">{locale === "pt" ? "Veja como construímos a Nora" : "See how we built Nora"}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true"/></Link>

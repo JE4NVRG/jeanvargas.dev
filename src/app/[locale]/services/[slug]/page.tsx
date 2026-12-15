@@ -345,13 +345,49 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      {(offer.id === "automation" || offer.id === "agents") && (
+      {(offer.id === "automation" || offer.id === "agents" || offer.id === "mobile-apps" || offer.id === "saas") && (
         <section className="px-6 pb-14">
           <div className="mx-auto max-w-5xl rounded-2xl border border-white/10 p-6 sm:p-8">
-            <p className="text-sm leading-7 text-zinc-400">{isPt ? "Ainda comparando as opções?" : "Still deciding what your workflow needs?"}</p>
-            <Link href={`/${locale}/guides/${GUIDE_SLUG}`} data-analytics-event="portfolio-navigation-click" data-cta="service-workflow-guide" className="mt-3 inline-flex min-h-11 items-center gap-3 text-base leading-7 text-[#d8caa9] hover:underline">
-              {isPt ? "Agente de IA ou automação: veja o guia" : "AI agent or workflow automation: read the guide"}<ArrowRight size={18} aria-hidden="true" className="shrink-0" />
-            </Link>
+            <p className="text-sm leading-7 text-zinc-400">
+              {isPt ? "Guias práticos para decidir antes de investir:" : "Practical decision playbooks before you commit:"}
+            </p>
+            <div className="mt-3 flex flex-col gap-2">
+              {(offer.id === "automation" || offer.id === "agents") && (
+                <Link href={`/${locale}/guides/${GUIDE_SLUG}`} data-analytics-event="portfolio-navigation-click" data-cta="service-workflow-guide" className="inline-flex min-h-11 items-center gap-3 text-base leading-7 text-[#d8caa9] hover:underline">
+                  {isPt ? "Agente de IA ou automação: veja o guia" : "AI agent or workflow automation: read the guide"}<ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                </Link>
+              )}
+              {offer.id === "agents" && (
+                <>
+                  <Link href={`/${locale}/guides/custom-ai-agent-cost-and-architecture`} data-analytics-event="portfolio-navigation-click" data-cta="service-agent-cost-guide" className="inline-flex min-h-11 items-center gap-3 text-base leading-7 text-[#d8caa9] hover:underline">
+                    {isPt ? "Quanto custa criar e manter um agente de IA para sua empresa?" : "How much does a custom business AI agent cost to build and run?"}<ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                  </Link>
+                  <Link href={`/${locale}/guides/private-ai-agent-vs-chatgpt-saas`} data-analytics-event="portfolio-navigation-click" data-cta="service-agent-vps-guide" className="inline-flex min-h-11 items-center gap-3 text-base leading-7 text-[#d8caa9] hover:underline">
+                    {isPt ? "Agente privado na sua VPS vs. ChatGPT Team e chatbots SaaS" : "Private VPS AI agent vs. ChatGPT Team & SaaS chatbots"}<ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                  </Link>
+                </>
+              )}
+              {offer.id === "automation" && (
+                <Link href={`/${locale}/guides/code-first-automation-vs-n8n-zapier`} data-analytics-event="portfolio-navigation-click" data-cta="service-codefirst-guide" className="inline-flex min-h-11 items-center gap-3 text-base leading-7 text-[#d8caa9] hover:underline">
+                  {isPt ? "Automação em código vs. n8n e Zapier: guia comparativo" : "Code-first automation vs. n8n and Zapier"}<ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                </Link>
+              )}
+              {offer.id === "mobile-apps" && (
+                <Link href={`/${locale}/guides/publish-android-app-google-play`} data-analytics-event="portfolio-navigation-click" data-cta="service-playstore-guide" className="inline-flex min-h-11 items-center gap-3 text-base leading-7 text-[#d8caa9] hover:underline">
+                  {isPt ? "Como criar e publicar um aplicativo na Google Play Store sem reprovações" : "How to build and publish an Android app on Google Play without rejection loops"}<ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                </Link>
+              )}
+              {offer.id === "saas" && (
+                <>
+                  <Link href={`/${locale}/guides/turn-niche-expertise-into-saas-mvp`} data-analytics-event="portfolio-navigation-click" data-cta="service-saas-niche-guide" className="inline-flex min-h-11 items-center gap-3 text-base leading-7 text-[#d8caa9] hover:underline">
+                    {isPt ? "Como transformar conhecimento de nicho em um MVP SaaS" : "How to turn niche domain expertise into a SaaS MVP"}<ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                  </Link>
+                  <Link href={`/${locale}/guides/mcp-ready-product-architecture`} data-analytics-event="portfolio-navigation-click" data-cta="service-saas-mcp-guide" className="inline-flex min-h-11 items-center gap-3 text-base leading-7 text-[#d8caa9] hover:underline">
+                    {isPt ? "Arquitetura de produto pronta para agentes (MCP)" : "MCP-ready product architecture"}<ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </section>
       )}

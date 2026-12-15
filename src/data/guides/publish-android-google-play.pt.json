@@ -1,0 +1,153 @@
+{
+  "category": "Apps Mobile & Google Play",
+  "readingTime": "7 min de leitura",
+  "publishedAt": "2026-12-15",
+  "benchArchetype": "niche-saas",
+  "directAnswer": "Para publicar um aplicativo Android na Google Play Store sem cair em ciclos de reprovação, trate a conformidade da loja como parte da engenharia do Marco 1: escolha o tipo certo de conta no Play Console (organização vs. regra de teste fechado em conta pessoal), preencha Data Safety e exclusão de conta sem divergências, gere um AAB assinado no API level atual e valide tudo em aparelho Android físico antes de submeter.",
+  "title": "Como Criar e Publicar um Aplicativo na Google Play Store Sem Reprovações",
+  "description": "Evite as reprovações mais comuns na Google Play: tipo de conta, teste fechado de 14 dias, Data Safety, exclusão de conta, AAB assinado e QA em Android real.",
+  "lead": "Muitos projetos terminam o código do app e ficam semanas travados na revisão do Google Play Console por divergência no Data Safety, falta de link de exclusão de conta ou regras de teste fechado. Veja o checklist real que seguimos antes de clicar em Enviar.",
+  "sections": [
+    {
+      "id": "account-type-and-testing",
+      "title": "Comece pelo tipo certo de conta no Play Console e pela trilha de testes",
+      "paragraphs": [
+        "Antes de desenhar a primeira tela, defina se o app será publicado em uma conta de Organização (CNPJ + número D-U-N-S verificado) ou em uma conta Pessoal de desenvolvedor.",
+        "Contas pessoais recém-criadas passam por exigência obrigatória de teste fechado (testadores opt-in ativos por 14 dias consecutivos) antes de liberar produção. Mapear isso no diagnóstico evita atrasos inesperados na semana de lançamento."
+      ],
+      "bullets": [
+        "Crie o Play Console no nome da sua empresa ou fundador para manter posse definitiva da listagem, marca e receita.",
+        "Use Play App Signing habilitado e guarde o backup seguro da upload keystore sob custódia da sua empresa.",
+        "Inicie a trilha de teste interno cedo para validar instalações reais via Play Store em vez de trafegar APKs avulsos."
+      ],
+      "links": []
+    },
+    {
+      "id": "top-rejection-triggers",
+      "title": "Os cinco erros técnicos que mais causam reprovação na Google Play",
+      "paragraphs": [
+        "A maioria das reprovações não tem relação com estética — acontece porque o que o binário realmente pede diverge do que foi declarado no Play Console.",
+        "Scans automáticos e revisores humanos conferem permissões, SDKs de telemetria, telas de login e fluxo de exclusão de conta contra o seu formulário Data Safety."
+      ],
+      "bullets": [
+        "Divergência no Data Safety: SDKs de analytics, crash reporting ou autenticação coletando IDs de dispositivo não declarados no formulário.",
+        "Falta de exclusão de conta: todo app que permite criar conta precisa oferecer exclusão dentro do app e via link web público.",
+        "Acesso quebrado para o revisor: apps com login enviados sem credenciais de teste válidas ou instruções claras.",
+        "Permissões sensíveis sem justificativa: pedir localização em segundo plano, SMS, contatos ou acesso amplo a arquivos quando um seletor simples resolve.",
+        "TargetSdkVersion desatualizado ou travamentos em aparelhos Android reais que nunca foram testados fora do emulador."
+      ],
+      "links": []
+    },
+    {
+      "id": "real-device-qa",
+      "title": "Por que testar em aparelho Android físico economiza semanas",
+      "paragraphs": [
+        "Emuladores escondem problemas reais do dia a dia: economia agressiva de bateria dos fabricantes, comportamento de WebView, teclado cobrindo formulários, queda de 4G e usuário negando permissões.",
+        "Rodar QA estruturado em dispositivo Android físico — testando instalação limpa, login, recusa de permissão, modo offline e deep links — pega falhas antes que o relatório pré-lançamento do Google reprove o build."
+      ],
+      "bullets": [],
+      "links": []
+    },
+    {
+      "id": "pwa-vs-native-milestone",
+      "title": "App nativo/Expo vs. PWA instalável no Marco 1",
+      "paragraphs": [
+        "Nem todo produto precisa de binário na Play Store no primeiro dia. Se o usuário acessa por link e você ainda está validando a rotina principal, um web app instalável (PWA) sai mais rápido e sem ciclo de revisão de loja.",
+        "Quando o negócio precisa de presença oficial na Play Store, notificações push nativas, modo offline mais forte, câmera/biometria ou confiança de loja, um app React Native/Expo conectado ao seu backend entrega o Marco 1 ideal."
+      ],
+      "bullets": [],
+      "links": []
+    }
+  ],
+  "comparison": {
+    "title": "Escolhendo o caminho mobile certo para o Marco 1",
+    "afterSection": "pwa-vs-native-milestone",
+    "columns": [
+      "Critério",
+      "Web App Instalável (PWA)",
+      "App Multiplataforma (Expo / React Native → Play Store)",
+      "Duas Lojas (Google Play + Apple App Store)"
+    ],
+    "rows": [
+      [
+        "Presença em loja",
+        "Navegador e atalho na tela inicial",
+        "Listagem oficial na Google Play Store (Android)",
+        "Google Play Store e Apple App Store"
+      ],
+      [
+        "Conformidade de loja",
+        "Privacidade web e HTTPS padrão",
+        "AAB assinado, Data Safety, URL de exclusão e revisão Play",
+        "Revisões, taxas e políticas das duas lojas"
+      ],
+      [
+        "Recursos do aparelho",
+        "APIs web básicas; segundo plano limitado",
+        "Push nativo, biometria, câmera e cache offline",
+        "Recursos nativos completos em Android e iOS"
+      ],
+      [
+        "Melhor encaixe no Marco 1",
+        "Validação rápida de fluxo B2B/SaaS",
+        "Lançar app de consumo ou operação primeiro no Android",
+        "Produtos validados prontos para escalar nas duas lojas"
+      ]
+    ],
+    "note": "Prazos de revisão, verificação de conta e aprovação final dependem sempre do Google — boa engenharia elimina reprovações técnicas evitáveis, não substitui as políticas da loja."
+  },
+  "case": {
+    "title": "FamilyPoints e Arremata Radar: produtos mobile-first desenvolvidos pela JE4NDEV",
+    "afterSection": "real-device-qa",
+    "label": "Execução mobile real",
+    "paragraphs": [
+      "A JE4NDEV constrói produtos mobile-first de consumo e operação em campo com backend próprio, autenticação e QA em aparelho real — como o FamilyPoints (rotinas privadas e compartilhadas da família) e o Arremata Radar (radar instalável com mapa satélite e filtros rápidos no celular).",
+      "Com fluxo real de Play Console corporativo e laboratório físico Android para testes, entregamos tanto o código do app quanto a preparação completa de loja sem deixar um protótipo inacabado na sua mão."
+    ],
+    "limitations": [
+      "Tempo de aprovação, mudanças de política da loja e posicionamento orgânico (downloads) dependem do Google Play e da divulgação do produto.",
+      "Taxas de registro de desenvolvedor e conta de loja ficam sempre em nome do cliente."
+    ],
+    "note": "Escopamos arquitetura mobile, backend e etapas de publicação na Play Store de forma explícita antes de iniciar o desenvolvimento.",
+    "link": {
+      "label": "Ver serviço de Aplicativos & Google Play Store",
+      "href": "/pt/services/criacao-de-aplicativos"
+    }
+  },
+  "faqs": [
+    {
+      "question": "Vocês conseguem conectar o app Android ao backend do meu SaaS atual?",
+      "answer": "Sim. Quando seu produto web já possui API e banco estruturados, o aplicativo reutiliza a mesma autenticação, permissões e regras de negócio sem duplicar código."
+    },
+    {
+      "question": "Quem fica dono da listagem na Google Play e das chaves de assinatura?",
+      "answer": "Você. Recomendamos publicar na conta Google Play Console da sua própria empresa para manter controle permanente do app, avaliações, assinatura e faturamento."
+    },
+    {
+      "question": "E se meu app já foi reprovado pela Google Play antes?",
+      "answer": "Auditamos o motivo exato da recusa, permissões do binário, formulário Data Safety, target API level e fluxos de privacidade/exclusão para corrigir a causa raiz antes do reenvio."
+    }
+  ],
+  "cta": {
+    "title": "Planejando seu aplicativo Android ou travado na publicação da Play Store?",
+    "text": "Conte o que o aplicativo precisa fazer e se já existe um backend web. Devolvo o recorte mais enxuto do Marco 1 até a submissão limpa na Google Play.",
+    "label": "Escopar meu aplicativo",
+    "subject": "Aplicativo Android & Google Play Store — Marco 1",
+    "body": "Olá Jean,\n\nQuero conversar sobre criar ou publicar um aplicativo na Google Play:\n- Fluxo principal do usuário: \n- Já existe site/backend? \n- Situação da conta Google Play (nova pessoal, empresa/CNPJ ou já existente): \n",
+    "note": "Análise técnica direta com quem desenvolve e testa em Android real.",
+    "links": [
+      {
+        "label": "Serviço de Aplicativos & Play Store",
+        "href": "/pt/services/criacao-de-aplicativos"
+      },
+      {
+        "label": "Como transformar conhecimento de nicho em MVP SaaS",
+        "href": "/pt/guides/turn-niche-expertise-into-saas-mvp"
+      },
+      {
+        "label": "Simular no Live Milestone Bench",
+        "href": "/pt/blueprint?a=niche-saas"
+      }
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "category": "Business AI Agents",
+  "readingTime": "6 min read",
+  "publishedAt": "2026-12-15",
+  "benchArchetype": "code-first-ai",
+  "directAnswer": "Use ChatGPT Team or off-the-shelf assistants when employees only need an interactive scratchpad to draft text or summarize pasted files. Build a private AI agent on your own VPS when the assistant must connect to live WhatsApp, email, CRM or database workflows under per-role permissions, audit logs and mandatory human approval gates.",
+  "title": "Private AI Agent on Your Own VPS vs. ChatGPT Team & SaaS Chatbots",
+  "description": "Compare a custom private AI agent hosted on your own VPS against ChatGPT Team and SaaS chatbots across permissions, integrations, data control and cost.",
+  "lead": "Every team starts by pasting prompts into a commercial chat window. At some point, copy-pasting breaks down and SaaS chatbot widgets hit their ceiling. Here is how to decide when a custom private agent on your own infrastructure is worth building.",
+  "sections": [
+    {
+      "id": "when-chatgpt-is-enough",
+      "title": "When ChatGPT Team or Claude Teams is already the right tool",
+      "paragraphs": [
+        "Do not build custom software if your team simply wants a better writing, brainstorming or code-review companion. Commercial team plans already give individuals fast access to frontier models with zero maintenance overhead.",
+        "The gap starts when the workflow requires live operational context—customer history, order status, internal permissions, WhatsApp threads or structured writes into your own systems."
+      ],
+      "bullets": [],
+      "links": []
+    },
+    {
+      "id": "where-saas-chatbots-break",
+      "title": "Where generic SaaS chatbot builders hit a wall",
+      "paragraphs": [
+        "Plug-and-play website chatbots work for static FAQ pages, but companies quickly outgrow them when they need deterministic business rules, tenant isolation, custom MCP tools or strict human handover inside an operational inbox.",
+        "Per-seat and per-resolution SaaS pricing also scales against you as volume grows, while keeping your prompts, routing rules and conversation logs locked inside someone else's dashboard."
+      ],
+      "bullets": [
+        "No real version control, automated tests or staging preview before changing live behavior.",
+        "Weak separation between read-only answers and privileged actions against your APIs.",
+        "Difficult to audit exactly why an agent replied a certain way or to enforce deterministic guardrails in code."
+      ],
+      "links": []
+    },
+    {
+      "id": "what-private-vps-changes",
+      "title": "What changes when your agent runs on your own VPS with MCP tools",
+      "paragraphs": [
+        "Hosting the orchestration layer on a client-owned VPS puts your business rules, permission checks, memory policy and audit logs in a repository your company controls. Every external call passes through typed code or scoped MCP tools.",
+        "Be honest about one distinction: private VPS hosting controls your orchestration, database and logs, while the LLM itself can run either via an external API under explicit zero-retention/provider terms or via a self-hosted model when latency and hardware justify it."
+      ],
+      "bullets": [
+        "Full code ownership and revocable credentials—zero forced platform lock-in.",
+        "Deterministic pre-checks and human approval gates before sending emails, updating records or escalating tickets.",
+        "Multi-model flexibility: swap LLM providers or mix fast/cheap models for triage with stronger models for complex cases."
+      ],
+      "links": []
+    },
+    {
+      "id": "decision-checklist",
+      "title": "A 60-second checklist to choose the right path",
+      "paragraphs": [
+        "If humans remain the ones copying text in and out of a chat window, stick with a commercial team plan. If customers or staff need the assistant embedded inside WhatsApp, webchat, email or internal software with verifiable logs and rules, scope a private Milestone 01 agent.",
+        "Tools like Hermes or OpenClaw can also be evaluated alongside custom TypeScript/Python orchestration when multi-model routing or workspace isolation fits the deployment."
+      ],
+      "bullets": [],
+      "links": []
+    }
+  ],
+  "comparison": {
+    "title": "ChatGPT Team vs. SaaS Chatbot Widget vs. Private VPS Agent",
+    "afterSection": "what-private-vps-changes",
+    "columns": [
+      "Capability",
+      "ChatGPT / Claude Team",
+      "Generic SaaS Chatbot",
+      "Private VPS Agent (Code + MCP)"
+    ],
+    "rows": [
+      [
+        "Live WhatsApp / CRM / ERP actions",
+        "Manual copy-paste or limited connectors",
+        "Basic webhooks; fragile on custom business rules",
+        "Native API & scoped MCP tools with idempotency"
+      ],
+      [
+        "Permissions & human handoff",
+        "Individual seat workspace",
+        "Platform-bound rules and limited inbox control",
+        "Per-role permissions, audit logs and live human takeover"
+      ],
+      [
+        "Code & prompt ownership",
+        "Lives inside vendor UI",
+        "Locked to SaaS builder format",
+        "Versioned Git repository owned by your company"
+      ],
+      [
+        "Model flexibility",
+        "Single vendor ecosystem",
+        "Vendor-selected models with markup",
+        "Direct API accounts or self-hosted models per task"
+      ],
+      [
+        "Best fit",
+        "Personal productivity & ad-hoc analysis",
+        "Static marketing FAQ widget",
+        "Production customer support & internal company operations"
+      ]
+    ],
+    "note": "Private VPS hosting governs orchestration, data storage and access revocation; external LLM API retention still depends on the provider plan and settings agreed upfront."
+  },
+  "case": {
+    "title": "OpenClaw Gateway & Elozi: private orchestration meets live human handoff",
+    "afterSection": "where-saas-chatbots-break",
+    "label": "Real JE4NDEV architecture",
+    "paragraphs": [
+      "JE4NDEV builds and operates both ends of this stack: OpenClaw Gateway demonstrates private multi-model orchestration deployed on dedicated VPS infrastructure with MCP tooling, while Elozi proves how human teams and MCP-connected AI agents share a live WhatsApp and webchat inbox without losing control.",
+      "Clients keep full visibility over transcripts, tool permissions and infrastructure access instead of renting a black-box chatbot."
+    ],
+    "limitations": [
+      "A private VPS requires basic server hygiene, secret management and monitoring, which should be defined clearly in the handoff or maintenance plan.",
+      "Self-hosting the orchestrator does not automatically mean running open-weight LLMs locally unless GPU hardware and latency budgets are explicitly scoped."
+    ],
+    "note": "We evaluate Hermes, OpenClaw or direct TypeScript/Python services based on your runtime—no official vendor tie-in or forced stack.",
+    "link": {
+      "label": "Inspect the OpenClaw Gateway architecture case",
+      "href": "/en/projects/openclaw-gateway"
+    }
+  },
+  "faqs": [
+    {
+      "question": "Does hosting an agent on my own VPS guarantee that my data never leaves the server?",
+      "answer": "Only if the inference model itself also runs inside your private infrastructure. If the VPS orchestrator calls an external LLM API, prompts sent to that API follow the provider's retention and training terms—which we document explicitly before building."
+    },
+    {
+      "question": "Can a private agent use multiple models for different tasks?",
+      "answer": "Yes. Because the orchestration lives in your own code or private gateway, you can route routine classification to a fast, low-cost model while reserving stronger reasoning models for complex briefs."
+    },
+    {
+      "question": "How hard is it for our team to maintain after handoff?",
+      "answer": "We deliver versioned code, environment templates, logs, runbooks and revocable credentials so your engineers—or JE4NDEV under an optional maintenance plan—can operate it cleanly."
+    }
+  ],
+  "cta": {
+    "title": "Outgrowing generic chatbots or manual copy-paste?",
+    "text": "Tell us which workflow needs real system access and human control. We will tell you honestly whether a simple team plan is enough or how Milestone 01 on your own VPS would look.",
+    "label": "Evaluate a private AI agent",
+    "subject": "Private VPS AI Agent Evaluation",
+    "body": "Hi Jean,\n\nWe are comparing a private AI agent against SaaS chatbots:\n- Team/department workflow: \n- Where our data lives today: \n- Privacy or hosting requirements: \n",
+    "note": "Honest engineering guidance—we will tell you if you do not need custom code yet.",
+    "links": [
+      {
+        "label": "Custom AI agents service",
+        "href": "/en/services/private-ai-agents"
+      },
+      {
+        "label": "How much does a custom AI agent cost?",
+        "href": "/en/guides/custom-ai-agent-cost-and-architecture"
+      },
+      {
+        "label": "MCP-ready product architecture",
+        "href": "/en/guides/mcp-ready-product-architecture"
+      }
+    ]
+  }
+}

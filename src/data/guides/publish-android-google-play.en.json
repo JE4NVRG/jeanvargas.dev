@@ -1,0 +1,153 @@
+{
+  "category": "Mobile & Google Play",
+  "readingTime": "7 min read",
+  "publishedAt": "2026-12-15",
+  "benchArchetype": "niche-saas",
+  "directAnswer": "To publish an Android app on Google Play without endless rejection loops, treat store compliance as part of Milestone 01 engineering: choose the right Play Console account type (organization vs. personal closed-testing rules), declare every permission and Data Safety field accurately, ship a signed Android App Bundle (AAB) targeting current API levels, and verify every login and deletion path on a real Android device before submitting.",
+  "title": "How to Build and Publish an Android App on Google Play Without Rejection Loops",
+  "description": "Avoid common Google Play rejections: account types, 14-day closed testing, Data Safety, account deletion, signed AAB builds and real Android device QA.",
+  "lead": "Plenty of teams finish coding an Android app only to lose weeks in Google Play Console rejection loops over Data Safety mismatches, missing account-deletion links or closed-testing rules. Here is the engineering checklist we follow before hitting Submit.",
+  "sections": [
+    {
+      "id": "account-type-and-testing",
+      "title": "Start with the right Google Play Console account and testing track",
+      "paragraphs": [
+        "Before writing your first screen, verify whether the app will live under an Organization Play Console account (requiring a D-U-N-S number and business verification) or a Personal developer account.",
+        "Newly created personal accounts face mandatory closed-testing requirements (opted-in testers active across 14 consecutive days) before production access is unlocked. Planning this track upfront prevents surprise delays at launch week."
+      ],
+      "bullets": [
+        "Register the Play Console account in your company or founder's name so you own the listing, brand and payout profile permanently.",
+        "Keep Play App Signing enabled and back up your upload keystore safely under your organization's custody.",
+        "Start internal testing early so reviewers and stakeholders install real signed builds from Play instead of passing unsigned APKs."
+      ],
+      "links": []
+    },
+    {
+      "id": "top-rejection-triggers",
+      "title": "The five technical mistakes that trigger Google Play rejections",
+      "paragraphs": [
+        "Most rejections have nothing to do with visual design—they happen because what the binary actually requests contradicts what the Play Console declaration says.",
+        "Automated static scans and human reviewers check permissions, SDK telemetry, sign-in flows and account deletion links against your declared Data Safety form."
+      ],
+      "bullets": [
+        "Data Safety mismatch: third-party analytics, crash reporters or auth SDKs collecting device IDs that were omitted from the form.",
+        "Missing account deletion flow: any app allowing account creation must provide an in-app and web-accessible deletion path.",
+        "Broken reviewer access: login-gated apps submitted without working test credentials or clear reviewer instructions.",
+        "Unjustified sensitive permissions: requesting background location, SMS, contacts or broad storage when a scoped picker solves the feature.",
+        "Outdated targetSdkVersion or crashes on older/small-screen Android devices never tested outside an emulator."
+      ],
+      "links": []
+    },
+    {
+      "id": "real-device-qa",
+      "title": "Why real physical Android device QA saves weeks",
+      "paragraphs": [
+        "Emulators hide real-world issues: aggressive OEM battery killers, WebView rendering quirks, keyboard overlap on forms, flaky 4G transitions and permission denial edge cases.",
+        "Running a structured QA pass on a physical Android device—testing fresh install, login, denied permissions, offline states and deep links—catches crashes before Google's automated pre-launch report flags them."
+      ],
+      "bullets": [],
+      "links": []
+    },
+    {
+      "id": "pwa-vs-native-milestone",
+      "title": "Native/Expo app vs. installable PWA for Milestone 01",
+      "paragraphs": [
+        "Not every product needs a Play Store binary on day one. If your users primarily need quick access from a browser link and you are still validating core workflows, an installable web app (PWA) ships faster with zero store review cycles.",
+        "When you need Play Store discoverability, native push notifications, offline storage, camera/device integrations or consumer trust, a React Native/Expo Android build connected to your existing backend delivers the right Milestone 01."
+      ],
+      "bullets": [],
+      "links": []
+    }
+  ],
+  "comparison": {
+    "title": "Choosing your mobile delivery path for Milestone 01",
+    "afterSection": "pwa-vs-native-milestone",
+    "columns": [
+      "Factor",
+      "Installable Web App (PWA)",
+      "Cross-Platform App (Expo / React Native → Play Store)",
+      "Dual Store Launch (Google Play + Apple App Store)"
+    ],
+    "rows": [
+      [
+        "Store presence",
+        "Browser & home-screen shortcut only",
+        "Official Google Play Store listing (Android)",
+        "Both Google Play and Apple App Store"
+      ],
+      [
+        "Compliance overhead",
+        "Standard web privacy & HTTPS",
+        "Signed AAB, Data Safety, deletion URL & Play review",
+        "Both Play Console and App Store Connect reviews + fees"
+      ],
+      [
+        "Hardware & push access",
+        "Basic web APIs; limited background behavior",
+        "Full Android push, biometrics, camera & offline storage",
+        "Full native capabilities across Android and iOS"
+      ],
+      [
+        "Best Milestone 01 fit",
+        "Fast validation of a B2B/SaaS workflow",
+        "Launching a consumer or field app on Android first",
+        "Validated products ready to scale across both stores"
+      ]
+    ],
+    "note": "Google Play review timelines, account verification and final store approval always rest with Google—good engineering removes avoidable technical rejections, not store policy rules."
+  },
+  "case": {
+    "title": "FamilyPoints & Arremata Radar: mobile-first products engineered by JE4NDEV",
+    "afterSection": "real-device-qa",
+    "label": "Real mobile-first execution",
+    "paragraphs": [
+      "JE4NDEV builds mobile-ready consumer and field products backed by dedicated APIs, authentication and real-device testing—such as FamilyPoints (private and shared household routines) and Arremata Radar (installable mobile radar with satellite property maps and fast filters).",
+      "With an active organization Google Play Console workflow and a dedicated physical Android QA device lab, we handle both the app codebase and store-readiness compliance without handing you an unfinished prototype."
+    ],
+    "limitations": [
+      "Store approval timing, policy changes and organic download rankings depend on Google Play's review process and your marketing distribution.",
+      "Developer registration fees and store accounts remain directly in the client's name."
+    ],
+    "note": "We scope mobile architecture, backend and Play Store submission steps explicitly before writing code.",
+    "link": {
+      "label": "Explore our Mobile App & Google Play service",
+      "href": "/en/services/mobile-app-development"
+    }
+  },
+  "faqs": [
+    {
+      "question": "Can you connect a new Android app to my existing web SaaS backend?",
+      "answer": "Yes. When your web product already has a clean API and database, the mobile app reuses the same authentication, permissions and data model instead of duplicating business logic."
+    },
+    {
+      "question": "Who owns the Google Play Console listing and signing keys?",
+      "answer": "You do. We strongly recommend publishing under your own Google Play Console account so your company permanently owns the listing, user reviews, signing setup and revenue."
+    },
+    {
+      "question": "What if my app was already rejected by Google Play?",
+      "answer": "We can audit the exact rejection notice, binary permissions, Data Safety answers, target API level and privacy/deletion flows to fix root causes cleanly before resubmission."
+    }
+  ],
+  "cta": {
+    "title": "Planning an Android app or stuck on Google Play submission?",
+    "text": "Tell us what your app needs to do and whether you already have a web backend. We will scope the leanest Milestone 01 path to a clean Play Store release.",
+    "label": "Scope your mobile app",
+    "subject": "Mobile App & Google Play Store — Milestone 01",
+    "body": "Hi Jean,\n\nI want to discuss building or publishing an Android/mobile app:\n- Core user workflow: \n- Existing backend/website (if any): \n- Google Play account status (new personal, organization, or existing): \n",
+    "note": "Direct engineering assessment—no agency handoff.",
+    "links": [
+      {
+        "label": "Mobile apps & Google Play service",
+        "href": "/en/services/mobile-app-development"
+      },
+      {
+        "label": "Turn niche expertise into a SaaS MVP",
+        "href": "/en/guides/turn-niche-expertise-into-saas-mvp"
+      },
+      {
+        "label": "Try Live Milestone Bench",
+        "href": "/en/blueprint?a=niche-saas"
+      }
+    ]
+  }
+}

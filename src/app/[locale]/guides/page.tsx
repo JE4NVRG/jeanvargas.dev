@@ -17,11 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!locale) return {};
   const isPt = locale === "pt";
   const title = isPt
-    ? "Guias Práticos de SaaS, Automação em Código e IA | JE4NDEV"
-    : "SaaS, AI Automation & MCP Architecture Playbooks | JE4NDEV";
+    ? "8 Playbooks de SaaS, Agentes de IA, Apps e MCP | JE4NDEV"
+    : "8 Engineering Playbooks: SaaS, AI Agents, Apps & MCP | JE4NDEV";
   const description = isPt
-    ? "5 playbooks práticos de engenharia para decidir sobre SaaS, sistemas sob medida, automação em código e arquitetura MCP — com provas reais em produção."
-    : "5 practical engineering playbooks on SaaS MVPs, replacing spreadsheets, code-first automation, and MCP architecture — grounded in live production systems.";
+    ? "8 playbooks práticos sobre SaaS, agentes de IA para empresas, apps na Google Play, automação em código e MCP — escritos a partir de 8 produtos reais no ar."
+    : "8 practical engineering playbooks on SaaS MVPs, business AI agents, Google Play publishing, code-first automation & MCP — grounded in 8 live products.";
   const canonical = `${COMPANY.siteUrl}/${locale}/guides`;
   return {
     title,
@@ -67,11 +67,11 @@ export default async function GuidesPage({ params }: Props) {
       "@type": "CollectionPage",
       "@id": `${canonical}#collection`,
       name: isPt
-        ? "Guias Práticos de SaaS, Automação em Código e IA"
-        : "SaaS, AI Automation & MCP Architecture Playbooks",
+        ? "Playbooks de Engenharia: SaaS, Agentes de IA, Apps e MCP"
+        : "Engineering Playbooks: SaaS, Business AI Agents, Apps & MCP",
       description: isPt
-        ? "5 playbooks práticos de engenharia sobre SaaS, sistemas internos, automação em código e arquitetura MCP."
-        : "5 practical engineering playbooks covering SaaS MVPs, custom internal systems, code-first automation, and MCP product architecture.",
+        ? "8 playbooks práticos de engenharia sobre SaaS, agentes de IA empresariais, apps Android/Play Store, automação em código e arquitetura MCP."
+        : "8 practical engineering playbooks covering SaaS MVPs, custom business AI agents, Android/Google Play publishing, code-first automation and MCP architecture.",
       url: canonical,
       inLanguage: isPt ? "pt-BR" : "en",
       publisher: { "@id": `${COMPANY.siteUrl}/#organization` },
@@ -123,7 +123,7 @@ export default async function GuidesPage({ params }: Props) {
         </Link>
 
         <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-[#d8caa9]">
-          JE4NDEV / {isPt ? "Playbooks de Engenharia · 05 Guias" : "Engineering Playbooks · 05 Guides"}
+          JE4NDEV / {isPt ? `Playbooks de Engenharia · ${String(entries.length).padStart(2, "0")} Guias` : `Engineering Playbooks · ${String(entries.length).padStart(2, "0")} Guides`}
         </p>
         <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
           {isPt

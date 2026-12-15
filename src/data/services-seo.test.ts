@@ -9,6 +9,7 @@ const expectedSlugs = {
   saas: { pt: "desenvolvimento-saas", en: "saas-development" },
   automation: { pt: "automacoes-ia", en: "ai-automation" },
   agents: { pt: "agentes-ia-privados", en: "private-ai-agents" },
+  "mobile-apps": { pt: "criacao-de-aplicativos", en: "mobile-app-development" },
   websites: { pt: "criacao-de-sites", en: "business-websites" },
   "landing-pages": { pt: "criacao-de-landing-pages", en: "landing-page-development" },
 } as const;
@@ -20,8 +21,8 @@ function assertLocalized(record: Record<string, unknown>, label: string) {
   }
 }
 
-test("five service IDs, exact localized routes, titles and descriptions remain stable", () => {
-  assert.deepEqual(serviceOffers.map(({ id }) => id), ["saas", "automation", "agents", "websites", "landing-pages"]);
+test("six service IDs, exact localized routes, titles and descriptions remain stable", () => {
+  assert.deepEqual(serviceOffers.map(({ id }) => id), ["saas", "automation", "agents", "mobile-apps", "websites", "landing-pages"]);
   assert.equal(new Set(serviceOffers.map(({ id }) => id)).size, serviceOffers.length);
   for (const offer of serviceOffers) {
     assert.deepEqual(offer.slugs, expectedSlugs[offer.id]);

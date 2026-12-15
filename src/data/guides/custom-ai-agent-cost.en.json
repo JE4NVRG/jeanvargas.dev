@@ -1,0 +1,156 @@
+{
+  "category": "Business AI Agents",
+  "readingTime": "7 min read",
+  "publishedAt": "2026-12-15",
+  "benchArchetype": "code-first-ai",
+  "directAnswer": "The real cost of a custom business AI agent splits into two separate budgets: a one-time engineering build (scoped around Milestone 01 integrations, guardrails and human handoff) and predictable monthly running costs (VPS/hosting plus metered LLM API usage). Bounding the agent to one workflow and typed MCP tools keeps both build and token bills predictable.",
+  "title": "How Much Does a Custom Business AI Agent Cost to Build and Run?",
+  "description": "Break down the real build cost, monthly LLM API spend, hosting and hidden risks of creating a custom AI agent for your business before you commit.",
+  "lead": "Most quotes for business AI agents either bundle opaque monthly agency retainers or underestimate integration, security and ongoing token costs. Here is how engineering teams break down build vs. run cost honestly before Milestone 01.",
+  "sections": [
+    {
+      "id": "two-separate-budgets",
+      "title": "Separate one-time engineering cost from monthly running cost",
+      "paragraphs": [
+        "When companies ask how much an AI agent costs, they often get one blended SaaS-style quote that hides what they actually own. In production engineering, there are always two independent lines: building the software in your repository, and running it on your infrastructure and model provider accounts.",
+        "Keeping those two accounts in your company's name prevents vendor lock-in: you see exact token bills, control hosting upgrades and can switch models without rebuilding your core business logic."
+      ],
+      "bullets": [
+        "Build budget: workflow mapping, permissioned tool integration (API/MCP), guardrails, audit logs and human handoff UI.",
+        "Run budget: VPS or cloud runtime, database/queue storage, and metered LLM API tokens paid directly to the provider.",
+        "Evolution budget (optional): adding new tools, tuning prompts against logged edge cases or expanding to a second department."
+      ],
+      "links": []
+    },
+    {
+      "id": "what-drives-cost",
+      "title": "The four levers that move an AI agent budget up or down",
+      "paragraphs": [
+        "The language model itself is rarely the expensive part of a well-scoped business agent. What actually drives engineering effort is how many external systems the agent touches, how messy the underlying data is, and whether the agent can mutate state.",
+        "A read-only support and briefing agent wired to approved docs and a shared inbox is dramatically simpler to verify than an operations agent writing orders into an ERP or sending customer emails."
+      ],
+      "bullets": [
+        "Number of external channels (webchat, WhatsApp, email, Slack or internal dashboard).",
+        "Read-only retrieval vs. state-changing write actions requiring idempotency and human approval.",
+        "Data readiness: clean structured docs and APIs vs. scattered PDFs and legacy spreadsheets.",
+        "Privacy & hosting boundary: standard API provider terms vs. private VPS orchestration and strict retention settings."
+      ],
+      "links": []
+    },
+    {
+      "id": "hidden-costs-to-avoid",
+      "title": "Hidden costs that blow up fragile no-code agent builds",
+      "paragraphs": [
+        "Visual drag-and-drop workflows look cheap during a demo, but once real customers hit edge cases, teams pay twice: per-execution platform fees plus constant firefighting when silent retries duplicate messages or send wrong replies.",
+        "Engineering the orchestration in versioned code with strict tool schemas, rate limits, fallback messages and deterministic pre-checks keeps token usage low and eliminates recurring automation-platform rent."
+      ],
+      "bullets": [],
+      "links": []
+    },
+    {
+      "id": "milestone-01-budgeting",
+      "title": "How to scope Milestone 01 so you verify ROI before scaling",
+      "paragraphs": [
+        "Never fund a company-wide multi-department AI platform on day one. Pick one high-friction workflow—such as WhatsApp/webchat lead triage or internal document lookup—define explicit exclusions and ship a verifiable Milestone 01 in a live preview.",
+        "Once your team inspects real transcripts, latency and token cost on real traffic, you decide with data whether to add write permissions or expand to a second team."
+      ],
+      "bullets": [],
+      "links": []
+    }
+  ],
+  "comparison": {
+    "title": "Cost drivers across three common business AI agent tiers",
+    "afterSection": "what-drives-cost",
+    "columns": [
+      "Dimension",
+      "Tier 1: Website & Lead Triage Agent",
+      "Tier 2: Support & Inbox Agent (WhatsApp/Email)",
+      "Tier 3: Internal Ops & ERP/CRM Agent"
+    ],
+    "rows": [
+      [
+        "Primary job",
+        "Answer approved FAQ/offer questions and capture structured briefs",
+        "Assist in a shared inbox with instant human takeover",
+        "Query internal data and draft/trigger audited actions via MCP"
+      ],
+      [
+        "Write permissions",
+        "None — consented contact capture only",
+        "Draft replies or scoped ticket updates; human takes over",
+        "Strict scoped write tools with mandatory human approval gates"
+      ],
+      [
+        "Main engineering work",
+        "Grounded prompt contract, brief schema, anti-injection & CRM delivery",
+        "Channel webhooks, session state, shared inbox handoff & logs",
+        "Role-based auth, tenant isolation, MCP tools, idempotency & audit trail"
+      ],
+      [
+        "Monthly run footprint",
+        "Low — small web runtime + metered text tokens",
+        "Low-to-moderate — inbox server + webhooks + metered tokens",
+        "Moderate — dedicated VPS/DB + provider API + observability"
+      ]
+    ],
+    "note": "Exact investment and timeline are always defined in a fixed-scope Milestone 01 proposal after mapping your systems, data and risk limits—never guessed blindly."
+  },
+  "case": {
+    "title": "Elozi, MepMail & Nora: JE4NDEV's own production AI agent stack",
+    "afterSection": "hidden-costs-to-avoid",
+    "label": "Live in-house architecture",
+    "paragraphs": [
+      "On je4ndev.com, JE4NDEV runs its own live agent stack without third-party no-code rent: Elozi powers the shared webchat/WhatsApp inbox with MCP collaboration, MepMail handles deterministic transactional email over Amazon SES with idempotency keys, and Nora demonstrates grounded project scoping with explicit consent.",
+      "Because JE4NDEV operates these components daily in production, client engagements reuse proven patterns for permissions, audit logs, token-cost control and human handoff instead of experimenting on the client's budget."
+    ],
+    "limitations": [
+      "Running your own infrastructure still requires paying your chosen hosting and LLM API provider directly based on real traffic.",
+      "Operating these internal systems proves architectural capability—it does not guarantee identical conversion or savings for another business."
+    ],
+    "note": "Every custom agent proposal separates build deliverables, third-party hosting/model accounts and optional ongoing maintenance.",
+    "link": {
+      "label": "Explore custom business AI agents",
+      "href": "/en/services/private-ai-agents"
+    }
+  },
+  "faqs": [
+    {
+      "question": "Do I have to pay a monthly per-seat SaaS fee to JE4NDEV after the agent is built?",
+      "answer": "No forced vendor lock-in. Build deliverables, repository ownership and hosting accounts are agreed in the proposal. You pay your hosting and model API providers directly, and ongoing support or evolution is optional."
+    },
+    {
+      "question": "How do you stop LLM API costs from spiking unexpectedly?",
+      "answer": "We combine deterministic code checks before calling the model, concise context windows, per-IP/per-session rate limits, max-token caps and provider spending alerts so a sudden traffic burst cannot burn an unchecked bill."
+    },
+    {
+      "question": "Can we start small on one channel before connecting our whole ERP?",
+      "answer": "Yes—that is the recommended path. Milestone 01 proves accuracy, tone, permissions and human handoff on one concrete workflow before adding write integrations."
+    },
+    {
+      "question": "Are model usage and hosting included in the development quote?",
+      "answer": "No. Third-party cloud hosting, VPS servers and LLM provider API keys stay in accounts controlled by your company so billing, data retention settings and revocation remain under your authority."
+    }
+  ],
+  "cta": {
+    "title": "Want a concrete Milestone 01 scope for your company's AI agent?",
+    "text": "Share the channel, the task and what systems the agent needs to consult. We will return an honest architecture breakdown, explicit exclusions and what Milestone 01 takes.",
+    "label": "Request an AI agent scope",
+    "subject": "Custom Business AI Agent — Milestone 01 Scope",
+    "body": "Hi Jean,\n\nWe want to evaluate a custom AI agent for our business:\n- Primary channel (WhatsApp, webchat, email, internal): \n- Systems or docs it needs to consult: \n- Actions that must stay human-approved: \n",
+    "note": "Direct engineering reply in English or Portuguese. No generic sales deck.",
+    "links": [
+      {
+        "label": "Custom AI agents service",
+        "href": "/en/services/private-ai-agents"
+      },
+      {
+        "label": "Try Live Milestone Bench",
+        "href": "/en/blueprint?a=code-first-ai"
+      },
+      {
+        "label": "Private VPS agent vs. ChatGPT Team",
+        "href": "/en/guides/private-ai-agent-vs-chatgpt-saas"
+      }
+    ]
+  }
+}

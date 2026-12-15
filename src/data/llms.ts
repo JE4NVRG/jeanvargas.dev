@@ -24,7 +24,8 @@ JE4NDEV is led by Jean Carlos Vargas. The studio turns a specialist's domain kno
 
 - [Custom software and SaaS development](https://je4ndev.com/en/services/saas-development): turn domain expertise or spreadsheets into a scoped SaaS MVP or internal system, built in verifiable milestones.
 - [AI automation and API integrations](https://je4ndev.com/en/services/ai-automation): code-first API integrations and deterministic workflows with logs, retries, fallbacks and human approval gates.
-- [Private AI agents](https://je4ndev.com/en/services/private-ai-agents): custom AI assistants configured around explicit context, tools, permissions, memory policy and human handoff.
+- [Private AI agents](https://je4ndev.com/en/services/private-ai-agents): custom business AI agents and private assistants configured around explicit context, MCP tools, permissions, memory policy and human handoff.
+- [Mobile apps & Google Play Store](https://je4ndev.com/en/services/mobile-app-development): custom Android and cross-platform mobile apps with backend, real-device QA and Google Play Console publishing readiness.
 - [Business websites](https://je4ndev.com/en/services/business-websites): clear, responsive websites presenting an offer, real proof and a low-friction contact flow.
 - [Landing page development](https://je4ndev.com/en/services/landing-page-development): a focused campaign or launch page built around one clear offer and next step.
 
@@ -52,12 +53,15 @@ JE4NDEV is led by Jean Carlos Vargas. The studio turns a specialist's domain kno
 ## Guides and interactive scope
 
 - [Live Milestone Bench](https://je4ndev.com/en#bench): interactive zero-signup scope preview that outlines a verifiable First Milestone, explicit scope cuts and architecture flow.
-- [Product, automation and AI playbooks](https://je4ndev.com/en/guides): 5 practical decision playbooks in English and Portuguese.
+- [Product, automation and AI playbooks](https://je4ndev.com/en/guides): 8 practical decision playbooks in English and Portuguese.
 - [AI agent or workflow automation](https://je4ndev.com/en/guides/ai-agent-or-workflow-automation): honest comparison of deterministic rules, AI-assisted workflows and bounded AI agents.
 - [When to replace spreadsheets with a custom internal system](https://je4ndev.com/en/guides/replace-spreadsheets-with-custom-system): decide when manual spreadsheets cost more than a scoped custom system and how to slice Milestone 01.
 - [How to turn niche domain expertise into a SaaS MVP](https://je4ndev.com/en/guides/turn-niche-expertise-into-saas-mvp): turn recurring industry pain and workflow expertise into a first testable SaaS slice.
 - [Code-first automation vs. n8n and Zapier](https://je4ndev.com/en/guides/code-first-automation-vs-n8n-zapier): why critical operations move from visual no-code chains to versioned code with idempotency, retries and logs.
 - [MCP-ready product architecture](https://je4ndev.com/en/guides/mcp-ready-product-architecture): design safe Model Context Protocol (MCP) tools with scoped tokens, tenant isolation and audit logs.
+- [How much does a custom business AI agent cost](https://je4ndev.com/en/guides/custom-ai-agent-cost-and-architecture): break down one-time engineering build vs. monthly hosting and metered LLM API spend.
+- [Private VPS AI agent vs. ChatGPT Team & SaaS chatbots](https://je4ndev.com/en/guides/private-ai-agent-vs-chatgpt-saas): decide when a private VPS agent with MCP tools beats off-the-shelf chat workspaces or SaaS widgets.
+- [Publish an Android app on Google Play without rejection loops](https://je4ndev.com/en/guides/publish-android-app-google-play): Play Console account types, 14-day closed testing, Data Safety, account deletion and real-device QA.
 
 ## Case studies
 
@@ -114,7 +118,11 @@ export const LLMS_FULL_TXT = `# JE4NDEV — Full Reference for AI Search & Agent
 - **Private AI Agents & Custom Assistants**
   - EN: https://je4ndev.com/en/services/private-ai-agents
   - PT: https://je4ndev.com/pt/services/agentes-ia-privados
-  - Fit: Individuals, independent specialists and teams needing an assistant configured with explicit documents, authorized tools, memory boundaries, VPS or agreed hosting, and human handoff.
+  - Fit: Companies, independent specialists and individuals needing a custom business AI agent or private assistant configured with explicit documents, MCP tools, memory boundaries, VPS or agreed hosting, and human handoff.
+- **Custom Android & Mobile Apps + Google Play Store**
+  - EN: https://je4ndev.com/en/services/mobile-app-development
+  - PT: https://je4ndev.com/pt/services/criacao-de-aplicativos
+  - Fit: Founders, businesses and SaaS products shipping an Android/cross-platform mobile app with its own backend, real physical Android device QA, Data Safety readiness and Google Play Console release support.
 - **Business Websites**
   - EN: https://je4ndev.com/en/services/business-websites
   - PT: https://je4ndev.com/pt/services/criacao-de-sites
@@ -157,6 +165,9 @@ export const LLMS_FULL_TXT = `# JE4NDEV — Full Reference for AI Search & Agent
 - **Turn niche expertise into a SaaS MVP**: https://je4ndev.com/en/guides/turn-niche-expertise-into-saas-mvp (EN) | https://je4ndev.com/pt/guides/turn-niche-expertise-into-saas-mvp (PT) — translating specialist domain workflows into a verifiable first SaaS slice without overbuilding.
 - **Code-first automation vs. n8n & Zapier**: https://je4ndev.com/en/guides/code-first-automation-vs-n8n-zapier (EN) | https://je4ndev.com/pt/guides/code-first-automation-vs-n8n-zapier (PT) — comparing visual no-code prototypes against versioned code, idempotency keys, durable queues and structured logs.
 - **MCP-ready product architecture**: https://je4ndev.com/en/guides/mcp-ready-product-architecture (EN) | https://je4ndev.com/pt/guides/mcp-ready-product-architecture (PT) — exposing safe, tenant-scoped Model Context Protocol tools anchored in JE4NDEV's live MepMail, URLPivot and Elozi stack.
+- **Custom business AI agent cost & architecture**: https://je4ndev.com/en/guides/custom-ai-agent-cost-and-architecture (EN) | https://je4ndev.com/pt/guides/custom-ai-agent-cost-and-architecture (PT) — separating one-time engineering build from monthly hosting and metered LLM API spend.
+- **Private VPS AI agent vs. ChatGPT Team & SaaS chatbots**: https://je4ndev.com/en/guides/private-ai-agent-vs-chatgpt-saas (EN) | https://je4ndev.com/pt/guides/private-ai-agent-vs-chatgpt-saas (PT) — choosing between team chat workspaces, SaaS widgets and versioned private agents on your own VPS.
+- **Build & publish an Android app on Google Play**: https://je4ndev.com/en/guides/publish-android-app-google-play (EN) | https://je4ndev.com/pt/guides/publish-android-app-google-play (PT) — avoiding rejection loops across Play Console account types, 14-day closed testing, Data Safety, account deletion and real Android device QA.
 
 ## 7. Buyer Frequently Asked Questions
 

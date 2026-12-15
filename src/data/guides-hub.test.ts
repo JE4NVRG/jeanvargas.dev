@@ -16,14 +16,14 @@ const forbiddenPatterns = [
   /\bexército de ia/i,
 ];
 
-test("all 5 guide slugs load cleanly in EN and PT with complete GEO/FAQ/Bench metadata", () => {
-  assert.equal(GUIDE_SLUGS.length, 5);
+test("all 8 guide slugs load cleanly in EN and PT with complete GEO/FAQ/Bench metadata", () => {
+  assert.equal(GUIDE_SLUGS.length, 8);
   assert.equal(GUIDE_SLUG, "ai-agent-or-workflow-automation");
   assert.equal(GUIDE_PUBLISHED, "2026-10-01");
 
   for (const locale of ["en", "pt"] as const) {
     const all = getAllGuides(locale);
-    assert.equal(all.length, 5);
+    assert.equal(all.length, 8);
 
     for (const slug of GUIDE_SLUGS) {
       const guide = getGuide(locale, slug);
