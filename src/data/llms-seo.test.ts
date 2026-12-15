@@ -19,6 +19,9 @@ test("LLMS_TXT and LLMS_FULL_TXT cover live products, Elozi, MCP, all 5 playbook
   ] as const) {
     assert.ok(doc.includes("https://elozi.je4ndev.com"), `${label} must include Elozi`);
     assert.ok(doc.includes("https://familypoints.je4ndev.com"), `${label} must include FamilyPoints`);
+    assert.ok(doc.includes("https://movero.je4ndev.com"), `${label} must include Movero`);
+    assert.ok(doc.includes("https://sweeper.je4ndev.com"), `${label} must include Worktree Sweeper`);
+    assert.ok(doc.includes("https://arremataradar.com"), `${label} must include Arremata Radar`);
     assert.ok(doc.includes("https://mepmail.dev"), `${label} must include MepMail`);
     assert.ok(doc.includes("https://urlpivot.app"), `${label} must include URLPivot`);
     assert.ok(doc.includes("MCP"), `${label} must document MCP capabilities`);

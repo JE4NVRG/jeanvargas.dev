@@ -262,13 +262,34 @@ function buildStructuredData(locale: Locale) {
           : "Espaço pessoal e doméstico compartilhado para compras, tarefas, contas e metas da família.",
       },
       {
+        slug: "movero",
+        name: "Movero",
+        url: "https://movero.je4ndev.com",
+        category: "UtilitiesApplication",
+        operatingSystem: "Windows",
+        description: isEn
+          ? "Native Rust and Tauri v2 Windows desktop app for PC-to-PC migration and app relocation with zero cloud, SHA-256 checks and Undo."
+          : "App desktop nativo Windows em Rust e Tauri v2 para migração entre PCs e relocação de programas sem nuvem, com SHA-256 e Desfazer.",
+      },
+      {
         slug: "worktree-sweeper",
         name: "Worktree Sweeper",
         url: "https://sweeper.je4ndev.com",
         category: "DeveloperApplication",
+        operatingSystem: "Windows, macOS, Linux",
         description: isEn
           ? "Desktop tray app, JSON CLI and MCP server to safely clean dead AI coding agent worktrees, stale sessions and build caches."
           : "App de bandeja, CLI JSON e servidor MCP para limpar com segurança worktrees mortas, sessões antigas e caches de agentes de IA.",
+      },
+      {
+        slug: "arremata-radar",
+        name: "Arremata Radar",
+        url: "https://arremataradar.com",
+        category: "BusinessApplication",
+        operatingSystem: "Web",
+        description: isEn
+          ? "Real-estate auction intelligence platform consolidating Caixa, Banco do Brasil, PGFN Comprei and PNCP on a satellite price map."
+          : "Plataforma de inteligência de leilões imobiliários unificando Caixa, Banco do Brasil, PGFN Comprei e PNCP em mapa satélite.",
       },
     ].map((product) => ({
       "@context": "https://schema.org",
@@ -277,7 +298,7 @@ function buildStructuredData(locale: Locale) {
       name: product.name,
       url: product.url,
       applicationCategory: product.category,
-      operatingSystem: "Web",
+      operatingSystem: "operatingSystem" in product ? product.operatingSystem : "Web",
       description: product.description,
       creator: { "@id": `${SITE_URL}/#organization` },
       publisher: { "@id": `${SITE_URL}/#organization` },

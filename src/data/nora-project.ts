@@ -71,5 +71,5 @@ export const noraProject: Project = {
   },
   gradient: "from-teal-600/20 via-emerald-500/10 to-cyan-600/20",
   featured: false,
-  casePriority: 17,
+  casePriority: 19,
 };

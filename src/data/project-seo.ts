@@ -30,6 +30,14 @@ export const PROJECT_SEO_DESCRIPTIONS: Record<string, ProjectSeoDescription> = {
     pt: "O MepMail conecta aplicações e agentes ao e-mail transacional por API, SMTP e MCP, com Amazon SES, documentação pública e base open source auto-hospedável.",
     en: "MepMail connects applications and agents to transactional email through API, SMTP and MCP, with Amazon SES, public docs and self-hostable open-source platform.",
   },
+  movero: {
+    pt: "O Movero é um app Windows nativo em Rust e Tauri v2 para migrar programas, pastas e discos sem nuvem, com verificação SHA-256, rede local E2E e Desfazer.",
+    en: "Movero is a native Rust and Tauri v2 Windows app to migrate programs, folders and drives with zero cloud, SHA-256 checks, encrypted LAN transfer and Undo.",
+  },
+  "worktree-sweeper": {
+    pt: "O Worktree Sweeper combina app de bandeja Rust/Tauri, CLI JSON e servidor MCP para limpar worktrees, sessões e caches de IA sem apagar código em aberto.",
+    en: "Worktree Sweeper pairs a Rust/Tauri tray app, JSON CLI and MCP server to clean orphaned AI agent worktrees, sessions and caches while guarding live work.",
+  },
   nexpanel: {
     pt: "O NexPanel é um SaaS operacional para gestão de clientes: servidores, créditos, ativações, vencimentos, financeiro e permissões de equipe em um só dashboard.",
     en: "NexPanel is an operations SaaS for client lifecycle management: servers, credits, activations, due dates, finance and role-based permissions in one dashboard.",
@@ -47,8 +55,8 @@ export const PROJECT_SEO_DESCRIPTIONS: Record<string, ProjectSeoDescription> = {
     en: "ArchScene is a public beta for architecture studios: SketchUp scenes become batch renders, with credit cost visible before each AI action and private galleries.",
   },
   "arremata-radar": {
-    pt: "O Arremata Radar é um case arquivado de fluxo de pesquisa imobiliária com catálogo e scoring; o deploy está pausado, então não há demo ao vivo para visitar.",
-    en: "Arremata Radar is an archived case study of a property research workflow with source provenance and scoring; its deployment is paused, so there is no live demo.",
+    pt: "O Arremata Radar reúne mais de 23 mil imóveis da Caixa, Banco do Brasil, PGFN Comprei e PNCP em mapa satélite com fotos oficiais, Street View e teto de lance.",
+    en: "Arremata Radar unifies 23,000+ Caixa, Banco do Brasil, PGFN Comprei and PNCP properties on a satellite price map with official photos and a bid calculator.",
   },
   "openclaw-gateway": {
     pt: "O OpenClaw Gateway é um gateway privado multi-modelo instalado na infraestrutura do cliente, com endpoint compatível com OpenAI, ferramentas MCP e memória.",

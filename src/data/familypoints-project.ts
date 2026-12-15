@@ -64,7 +64,7 @@ export const familyPointsProject: Project = {
     live: "https://familypoints.je4ndev.com",
   },
   primaryCta: "live",
-  casePriority: 12,
+  casePriority: 11,
   image: "/projects/captures/familypoints-home-latest.png",
   assetReview: {
     status: "approved",

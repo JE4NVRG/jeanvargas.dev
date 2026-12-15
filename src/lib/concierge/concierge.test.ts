@@ -61,7 +61,10 @@ test("system rules inject only live public projects and verified service facts",
   assert.equal(system.role, "system");
   assert.match(system.content, /never invent fixed prices/i);
   assert.match(system.content, /ArchScene/);
-  assert.doesNotMatch(system.content, /Arremata Radar|HypeFC|Stop Ultimate|Alchemix Auditor|Ethena Scanner|Hermes is JE4NDEV/i);
+  assert.match(system.content, /Movero/);
+  assert.match(system.content, /Worktree Sweeper/);
+  assert.match(system.content, /Arremata Radar/);
+  assert.doesNotMatch(system.content, /HypeFC|Stop Ultimate|Alchemix Auditor|Ethena Scanner|Hermes is JE4NDEV/i);
   const saas = getServiceOffer("en", "saas-development");
   assert.ok(saas);
   assert.ok(system.content.includes(saas.title.en), "the assistant uses the current public SaaS offer");

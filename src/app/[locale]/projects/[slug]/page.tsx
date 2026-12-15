@@ -18,6 +18,14 @@ const PROJECT_META_TITLES: Record<string, Record<Locale, string>> = {
     en: "MepMail — Transactional Email API, SMTP & MCP | JE4NDEV",
     pt: "MepMail — API de E-mail Transacional, SMTP e MCP | JE4NDEV",
   },
+  movero: {
+    en: "Movero — Native Windows PC Migration App (Rust) | JE4NDEV",
+    pt: "Movero — App Nativo Windows de Migração de PC | JE4NDEV",
+  },
+  "worktree-sweeper": {
+    en: "Worktree Sweeper — Safe AI Worktree & Cache CLI/MCP | JE4NDEV",
+    pt: "Worktree Sweeper — Limpeza Segura de Worktrees e IA | JE4NDEV",
+  },
   elozi: {
     en: "Elozi — Shared WhatsApp Inbox for Teams & AI | JE4NDEV",
     pt: "Elozi — Inbox Compartilhado de WhatsApp e IA | JE4NDEV",
@@ -43,8 +51,8 @@ const PROJECT_META_TITLES: Record<string, Record<Locale, string>> = {
     pt: "ArchScene — Renderização em Lote para Arquitetura | JE4NDEV",
   },
   "arremata-radar": {
-    en: "Arremata Radar — Property Auction Research Case | JE4NDEV",
-    pt: "Arremata Radar — Case de Radar Imobiliário | JE4NDEV",
+    en: "Arremata Radar — Brazil Real Estate Auction Map | JE4NDEV",
+    pt: "Arremata Radar — Mapa de Leilões Imobiliários | JE4NDEV",
   },
   "openclaw-gateway": {
     en: "OpenClaw Gateway — Private Multi-Model AI VPS | JE4NDEV",

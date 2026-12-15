@@ -65,7 +65,7 @@ export const eloziProject: Project = {
     live: "https://elozi.je4ndev.com",
   },
   primaryCta: "live",
-  casePriority: 10,
+  casePriority: 8,
   image: "/projects/captures/elozi-home-latest.png",
   assetReview: {
     status: "approved",

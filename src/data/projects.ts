@@ -3,6 +3,8 @@ import { mepMailProject } from "./mepmail-project";
 import { noraProject } from "./nora-project";
 import { eloziProject } from "./elozi-project";
 import { familyPointsProject } from "./familypoints-project";
+import { moveroProject } from "./movero-project";
+import { worktreeSweeperProject } from "./worktree-sweeper-project";
 
 // Nota Fase 1 (spec 2026-06-03): estamos migrando para ProjectV2.
 // Mantemos o alias para não quebrar código que usa Project.
@@ -70,7 +72,7 @@ const existingProjects: Project[] = [
       live: "https://nexpanel.agenciamep.com",
     },
     primaryCta: "live",
-    casePriority: 5,
+    casePriority: 8,
     image: "/projects/captures/nexpanel-dashboard.webp",
     coverImage: "/projects/covers/nexpanel-cover.webp",
     assetReview: {
@@ -138,7 +140,7 @@ const existingProjects: Project[] = [
       live: "https://www.vultrix3d.com.br",
     },
     primaryCta: "live",
-    casePriority: 6,
+    casePriority: 9,
     image: "/projects/captures/vultrix-dashboard.webp",
     coverImage: "/projects/covers/vultrix-3d-cover.webp",
     assetReview: {
@@ -218,7 +220,7 @@ const existingProjects: Project[] = [
       github: "https://github.com/JE4NVRG/hermes-workspace",
     },
     primaryCta: "github",
-    casePriority: 7,
+    casePriority: 11,
     image: "/projects/hermes-agentes-home.png",
     coverImage: "/projects/covers/hermes-agentes-cover.webp",
     assetReview: {
@@ -350,70 +352,72 @@ const existingProjects: Project[] = [
     slug: "arremata-radar",
     title: "Arremata Radar",
     description: {
-      en: "Archived case study · property research workflow",
-      pt: "Case arquivado · fluxo de pesquisa imobiliária",
+      en: "Real-estate auction intelligence across 4 official Brazilian sources on a satellite map",
+      pt: "Inteligência de leilões imobiliários com 4 fontes oficiais no mapa satélite",
     },
     shortDescription: {
-      en: "Historical case only (deployment paused). Built for a real-estate auction consultant to turn niche expertise into a proprietary property radar.",
-      pt: "Case histórico (deploy pausado). Criado com um consultor de leilões de imóveis para transformar conhecimento de nicho em produto próprio.",
+      en: "Public free beta indexing 23,000+ Caixa, Banco do Brasil, PGFN Comprei and PNCP properties with verified photos, Street View and a bid-ceiling calculator.",
+      pt: "Beta público gratuito reunindo 23 mil+ imóveis da Caixa, Banco do Brasil, PGFN Comprei e PNCP com fotos oficiais, Street View e calculadora de teto de lance.",
     },
     longDescription: {
-      en: "Historical case only; the public deployment is paused and no live demo is offered. Arremata Radar was created for a real-estate auction specialist who used to pay for and recommend third-party tools to his community without return, turning that recurring pain into a proprietary SaaS radar with canonical listings, provenance, risk flags and explainable priority.",
-      pt: "Case histórico; o deploy público está pausado e não há demo ao vivo. O Arremata Radar nasceu com um especialista em leilões de imóveis que pagava e indicava ferramentas de terceiros à sua comunidade sem retorno, transformando essa dor recorrente em um radar SaaS próprio com catálogo unificado, proveniência, sinais de risco e prioridade explicável.",
+      en: "Arremata Radar started with a real-estate auction specialist who wanted to turn niche diligence into a proprietary product instead of referring his community to third-party tools. Now live as a public beta at arremataradar.com, it unifies four official sources (Caixa, Banco do Brasil, PGFN Comprei and PNCP) into one satellite price map with 99%+ verified official photos, Street View context, risk flags and a bid-ceiling viability calculator.",
+      pt: "O Arremata Radar nasceu com um especialista em leilões de imóveis que queria transformar sua diligência de nicho em produto próprio em vez de indicar ferramentas de terceiros à sua comunidade. Hoje no ar em beta público gratuito em arremataradar.com, ele unifica quatro fontes oficiais (Caixa, Banco do Brasil, PGFN Comprei e PNCP) em um mapa satélite com preços, 99%+ com fotos oficiais verificadas, Street View, sinais de risco e calculadora de teto de lance.",
     },
-    status: "archived",
+    status: "live",
     role: "client-saas",
     audience: ["investidores-imobiliarios", "compradores", "analistas-de-leilao", "profissionais-de-diligencia"],
-    proofLevel: "case-only",
+    proofLevel: "public-live",
     visualKind: "product-screenshot",
-    scope: { en: "Product + intelligence workflow", pt: "Produto + fluxo de inteligência" },
-    dateRange: { en: "2026 (archived)", pt: "2026 (arquivado)" },
+    scope: { en: "Product + multi-source intelligence platform", pt: "Produto + plataforma de inteligência multifonte" },
+    dateRange: { en: "2026 - Present", pt: "Desde 2026" },
     category: "SaaS Platform",
     tags: ["saas", "real-estate", "caixa", "intelligence", "scoring"],
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "Supabase"],
     problem: {
-      en: "Official property opportunities are scattered across formats and update cycles, so discount, occupancy, media and missing data land in the same spreadsheet.",
-      pt: "Oportunidades oficiais de imóveis ficam espalhadas em formatos e ciclos de atualização diferentes, então desconto, ocupação, mídia e dados ausentes caem na mesma planilha.",
+      en: "Official property opportunities are scattered across different portals, formats and update cycles, leaving buyers juggling spreadsheets for discounts, occupancy, photos and bidding limits.",
+      pt: "Oportunidades oficiais de imóveis ficam espalhadas em portais, formatos e ciclos diferentes, obrigando quem analisa leilões a cruzar planilhas de desconto, ocupação, fotos e teto de lance.",
     },
     solution: {
-      en: "I built a public radar that keeps source, media, risk and history in one decision pack, with explainable priority and a coverage stage that does not pretend every feed is live.",
-      pt: "Construí um radar público que junta origem, mídia, risco e histórico em um pacote de decisão, com prioridade explicável e estágio de cobertura que não finge que toda fonte já está no ar.",
+      en: "A live public radar consolidating Caixa, Banco do Brasil, PGFN Comprei and PNCP into canonical property records with source provenance, satellite map pricing, Street View, risk highlights and an explainable bid-ceiling calculator.",
+      pt: "Um radar público no ar que consolida Caixa, Banco do Brasil, PGFN Comprei e PNCP em fichas canônicas com proveniência da fonte, mapa satélite com preços, Street View, alertas de risco e calculadora explicável de teto de lance.",
     },
     deliveryRecord: {
       responsibility: {
-        en: "Product strategy, data model, public catalog, scoring, billing surface, QA and honest coverage limits.",
-        pt: "Estratégia de produto, modelo de dados, catálogo público, scoring, superfície de billing, QA e limites honestos de cobertura.",
+        en: "Product architecture, multi-source ingestion pipelines, canonical property model, satellite map UI, viability calculator, public catalog and QA.",
+        pt: "Arquitetura de produto, pipelines multifonte, modelo canônico de imóveis, interface de mapa satélite, calculadora de viabilidade, catálogo público e QA.",
       },
       architecture: {
-        en: "Next.js product with canonical property entities, source provenance, public catalog and subscription checkout.",
-        pt: "Produto Next.js com entidades canônicas de imóvel, proveniência da fonte, catálogo público e checkout de assinatura.",
+        en: "Next.js platform backed by PostgreSQL/Supabase with multi-source ingestion (Caixa, Banco do Brasil, PGFN Comprei, PNCP), media enrichment, public radar and calculator routes.",
+        pt: "Plataforma Next.js sobre PostgreSQL/Supabase com ingestão multifonte (Caixa, Banco do Brasil, PGFN Comprei, PNCP), enriquecimento de mídia, radar público e rotas de calculadora.",
       },
       currentState: {
-        en: "Historical case only; the public deployment is currently paused and no live demo is offered.",
-        pt: "Case histórico; o deploy público está pausado no momento e não há demo ao vivo.",
+        en: "Live public free beta at arremataradar.com indexing 23,000+ properties across 4 official Brazilian sources, with open radar browsing and optional free accounts for alerts.",
+        pt: "Beta público gratuito no ar em arremataradar.com indexando mais de 23 mil imóveis de 4 fontes oficiais brasileiras, com navegação aberta no radar e conta grátis opcional para alertas.",
       },
       limitations: {
-        en: "The public case shows the marketing surface and catalog proof, not private saved searches, buyer identity or a guaranteed investment outcome. PNCP and partner feeds are staged, not fully public.",
-        pt: "O case público mostra a superfície de marketing e a prova do catálogo, não buscas salvas privadas, identidade de compradores nem resultado de investimento. PNCP e feeds de parceiros estão em estágio, não totalmente públicos.",
+        en: "The platform provides screening evidence, official source links and viability estimates — not legal advice or guaranteed auction outcomes. This case does not claim subscriber volume or commercial revenue.",
+        pt: "A plataforma entrega evidências de triagem, links para as fontes oficiais e estimativas de viabilidade — não parecer jurídico nem garantia de retorno em leilão. Este case não alega volume de assinantes ou faturamento.",
       },
     },
     metrics: [
-      { value: "Archived", label: { en: "Historical case", pt: "Case histórico" }, color: "green", verified: true },
-      { value: "25k+", label: { en: "Records on the public radar", pt: "Registros no radar público" }, color: "purple", verified: true },
-      { value: "Caixa", label: { en: "Active official source", pt: "Fonte oficial ativa" }, color: "cyan", verified: true },
-      { value: "Score", label: { en: "Explainable priority", pt: "Prioridade explicável" }, color: "pink", verified: true },
+      { value: "4 fontes", label: { en: "Caixa, BB, PGFN & PNCP live", pt: "Caixa, BB, PGFN e PNCP no ar" }, color: "green", verified: true },
+      { value: "23k+", label: { en: "Properties on the live radar", pt: "Imóveis no radar público" }, color: "purple", verified: true },
+      { value: "99%+", label: { en: "With verified official photos", pt: "Com fotos oficiais verificadas" }, color: "cyan", verified: true },
+      { value: "Mapa + Teto", label: { en: "Satellite map & bid calculator", pt: "Mapa satélite e teto de lance" }, color: "pink", verified: true },
     ],
     links: {
+      live: "https://arremataradar.com",
     },
-    primaryCta: "contact",
+    primaryCta: "live",
     casePriority: 2,
+    image: "/projects/captures/arremata-radar-home-latest.png",
     assetReview: {
-      status: "editorial-only",
+      status: "approved",
       sourceUrl: "https://arremataradar.com",
-      reviewedAt: "2026-09-02",
+      reviewedAt: "2026-12-15",
       note: {
-        en: "Historical case only; the public deployment is paused, so the case is presented without a live demo link.",
-        pt: "Case histórico; o deploy público está pausado, por isso o case é apresentado sem link de demo ao vivo.",
+        en: "Live public homepage captured at 1600x900 on 2026-12-15 showing the active 4-source beta, property card and bid-ceiling preview.",
+        pt: "Página inicial pública ao vivo capturada em 1600x900 em 15/12/2026 mostrando o beta ativo com 4 fontes oficiais, ficha do imóvel e prévia de teto de lance.",
       },
     },
     gradient: "from-emerald-900 to-green-900",
@@ -464,7 +468,7 @@ const existingProjects: Project[] = [
     // Holographic AI infrastructure key visual (Grok frame from the gateway
     // video). Replaces the old GitHub-404 screenshot at the same path.
     primaryCta: "github",
-    casePriority: 8,
+    casePriority: 12,
     image: "/projects/openclaw-gateway.png",
     coverImage: "/projects/covers/openclaw-gateway-cover.webp",
     assetReview: {
@@ -519,7 +523,7 @@ const existingProjects: Project[] = [
     ],
     links: {},
     primaryCta: "contact",
-    casePriority: 18,
+    casePriority: 19,
     coverImage: "/projects/covers/mepchat-cover.webp",
     assetReview: {
       status: "editorial-only",
@@ -725,7 +729,7 @@ const existingProjects: Project[] = [
       github: "https://github.com/JE4NVRG/HypeFc",
     },
     primaryCta: "github",
-    casePriority: 12,
+    casePriority: 14,
     assetReview: {
       status: "editorial-only",
       sourceUrl: "https://hypefc.vercel.app",
@@ -780,7 +784,7 @@ const existingProjects: Project[] = [
     links: {
     },
     primaryCta: "contact",
-    casePriority: 10,
+    casePriority: 13,
     assetReview: {
       status: "editorial-only",
       sourceUrl: "https://stopultimate.vercel.app",
@@ -835,7 +839,7 @@ const existingProjects: Project[] = [
     links: {
     },
     primaryCta: "contact",
-    casePriority: 13,
+    casePriority: 15,
     assetReview: {
       status: "editorial-only",
       sourceUrl: "https://alchemix-auditor.vercel.app",
@@ -890,7 +894,7 @@ const existingProjects: Project[] = [
     links: {
     },
     primaryCta: "contact",
-    casePriority: 14,
+    casePriority: 16,
     assetReview: {
       status: "editorial-only",
       sourceUrl: "https://ethena-scanner.vercel.app",
@@ -944,7 +948,7 @@ const existingProjects: Project[] = [
     ],
     links: {},
     primaryCta: "contact",
-    casePriority: 15,
+    casePriority: 17,
     coverImage: "/projects/covers/bounty-hunter-mvp-cover.webp",
     assetReview: {
       status: "editorial-only",
@@ -962,6 +966,8 @@ const existingProjects: Project[] = [
 // Insert the new primary case without rewriting the established relative ordering.
 export const projects: Project[] = [
   mepMailProject,
+  moveroProject,
+  worktreeSweeperProject,
   eloziProject,
   familyPointsProject,
   ...existingProjects.map(project => ({ ...project, casePriority: project.casePriority + 1 })),

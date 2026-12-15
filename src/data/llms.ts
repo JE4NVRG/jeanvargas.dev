@@ -36,16 +36,18 @@ JE4NDEV is led by Jean Carlos Vargas. The studio turns a specialist's domain kno
 - [ArchScene](https://archscene.com): batch-render workflow SaaS that turns architectural projects into visual scenes with credits and review steps.
 - [FullCommerce360](https://fullcommerce360.com): operating system for Mercado Livre sellers covering product research, listing review, orders and stock, with human approval before publishing (public demo uses sanitized data).
 - [FamilyPoints](https://familypoints.je4ndev.com): private personal space plus a shared household workspace for groceries, tasks, bills and goals.
+- [Movero](https://movero.je4ndev.com): native Rust + Tauri v2 Windows desktop app for PC-to-PC migration, app relocation with SHA-256 verification, encrypted LAN transfer and offline dead-PC SSD rescue — zero cloud and zero telemetry.
 - [Worktree Sweeper](https://sweeper.je4ndev.com): desktop tray utility, JSON CLI and MCP server for safely reclaiming disk space from dead AI coding agent worktrees, stale sessions and build caches.
 
 ## Partner and client systems in production
 
+- [Arremata Radar](https://arremataradar.com): live real-estate auction intelligence radar indexing 23,000+ Caixa, Banco do Brasil, PGFN Comprei and PNCP properties on a satellite price map with verified photos, Street View and a bid-ceiling calculator.
 - [Vultrix 3D](https://www.vultrix3d.com.br): precision cost calculator and operations system for 3D printing studios.
 - [NexPanel](https://nexpanel.agenciamep.com): operations dashboard for clients, servers, credits, activations, due dates and team permissions.
 
 ## MCP and agent-ready infrastructure
 
-- MepMail, URLPivot and Elozi expose Model Context Protocol (MCP) capabilities so authorized AI agents can send transactional emails, manage dynamic links/QR codes and collaborate with customer-support workflows under explicit permissions.
+- MepMail, URLPivot, Elozi and Worktree Sweeper expose Model Context Protocol (MCP) capabilities so authorized AI agents can send transactional emails, manage dynamic links/QR codes, collaborate with customer-support workflows and inspect or clean stale developer worktrees under explicit permissions.
 
 ## Guides and interactive scope
 
@@ -65,7 +67,9 @@ JE4NDEV is led by Jean Carlos Vargas. The studio turns a specialist's domain kno
 - [ArchScene case](https://je4ndev.com/en/projects/archscene)
 - [FullCommerce360 case](https://je4ndev.com/en/projects/fullcommerce360)
 - [FamilyPoints case](https://je4ndev.com/en/projects/familypoints)
-- [Arremata Radar case](https://je4ndev.com/en/projects/arremata-radar): real estate auction radar built for a client community (archived).
+- [Movero case](https://je4ndev.com/en/projects/movero)
+- [Worktree Sweeper case](https://je4ndev.com/en/projects/worktree-sweeper)
+- [Arremata Radar case](https://je4ndev.com/en/projects/arremata-radar): live real-estate auction radar across 4 official Brazilian sources.
 
 ## Contact
 
@@ -86,7 +90,7 @@ export const LLMS_FULL_TXT = `# JE4NDEV — Full Reference for AI Search & Agent
 
 ## 1. Studio Positioning & Operating Principles
 
-- **Skin-in-the-game product builders:** JE4NDEV designs, builds and operates its own live SaaS products in production (MepMail, URLPivot, Elozi, ArchScene, FullCommerce360, FamilyPoints) and brings that production engineering playbook to client projects.
+- **Skin-in-the-game product builders:** JE4NDEV designs, builds and operates its own live SaaS and native desktop products in production (MepMail, URLPivot, Elozi, ArchScene, FullCommerce360, FamilyPoints, Movero, Worktree Sweeper) and brings that production engineering playbook to client projects.
 - **Our products use our products:** je4ndev.com runs live on JE4NDEV's own infrastructure — Elozi powers the site's live webchat inbox, MepMail powers idempotent transactional lead email delivery, and URLPivot supports dynamic campaign links and QR codes.
 - **Code-first, auditable engineering:** For critical business workflows, JE4NDEV builds deterministic code and versioned API integrations with logs, retries, idempotency and human approval gates rather than fragile no-code chains (no n8n lock-in).
 - **Radical honesty:** JE4NDEV does not invent client counts, testimonials or performance statistics, does not pitch AI as a replacement for human teams, and does not promise unrealistic aggressive deadlines for complex products.
@@ -134,11 +138,14 @@ export const LLMS_FULL_TXT = `# JE4NDEV — Full Reference for AI Search & Agent
   - Operations platform for Mercado Livre sellers uniting product research, listing review, orders and inventory with human approval before publishing (public demo uses sanitized data).
 - **FamilyPoints** (https://familypoints.je4ndev.com | Case: https://je4ndev.com/en/projects/familypoints)
   - Personal and shared household management app covering groceries, tasks, bills and shared goals.
-- **Worktree Sweeper** (https://sweeper.je4ndev.com)
-  - Desktop tray app, JSON CLI and MCP server to safely inspect and clean orphaned AI coding worktrees, stale agent sessions and heavy build caches while locking live PIDs and uncommitted trees.
+- **Movero** (https://movero.je4ndev.com | Case: https://je4ndev.com/en/projects/movero)
+  - Native Rust + Tauri v2 Windows desktop app for PC-to-PC migration, app relocation with SHA-256 verification and Undo, ChaCha20-Poly1305 LAN transfer, PC Passports with Winget reinstall and offline dead-PC SSD rescue — zero cloud and zero telemetry, with Stripe checkout and MepMail license delivery.
+- **Worktree Sweeper** (https://sweeper.je4ndev.com | Case: https://je4ndev.com/en/projects/worktree-sweeper)
+  - Desktop tray app, JSON CLI (npx worktree-sweeper) and MCP server to safely inspect and clean orphaned AI coding worktrees, stale agent sessions and heavy build caches while locking live PIDs and uncommitted trees.
 
 ## 5. Partner & Client Systems in Production
 
+- **Arremata Radar** (https://arremataradar.com | Case: https://je4ndev.com/en/projects/arremata-radar): live public beta indexing 23,000+ Caixa, Banco do Brasil, PGFN Comprei and PNCP properties on a satellite price map with verified official photos, Street View and a bid-ceiling calculator.
 - **Vultrix 3D** (https://www.vultrix3d.com.br | Case: https://je4ndev.com/en/projects/vultrix-3d): precision cost calculation and operations tooling for 3D printing studios.
 - **NexPanel** (https://nexpanel.agenciamep.com | Case: https://je4ndev.com/en/projects/nexpanel): operational dashboard for clients, servers, credits, activations, renewals and role-based permissions.
 

@@ -10,8 +10,11 @@ import { projects } from "./projects";
  * catalogue cannot silently drift back to only older work.
  */
 const liveProducts = [
-  { slug: "elozi", live: "https://elozi.je4ndev.com", image: "/projects/captures/elozi-home-latest.png" },
-  { slug: "familypoints", live: "https://familypoints.je4ndev.com", image: "/projects/captures/familypoints-home-latest.png" },
+  { slug: "elozi", live: "https://elozi.je4ndev.com", image: "/projects/captures/elozi-home-latest.png", proofLevel: "public-demo" },
+  { slug: "familypoints", live: "https://familypoints.je4ndev.com", image: "/projects/captures/familypoints-home-latest.png", proofLevel: "public-demo" },
+  { slug: "movero", live: "https://movero.je4ndev.com", image: "/projects/captures/movero-home-latest.png", proofLevel: "public-live" },
+  { slug: "worktree-sweeper", live: "https://sweeper.je4ndev.com", image: "/projects/captures/worktree-sweeper-home-latest.png", proofLevel: "public-live" },
+  { slug: "arremata-radar", live: "https://arremataradar.com", image: "/projects/captures/arremata-radar-home-latest.png", proofLevel: "public-live" },
 ] as const;
 
 test("recent live products are present in the catalogue", () => {
@@ -20,7 +23,7 @@ test("recent live products are present in the catalogue", () => {
     assert.ok(project, `${expected.slug} must be in the catalogue`);
     assert.equal(project.status, "live", `${expected.slug} is a live product`);
     assert.equal(project.links.live, expected.live, `${expected.slug} points at its public product`);
-    assert.equal(project.proofLevel, "public-demo", `${expected.slug} has public proof`);
+    assert.equal(project.proofLevel, expected.proofLevel, `${expected.slug} has public proof`);
   }
 });
 

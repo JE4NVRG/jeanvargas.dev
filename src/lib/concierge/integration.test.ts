@@ -36,5 +36,5 @@ test("current flagship demos are included without granting tools or claiming ful
   const rules = buildMessages("pt", [{ role: "user", content: "Quais projetos?" }])[0].content;
   for (const name of ["ArchScene", "FullCommerce360", "URLPivot"]) assert.ok(rules.includes(name));
   assert.match(rules, /public-demo/);
-  assert.doesNotMatch(rules, /arremataradar\.com|hypefc\.vercel\.app/);
+  assert.doesNotMatch(rules, /hypefc\.vercel\.app|stopultimate\.vercel\.app/);
 });

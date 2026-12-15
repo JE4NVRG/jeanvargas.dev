@@ -7,7 +7,6 @@ import { projects } from "./projects";
 import { getPrimaryProjectUrl } from "../components/projects/project-links";
 
 const pausedProjects = [
-  "arremata-radar",
   "hypefc",
   "stopultimate",
   "alchemix-auditor",
@@ -15,7 +14,6 @@ const pausedProjects = [
 ];
 
 const pausedDestinations = new Set([
-  "https://arremataradar.com",
   "https://hypefc.vercel.app",
   "https://stopultimate.vercel.app/",
   "https://alchemix-auditor.vercel.app",

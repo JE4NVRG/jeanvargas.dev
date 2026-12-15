@@ -49,6 +49,12 @@ const OWNED_PRODUCTS: LiveProductItem[] = [
     role: { pt: "App de rotinas em família", en: "Gamified family routines app" },
   },
   {
+    name: "Movero",
+    href: "https://movero.je4ndev.com",
+    label: "movero.je4ndev.com",
+    role: { pt: "Migração nativa Windows · Rust/Tauri", en: "Native Windows PC migration · Rust/Tauri" },
+  },
+  {
     name: "Worktree Sweeper",
     href: "https://sweeper.je4ndev.com",
     label: "sweeper.je4ndev.com",
@@ -57,6 +63,12 @@ const OWNED_PRODUCTS: LiveProductItem[] = [
 ];
 
 const PARTNER_SYSTEMS: LiveProductItem[] = [
+  {
+    name: "Arremata Radar",
+    href: "https://arremataradar.com",
+    label: "arremataradar.com",
+    role: { pt: "Mapa de leilões imobiliários · 4 fontes", en: "Real estate auction radar · 4 official sources" },
+  },
   {
     name: "Vultrix 3D",
     href: "https://www.vultrix3d.com.br",
@@ -126,10 +138,10 @@ export function Partners() {
                     : "01 · Built & operated by JE4NDEV"}
                 </h3>
                 <span className="font-mono text-[11px] text-zinc-500">
-                  {pt ? "7 produtos próprios no ar" : "7 in-house live products"}
+                  {pt ? "8 produtos próprios no ar" : "8 in-house live products"}
                 </span>
               </div>
-              {renderGrid(OWNED_PRODUCTS, "sm:grid-cols-2 lg:grid-cols-3")}
+              {renderGrid(OWNED_PRODUCTS, "sm:grid-cols-2 lg:grid-cols-4")}
             </div>
 
             <div>
@@ -140,10 +152,10 @@ export function Partners() {
                     : "02 · Partner & client systems in production"}
                 </h3>
                 <span className="font-mono text-[11px] text-zinc-500">
-                  {pt ? "2 sistemas públicos em operação" : "2 live partner systems"}
+                  {pt ? "3 sistemas públicos em operação" : "3 live partner systems"}
                 </span>
               </div>
-              {renderGrid(PARTNER_SYSTEMS, "sm:grid-cols-2")}
+              {renderGrid(PARTNER_SYSTEMS, "sm:grid-cols-3")}
             </div>
           </div>
 

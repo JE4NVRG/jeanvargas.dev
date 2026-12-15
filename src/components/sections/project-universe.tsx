@@ -146,7 +146,7 @@ export function ProjectUniverse() {
 
   const filterLabels = t.universe.filters;
   const isDefaultView = filter === "all" && !search.trim();
-  const visibleProjects = isDefaultView && !expanded ? filtered.slice(0, 6) : filtered;
+  const visibleProjects = isDefaultView && !expanded ? filtered.slice(0, 9) : filtered;
   const cataloguedCount = projects.filter(project => !HIDDEN_IN_ARCHIVE.has(project.slug)).length;
 
   return (
