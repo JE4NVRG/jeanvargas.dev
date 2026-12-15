@@ -189,13 +189,6 @@ export function Hero() {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
-      <link
-        rel="preload"
-        as="image"
-        href={HERO_SCENARIOS[0].fallbackSrc[locale]}
-        type="image/webp"
-        fetchPriority="high"
-      />
       <div className={styles.stage}>
         <div className={styles.grid} aria-hidden="true">
           {Array.from({ length: 12 }).map((_, index) => (
@@ -290,8 +283,10 @@ export function Hero() {
                   alt={imageAlt}
                   width={imageWidth}
                   height={imageHeight}
+                  quality={65}
                   sizes="(min-width: 1024px) 680px, calc(100vw - 48px)"
                   priority={active.id === "niche-saas"}
+                  fetchPriority={active.id === "niche-saas" ? "high" : undefined}
                 />
               </span>
             </a>

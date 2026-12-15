@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Github, Search, X } from "lucide-react";
-import { gsap } from "@/lib/gsap";
+import { loadGsap, prefersReducedMotion, runGsapWhenNear } from "@/lib/lazy-gsap";
 import { FLAGSHIP_SLUGS } from "@/data/flagships";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/project";
@@ -100,48 +100,69 @@ export function ProjectUniverse() {
     });
   }, [filter, search, locale]);
 
+  const hasInteractedRef = useRef(false);
+
   useEffect(() => {
-    if (!sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>(".universe-card");
-      // Initial scroll reveal
+    const section = sectionRef.current;
+    if (!section) return;
+    return runGsapWhenNear(
+      section,
+      ({ gsap }) => {
+        const ctx = gsap.context(() => {
+          const cards = gsap.utils.toArray<HTMLElement>(".universe-card");
+          // Initial scroll reveal
+          gsap.fromTo(
+            cards,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: "expo.out",
+              stagger: { each: 0.04, from: "start" },
+              scrollTrigger: {
+                trigger: section,
+                start: "top 75%",
+                once: true,
+              },
+            }
+          );
+        }, section);
+        return () => ctx.revert();
+      },
+      { rootMargin: "250px 0px" },
+    );
+  }, []);
+
+  // Re-animate cards on filter/search change (only after actual user interaction)
+  useEffect(() => {
+    if (!hasInteractedRef.current) {
+      hasInteractedRef.current = true;
+      return;
+    }
+    if (prefersReducedMotion()) return;
+    const cards = document.querySelectorAll<HTMLElement>(".universe-card");
+    if (!cards.length) return;
+    let cancelled = false;
+    void loadGsap().then(({ gsap }) => {
+      if (cancelled) return;
       gsap.fromTo(
         cards,
-        { opacity: 0, y: 24 },
+        { opacity: 0, y: 12, scale: 0.985 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
-          ease: "expo.out",
-          stagger: { each: 0.04, from: "start" },
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-            once: true,
-          },
+          scale: 1,
+          duration: 0.35,
+          ease: "power2.out",
+          stagger: { each: 0.025, from: "start" },
+          overwrite: "auto",
         }
       );
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
-  // Re-animate cards on filter/search change (richer motion on interaction)
-  useEffect(() => {
-    const cards = document.querySelectorAll<HTMLElement>(".universe-card");
-    if (!cards.length) return;
-    gsap.fromTo(
-      cards,
-      { opacity: 0, y: 12, scale: 0.985 },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.35,
-        ease: "power2.out",
-        stagger: { each: 0.025, from: "start" },
-        overwrite: "auto",
-      }
-    );
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [filter, search, expanded]);
 
   const filterLabels = t.universe.filters;

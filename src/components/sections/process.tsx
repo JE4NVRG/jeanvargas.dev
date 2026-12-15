@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { runGsapWhenNear } from "@/lib/lazy-gsap";
 import { useTranslation } from "@/i18n";
 import { Compass, KanbanSquare, ShieldCheck, Rocket } from "lucide-react";
 
@@ -14,48 +14,55 @@ export function Process() {
   const { t } = useTranslation();
 
   useEffect(() => {
-    if (!sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>(".process-card");
-      cards.forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: "expo.out",
-            delay: i * 0.06,
-            scrollTrigger: {
-              trigger: card,
-              start: "top 85%",
-              once: true,
-            },
-          }
-        );
-      });
+    const section = sectionRef.current;
+    if (!section) return;
+    return runGsapWhenNear(
+      section,
+      ({ gsap }) => {
+        const ctx = gsap.context(() => {
+          const cards = gsap.utils.toArray<HTMLElement>(".process-card");
+          cards.forEach((card, i) => {
+            gsap.fromTo(
+              card,
+              { opacity: 0, y: 40 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.7,
+                ease: "expo.out",
+                delay: i * 0.06,
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 85%",
+                  once: true,
+                },
+              }
+            );
+          });
 
-      // Line that draws between steps
-      const line = sectionRef.current?.querySelector(".process-line");
-      if (line) {
-        gsap.fromTo(
-          line,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "expo.out",
-            duration: 1.2,
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 70%",
-              once: true,
-            },
+          // Line that draws between steps
+          const line = section.querySelector(".process-line");
+          if (line) {
+            gsap.fromTo(
+              line,
+              { scaleX: 0 },
+              {
+                scaleX: 1,
+                ease: "expo.out",
+                duration: 1.2,
+                scrollTrigger: {
+                  trigger: section,
+                  start: "top 70%",
+                  once: true,
+                },
+              }
+            );
           }
-        );
-      }
-    }, sectionRef);
-    return () => ctx.revert();
+        }, section);
+        return () => ctx.revert();
+      },
+      { rootMargin: "250px 0px" },
+    );
   }, []);
 
   const icons = [Compass, KanbanSquare, ShieldCheck, Rocket];

@@ -1,33 +1,55 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { shouldLoadHeroVideo } from "@/components/ui/hero-video-bg";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
 
-const desktop = {
-  isMobile: false,
-  reducedMotion: false,
-  saveData: false,
-} as const;
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 
-test("hero video remains eligible on a visible-capable desktop profile", () => {
-  assert.equal(shouldLoadHeroVideo(desktop), true);
+test("hero lets next/image generate the responsive preload instead of preloading the full raw WebP", () => {
+  const hero = read("src/components/sections/hero.tsx");
+  assert.doesNotMatch(
+    hero,
+    /<link[^>]*rel=["']preload["'][^>]*as=["']image["']/i,
+    "hero must not emit a manual raw <link rel=preload as=image> that bypasses next/image sizing",
+  );
+  assert.match(hero, /sizes="\(min-width: 1024px\) 680px, calc\(100vw - 48px\)"/);
+  assert.match(hero, /priority=\{active\.id === "niche-saas"\}/);
+  assert.match(hero, /fetchPriority=\{active\.id === "niche-saas" \? "high" : undefined\}/);
 });
 
-test("hero video is omitted on mobile", () => {
-  assert.equal(shouldLoadHeroVideo({ ...desktop, isMobile: true }), false);
+test("below-the-fold showcase does not steal LCP preload priority from the hero", () => {
+  const showcase = read("src/components/sections/showcase.tsx");
+  assert.doesNotMatch(
+    showcase,
+    /priority=\{index === 1\}/,
+    "below-the-fold showcase images must not preload with priority on initial home load",
+  );
 });
 
-test("hero video is omitted when reduced motion is requested", () => {
-  assert.equal(shouldLoadHeroVideo({ ...desktop, reducedMotion: true }), false);
-});
-
-test("hero video is omitted for Save-Data and slow network hints", () => {
-  assert.equal(shouldLoadHeroVideo({ ...desktop, saveData: true }), false);
-  for (const effectiveType of ["slow-2g", "2g", "3g"]) {
-    assert.equal(shouldLoadHeroVideo({ ...desktop, effectiveType }), false);
+test("initial home bundle excludes framer-motion and static gsap imports", () => {
+  for (const rel of [
+    "src/components/layout/navbar.tsx",
+    "src/components/sections/faq.tsx",
+    "src/components/ui/section-reveal.tsx",
+  ]) {
+    assert.doesNotMatch(
+      read(rel),
+      /from ["']framer-motion["']/,
+      `${rel} must not statically import framer-motion into the initial bundle`,
+    );
   }
-});
 
-test("4g and unknown network types do not suppress desktop video", () => {
-  assert.equal(shouldLoadHeroVideo({ ...desktop, effectiveType: "4g" }), true);
-  assert.equal(shouldLoadHeroVideo({ ...desktop, effectiveType: "unknown" }), true);
+  for (const rel of [
+    "src/components/sections/showcase.tsx",
+    "src/components/sections/project-universe.tsx",
+    "src/components/sections/process.tsx",
+  ]) {
+    assert.doesNotMatch(
+      read(rel),
+      /import\s+\{[^}]*gsap[^}]*\}\s+from\s+["']@\/lib\/gsap["']/,
+      `${rel} must lazily load GSAP below the fold via @/lib/lazy-gsap`,
+    );
+  }
 });

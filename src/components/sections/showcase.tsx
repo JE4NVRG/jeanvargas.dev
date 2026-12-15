@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, ExternalLink, Github, MessageCircle } from "lucide-react";
-import { gsap } from "@/lib/gsap";
+import { runGsapWhenNear } from "@/lib/lazy-gsap";
 import { FLAGSHIP_SLUGS } from "@/data/flagships";
 import { getProductPresentation } from "@/data/product-presentation";
 import { COMPANY } from "@/data/company";
@@ -27,31 +27,38 @@ export function Showcase() {
     .filter((project): project is Project => Boolean(project));
 
   useEffect(() => {
-    if (!sectionRef.current) return;
-    // matchMedia reverts the animations when width or motion preference changes.
-    const motion = gsap.matchMedia();
-    motion.add(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        gsap.utils.toArray<HTMLElement>(".showcase-item", sectionRef.current).forEach((item) => {
-          const media = item.querySelector(".showcase-image");
-          const content = item.querySelector(".showcase-content");
-          if (!media || !content) return;
-          gsap.fromTo(media, { yPercent: 3 }, {
-            yPercent: -3,
-            ease: "none",
-            scrollTrigger: { trigger: item, start: "top bottom", end: "bottom top", scrub: 1 },
-          });
-          // No opacity or scale animation on the screenshots themselves.
-          gsap.from(content.children, {
-            y: 18, duration: 0.7, ease: "power2.out", stagger: 0.05,
-            scrollTrigger: { trigger: item, start: "top 80%", once: true },
-          });
-        });
+    const section = sectionRef.current;
+    if (!section) return;
+    return runGsapWhenNear(
+      section,
+      ({ gsap }) => {
+        // matchMedia reverts the animations when width or motion preference changes.
+        const motion = gsap.matchMedia();
+        motion.add(
+          "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+          () => {
+            gsap.utils.toArray<HTMLElement>(".showcase-item", section).forEach((item) => {
+              const media = item.querySelector(".showcase-image");
+              const content = item.querySelector(".showcase-content");
+              if (!media || !content) return;
+              gsap.fromTo(media, { yPercent: 3 }, {
+                yPercent: -3,
+                ease: "none",
+                scrollTrigger: { trigger: item, start: "top bottom", end: "bottom top", scrub: 1 },
+              });
+              // No opacity or scale animation on the screenshots themselves.
+              gsap.from(content.children, {
+                y: 18, duration: 0.7, ease: "power2.out", stagger: 0.05,
+                scrollTrigger: { trigger: item, start: "top 80%", once: true },
+              });
+            });
+          },
+          section
+        );
+        return () => motion.revert();
       },
-      sectionRef
+      { minWidthPx: 1024, rootMargin: "300px 0px" },
     );
-    return () => motion.revert();
   }, []);
 
   return (
@@ -127,7 +134,7 @@ function ShowcaseItem({ project, index, total, alignRight, locale, viewLabel, t 
         <div className={`showcase-image ${styles.media}`}>
           <ProductShowcaseMedia key={`${project.slug}-${locale}`} slug={project.slug} title={project.title}
             images={presentation.images} tagline={presentation.tagline} accent={presentation.accent}
-            locale={locale} priority={index === 1} />
+            locale={locale} />
         </div>
 
         <div className={`showcase-content ${styles.content} flex flex-col justify-center`}>

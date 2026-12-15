@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "@/i18n";
 
 export function Faq() {
@@ -64,23 +63,21 @@ export function Faq() {
                     }`}
                   />
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen ? (
-                    <motion.div
-                      id={`faq-answer-${i}`}
-                      role="region"
-                      aria-label={item.q}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                    >
-                      <div className="border-t border-white/[0.05] px-6 py-5 text-sm leading-7 text-zinc-400">
-                        {item.a}
-                      </div>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
+                <div
+                  id={`faq-answer-${i}`}
+                  role="region"
+                  aria-label={item.q}
+                  hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="border-t border-white/[0.05] px-6 py-5 text-sm leading-7 text-zinc-400">
+                      {item.a}
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}

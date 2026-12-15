@@ -88,7 +88,7 @@ export function ProductShowcaseMedia({ slug, title, images, tagline, accent, loc
       <button type="button" className={styles.imageButton} onClick={(event) => openViewer(event.currentTarget)}
         aria-label={`${copy.enlarge}: ${title} · ${current.label}`} aria-haspopup="dialog" aria-controls={dialogId}>
         <Image src={current.src} alt={current.alt} width={current.width} height={current.height}
-          className={styles.image} sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, calc(100vw - 48px)"
+          quality={65} className={styles.image} sizes="(min-width: 1440px) 880px, (min-width: 1024px) 65vw, calc(100vw - 48px)"
           priority={priority && selected === 0} />
       </button>
       <figcaption className={styles.caption}>

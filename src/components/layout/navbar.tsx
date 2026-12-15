@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Github } from "lucide-react";
@@ -118,15 +117,12 @@ export function Navbar() {
 
   return (
     <>
-      <motion.nav
+      <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled || mobileOpen
             ? "bg-[#050505]/90 backdrop-blur-xl border-b border-white/5"
             : "bg-transparent"
         }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
       >
         <div className="mx-auto max-w-7xl flex items-center justify-between px-6 py-4">
           <Link
@@ -227,118 +223,92 @@ export function Navbar() {
           </button>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile menu overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            className="fixed inset-0 z-40 md:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 md:hidden">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200 motion-reduce:transition-none"
+            onClick={closeMobile}
+          />
+
+          {/* Menu panel */}
+          <div
+            id="mobile-navigation"
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.nav.menuLabel}
+            className="absolute top-0 right-0 h-full w-full max-w-sm bg-[#0a0a0a]/95 backdrop-blur-xl border-l border-white/5 shadow-2xl transition-transform duration-200 motion-reduce:transition-none"
           >
-            {/* Backdrop */}
-            <div
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={closeMobile}
-            />
-
-            {/* Menu panel */}
-            <motion.div
-              id="mobile-navigation"
-              ref={panelRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label={t.nav.menuLabel}
-              className="absolute top-0 right-0 h-full w-full max-w-sm bg-[#0a0a0a]/95 backdrop-blur-xl border-l border-white/5 shadow-2xl"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            >
-              <div className="flex flex-col px-8 pt-24 pb-8 h-full">
-                {/* Nav links */}
-                <div className="flex flex-col gap-1">
-                  {navLinks.map((link, i) => (
-                    <motion.div
-                      key={link.key}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.05 + i * 0.05 }}
+            <div className="flex flex-col px-8 pt-24 pb-8 h-full">
+              {/* Nav links */}
+              <div className="flex flex-col gap-1">
+                {navLinks.map((link, i) => (
+                  <div key={link.key}>
+                    <Link
+                      href={resolveHref(link.href)}
+                      onClick={closeMobile}
+                      className="group flex items-center gap-3 rounded-xl px-4 py-4 text-lg font-medium text-zinc-300 transition-colors hover:bg-white/[0.04] hover:text-white"
                     >
-                      <Link
-                        href={resolveHref(link.href)}
-                        onClick={closeMobile}
-                        className="group flex items-center gap-3 rounded-xl px-4 py-4 text-lg font-medium text-zinc-300 transition-colors hover:bg-white/[0.04] hover:text-white"
-                      >
-                        <span className="font-mono text-xs text-zinc-400">
-                          0{i + 1}
-                        </span>
-                        {t.nav[link.key]}
-                      </Link>
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Divider */}
-                <div className="my-6 h-px bg-white/[0.06]" />
-
-                {/* Language toggle */}
-                <motion.button
-                  onClick={() => {
-                    toggleLocale();
-                  }}
-                  className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-white"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 }}
-                >
-                  <span className="text-xs font-mono">
-                    {locale === "en" ? "EN" : "PT"}
-                  </span>
-                  {t.nav.switchLanguage}
-                </motion.button>
-
-                {/* Spacer */}
-                <div className="flex-1" />
-
-                {/* CTA */}
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35 }}
-                >
-                  <Link
-                    href={contactPageHref}
-                    onClick={closeMobile}
-                    data-analytics-event="portfolio-navigation-click"
-                    data-cta="mobile-menu-contact"
-                    className={`${btnPrimary} w-full`}
-                  >
-                    {t.nav.contact}
-                  </Link>
-                </motion.div>
-
-                {/* Direct email hint */}
-                <motion.a
-                  href={`mailto:${COMPANY.email}`}
-                  data-analytics-event="lead-cta-click"
-                  data-cta="mobile-menu-email"
-                  data-offer="diagnosis-first-milestone"
-                  className="mt-4 text-center text-xs text-zinc-400 transition-colors hover:text-zinc-200"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.4 }}
-                >
-                  {COMPANY.email}
-                </motion.a>
+                      <span className="font-mono text-xs text-zinc-400">
+                        0{i + 1}
+                      </span>
+                      {t.nav[link.key]}
+                    </Link>
+                  </div>
+                ))}
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              {/* Divider */}
+              <div className="my-6 h-px bg-white/[0.06]" />
+
+              {/* Language toggle */}
+              <button
+                type="button"
+                onClick={() => {
+                  toggleLocale();
+                }}
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-white"
+              >
+                <span className="text-xs font-mono">
+                  {locale === "en" ? "EN" : "PT"}
+                </span>
+                {t.nav.switchLanguage}
+              </button>
+
+              {/* Spacer */}
+              <div className="flex-1" />
+
+              {/* CTA */}
+              <div>
+                <Link
+                  href={contactPageHref}
+                  onClick={closeMobile}
+                  data-analytics-event="portfolio-navigation-click"
+                  data-cta="mobile-menu-contact"
+                  className={`${btnPrimary} w-full`}
+                >
+                  {t.nav.contact}
+                </Link>
+              </div>
+
+              {/* Direct email hint */}
+              <a
+                href={`mailto:${COMPANY.email}`}
+                data-analytics-event="lead-cta-click"
+                data-cta="mobile-menu-email"
+                data-offer="diagnosis-first-milestone"
+                className="mt-4 text-center text-xs text-zinc-400 transition-colors hover:text-zinc-200"
+              >
+                {COMPANY.email}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
