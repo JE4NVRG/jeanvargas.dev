@@ -108,21 +108,21 @@
     "note": "O MCP melhora ergonomia e descoberta, mas segurança real continua dependendo de autorização no servidor, validação e isolamento de tenant."
   },
   "case": {
-    "title": "MepMail, URLPivot e Elozi: MCP em produção nos produtos da JE4NDEV",
+    "title": "MepMail, URLPivot, Elozi e Worktree Sweeper: MCP em produção nos produtos da JE4NDEV",
     "afterSection": "audit-and-observability",
     "label": "Produtos próprios da JE4NDEV no ar",
     "paragraphs": [
-      "A JE4NDEV oferece suporte a MCP em sua própria stack de infraestrutura em produção: o MepMail expõe envio transacional sobre Amazon SES via API e MCP; o URLPivot permite que agentes autorizados criem e atualizem links dinâmicos e QR codes via MCP; e o Elozi conecta fluxos MCP a uma caixa compartilhada de WhatsApp e webchat.",
+      "A JE4NDEV oferece suporte a MCP em quatro produtos próprios em produção: o MepMail expõe envio transacional sobre Amazon SES via API e MCP; o URLPivot permite que agentes autorizados listem e criem links dinâmicos e troquem destinos de QR codes com MCP limitado ao workspace; o Elozi conecta fluxos MCP a uma caixa compartilhada de WhatsApp e webchat; e o Worktree Sweeper adiciona um servidor MCP com confirmação em duas etapas ao app desktop e CLI para limpeza segura de worktrees Git e caches de agentes de IA.",
       "Construir e operar esses produtos diretamente significa que cada decisão—tokens com escopo, envios idempotentes, tratamento explícito de erro e handoff humano—é validada em uso real antes de ser aplicada em produtos SaaS de clientes."
     ],
     "limitations": [
       "O ecossistema de clientes MCP evolui rápido; transportes, compatibilidade e autenticação precisam ser definidos para o ambiente alvo.",
       "Adicionar uma camada MCP não substitui a segurança do produto base—autorização na API e limites de taxa continuam obrigatórios."
     ],
-    "note": "MepMail, URLPivot e Elozi são produtos reais operados pela JE4NDEV. Ilustram padrões MCP implementados, não certificação universal nem garantia comercial.",
+    "note": "MepMail, URLPivot, Elozi e Worktree Sweeper são produtos reais operados pela JE4NDEV. Ilustram padrões MCP implementados, não certificação universal nem garantia comercial.",
     "link": {
-      "label": "Ver o case de arquitetura do MepMail",
-      "href": "/pt/projects/mepmail"
+      "label": "Ver os 4 produtos com MCP na página inicial",
+      "href": "/pt#mcp"
     }
   },
   "faqs": [

@@ -109,21 +109,21 @@
     "note": "MCP improves ergonomics and discoverability, but real safety always comes from server-side authorization, validation and tenant isolation."
   },
   "case": {
-    "title": "MepMail, URLPivot & Elozi: MCP built into JE4NDEV's live product stack",
+    "title": "MepMail, URLPivot, Elozi & Worktree Sweeper: MCP built into JE4NDEV's live product stack",
     "afterSection": "audit-and-observability",
     "label": "JE4NDEV's own live products",
     "paragraphs": [
-      "JE4NDEV ships MCP integration across its own live infrastructure products: MepMail exposes transactional email operations over an Amazon SES-backed API and MCP; URLPivot lets authorized agents create and update dynamic links and QR destinations through MCP; and Elozi brings MCP collaboration to a shared WhatsApp and webchat inbox.",
+      "JE4NDEV ships MCP integration across four of its own live products: MepMail exposes transactional email operations over an Amazon SES-backed API and MCP; URLPivot lets authorized agents list and create dynamic links and update QR destinations through workspace-scoped MCP; Elozi brings MCP collaboration to a shared WhatsApp and webchat inbox; and Worktree Sweeper adds a 2-step MCP server alongside its desktop app and CLI for safe cleanup of orphaned Git worktrees and AI agent caches.",
       "Building and operating these products directly means every architectural decision—scoped tokens, idempotent sends, explicit error handling and human handoff—is tested under real usage before being adapted for client SaaS products."
     ],
     "limitations": [
       "MCP client ecosystems evolve quickly; transport versions, client support and auth flows must be scoped per target environment.",
       "Adding an MCP surface does not replace core product security—underlying API authorization and rate limiting remain mandatory."
     ],
-    "note": "MepMail, URLPivot and Elozi are live products operated by JE4NDEV. They illustrate implemented MCP patterns, not a universal certification or growth guarantee.",
+    "note": "MepMail, URLPivot, Elozi and Worktree Sweeper are live products operated by JE4NDEV. They illustrate implemented MCP patterns, not a universal certification or growth guarantee.",
     "link": {
-      "label": "Explore the MepMail architecture case",
-      "href": "/en/projects/mepmail"
+      "label": "See all 4 live MCP products on the home page",
+      "href": "/en#mcp"
     }
   },
   "faqs": [

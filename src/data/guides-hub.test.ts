@@ -60,8 +60,8 @@ test("all 8 guide slugs load cleanly in EN and PT with complete GEO/FAQ/Bench me
       );
 
       assert.ok(
-        guide.case.link.href.startsWith(`/${locale}/`),
-        `${locale}/${slug} case link must use locale prefix /${locale}/`,
+        guide.case.link.href.startsWith(`/${locale}/`) || guide.case.link.href.startsWith(`/${locale}#`),
+        `${locale}/${slug} case link must use locale prefix /${locale}/ or /${locale}#`,
       );
       for (const ctaLink of guide.cta.links) {
         assert.ok(
