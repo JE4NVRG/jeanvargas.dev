@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: RouteParams }): Pro
   const canonical = `${SITE_URL}/${locale}`;
   const title = isEn
     ? "JE4NDEV | Custom SaaS & Code-First AI Studio"
-    : "JE4NDEV | Estúdio de SaaS, Sites Profissionais e IA em Código";
+    : "JE4NDEV | Estúdio de SaaS, Sites Profissionais e IA";
   const description = isEn
     ? "Founder-led studio running 8 live products. We build custom SaaS, internal systems & code-first AI workflows — preview your First Milestone live."
     : "Estúdio com 8 produtos próprios no ar. Criamos sites profissionais, SaaS, sistemas sob medida e IA em código — simule seu Primeiro Marco ao vivo.";

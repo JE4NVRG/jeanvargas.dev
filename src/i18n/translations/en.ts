@@ -161,10 +161,10 @@ export const en = {
     subtitle: "",
   },
   universe: {
-    label: "Project archive · {count} catalogued cases",
+    label: "Project archive · {count} beyond the showcase (20 total)",
     title: "More products, systems and experiments",
     subtitle:
-      "The products above are the main showcase. Filter the rest of the work by area and open the evidence available for each project.",
+      "The 4 products above form the flagship showcase. Below is a selection from the remaining catalog — filter by area or open the full catalog with all 20 products and cases.",
     filters: {
       all: "All",
       saas: "SaaS",
@@ -174,8 +174,8 @@ export const en = {
       games: "Games / Social",
     },
     searchPlaceholder: "Search project, technology or category...",
-    resultLabel: "project found",
-    resultsLabel: "projects found",
+    resultLabel: "project in archive",
+    resultsLabel: "projects in archive",
     emptyTitle: "No projects in this view",
     emptyBody: "Try another filter or remove part of your search.",
     proofApproved: "Public proof",

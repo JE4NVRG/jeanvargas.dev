@@ -497,7 +497,7 @@ export const serviceOffers: ServiceOffer[] = [
       en: "Custom website design and development",
     },
     metaTitle: {
-      pt: "Empresa de Criação de Sites Profissionais Sob Medida | JE4NDEV",
+      pt: "Empresa de Criação de Sites Profissionais | JE4NDEV",
       en: "Custom Business Websites Built for Clarity & Speed | JE4NDEV",
     },
     metaDescription: {

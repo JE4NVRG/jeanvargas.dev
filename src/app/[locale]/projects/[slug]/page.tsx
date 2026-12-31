@@ -23,8 +23,8 @@ const PROJECT_META_TITLES: Record<string, Record<Locale, string>> = {
     pt: "Movero — App Nativo Windows de Migração de PC | JE4NDEV",
   },
   "worktree-sweeper": {
-    en: "Worktree Sweeper — Safe AI Worktree & Cache CLI/MCP | JE4NDEV",
-    pt: "Worktree Sweeper — Limpeza Segura de Worktrees e IA | JE4NDEV",
+    en: "Worktree Sweeper — AI Worktree & Cache CLI/MCP | JE4NDEV",
+    pt: "Worktree Sweeper — Limpeza de Worktrees e IA | JE4NDEV",
   },
   elozi: {
     en: "Elozi — Shared WhatsApp Inbox for Teams & AI | JE4NDEV",
@@ -36,7 +36,7 @@ const PROJECT_META_TITLES: Record<string, Record<Locale, string>> = {
   },
   nexpanel: {
     en: "NexPanel — Operations SaaS for Client Control | JE4NDEV",
-    pt: "NexPanel — SaaS Operacional para Gestão de Clientes | JE4NDEV",
+    pt: "NexPanel — SaaS para Gestão de Clientes | JE4NDEV",
   },
   "vultrix-3d": {
     en: "Vultrix 3D — Cost Calculator & 3D Studio SaaS | JE4NDEV",
@@ -100,7 +100,7 @@ const PROJECT_META_TITLES: Record<string, Record<Locale, string>> = {
   },
   "modelo-de-site-para-clinica-odontologica": {
     en: "Dental Clinic Website Demo: Claritá Odontologia | JE4NDEV",
-    pt: "Site para Clínica Odontológica: Claritá Odontologia | JE4NDEV",
+    pt: "Site Clínica Odontológica: Claritá Odontologia | JE4NDEV",
   },
   "modelo-de-site-para-pizzaria": {
     en: "Pizzeria Website Demo — Forno Nobre | JE4NDEV",

@@ -17,12 +17,14 @@ export type Locale = "en" | "pt";
 interface LanguageContextValue {
   locale: Locale;
   t: Translations;
+  alternatePath?: string;
   toggleLocale: () => void;
 }
 
 export const LanguageContext = createContext<LanguageContextValue>({
   locale: "pt",
   t: pt as unknown as Translations,
+  alternatePath: "/en",
   toggleLocale: () => {},
 });
 
@@ -59,6 +61,9 @@ export function LanguageProvider({
     }
   }, [locale]);
 
+  const nextLocale: Locale = locale === "en" ? "pt" : "en";
+  const alternatePath = localizedPath(pathname || `/${locale}`, nextLocale);
+
   const toggleLocale = useCallback(() => {
     const next: Locale = locale === "en" ? "pt" : "en";
     // Service pages can have different PT/EN slugs. Prefer their canonical alternate.
@@ -75,7 +80,7 @@ export function LanguageProvider({
 
   return (
     <LanguageContext.Provider
-      value={{ locale, t: translations[locale], toggleLocale }}
+      value={{ locale, t: translations[locale], alternatePath, toggleLocale }}
     >
       {children}
     </LanguageContext.Provider>

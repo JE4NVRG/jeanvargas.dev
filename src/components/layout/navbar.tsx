@@ -8,6 +8,7 @@ import { BrandLogo } from "@/components/brand/brand-logo";
 import { COMPANY } from "@/data/company";
 import { btnNavGhost, btnPrimary } from "@/components/ui/button-classes";
 import { useTranslation } from "@/i18n";
+import { localizedPath } from "@/i18n/localized-path";
 
 const navLinks = [
   { key: "work" as const, href: "#work" },
@@ -17,13 +18,32 @@ const navLinks = [
 ];
 
 export function Navbar() {
-  const { t, locale, toggleLocale } = useTranslation();
+  const { t, locale, alternatePath, toggleLocale } = useTranslation();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const localeRoot = `/${locale}`;
+  const nextLocale = locale === "en" ? "pt" : "en";
+  const resolvedAlternatePath = alternatePath ?? localizedPath(pathname || localeRoot, nextLocale);
+  const nextHrefLang = locale === "en" ? "pt-BR" : "en-US";
+  const handleLocaleLinkClick = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>) => {
+      if (
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0
+      ) {
+        return;
+      }
+      event.preventDefault();
+      toggleLocale();
+    },
+    [toggleLocale],
+  );
   const githubLabel = locale === "pt"
     ? "GitHub de Jean (abre em nova aba)"
     : "Jean's GitHub (opens in a new tab)";
@@ -161,14 +181,15 @@ export function Navbar() {
               GitHub
             </a>
 
-            <button
-              type="button"
-              onClick={toggleLocale}
+            <a
+              href={resolvedAlternatePath}
+              hrefLang={nextHrefLang}
+              onClick={handleLocaleLinkClick}
               className={btnNavGhost}
               aria-label={t.nav.toggleLanguage}
             >
               {locale === "en" ? "EN | PT" : "PT | EN"}
-            </button>
+            </a>
 
             <Link
               href={contactPageHref}
@@ -266,10 +287,12 @@ export function Navbar() {
               <div className="my-6 h-px bg-white/[0.06]" />
 
               {/* Language toggle */}
-              <button
-                type="button"
-                onClick={() => {
-                  toggleLocale();
+              <a
+                href={resolvedAlternatePath}
+                hrefLang={nextHrefLang}
+                onClick={(event) => {
+                  closeMobile();
+                  handleLocaleLinkClick(event);
                 }}
                 className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-white"
               >
@@ -277,7 +300,7 @@ export function Navbar() {
                   {locale === "en" ? "EN" : "PT"}
                 </span>
                 {t.nav.switchLanguage}
-              </button>
+              </a>
 
               {/* Spacer */}
               <div className="flex-1" />

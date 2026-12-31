@@ -35,7 +35,24 @@ export function buildContactMetadata(locale: ContactLocale): Metadata {
       title,
       description,
       url: `${SITE_URL}${contactPath(locale)}`,
+      siteName: "JE4NDEV",
       type: "website",
+      locale: locale === "pt" ? "pt_BR" : "en_US",
+      alternateLocale: [locale === "pt" ? "en_US" : "pt_BR"],
+      images: [
+        {
+          url: `${SITE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [`${SITE_URL}/og-image.png`],
     },
   };
 }

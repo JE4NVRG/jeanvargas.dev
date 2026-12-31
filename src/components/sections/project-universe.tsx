@@ -175,6 +175,9 @@ export function ProjectUniverse() {
   const cataloguedCount = projects.filter(
     (project) => !HIDDEN_IN_ARCHIVE.has(project.slug) && !isDemoWebsiteModel(project.slug)
   ).length;
+  const totalCatalogCount = projects.filter(
+    (project) => !isDemoWebsiteModel(project.slug)
+  ).length;
 
   return (
     <section
@@ -239,7 +242,11 @@ export function ProjectUniverse() {
         </div>
 
         <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400" aria-live="polite">
-          {filtered.length} {filtered.length === 1 ? t.universe.resultLabel : t.universe.resultsLabel}
+          {isDefaultView && !expanded
+            ? locale === "pt"
+              ? `Seleção inicial: ${visibleProjects.length} de ${filtered.length} no arquivo (${totalCatalogCount} no catálogo com os 4 da vitrine)`
+              : `Initial selection: ${visibleProjects.length} of ${filtered.length} in archive (${totalCatalogCount} total with the 4 showcase flagships)`
+            : `${filtered.length} ${filtered.length === 1 ? t.universe.resultLabel : t.universe.resultsLabel}`}
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -379,7 +386,7 @@ export function ProjectUniverse() {
         </div>
 
         {isDefaultView && filtered.length > 6 ? (
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => setExpanded((current) => !current)}
@@ -388,6 +395,15 @@ export function ProjectUniverse() {
             >
               {expanded ? t.universe.showLess : t.universe.showAll}
             </button>
+            <Link
+              href={`/${locale}/projects#produtos-e-cases`}
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.02] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-zinc-200 transition-colors hover:border-white/30 hover:text-white"
+            >
+              {locale === "pt"
+                ? `Ver catálogo completo (${totalCatalogCount} projetos)`
+                : `Open full catalog (${totalCatalogCount} projects)`}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
         ) : null}
 

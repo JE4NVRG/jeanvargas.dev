@@ -496,26 +496,44 @@ const existingProjects: Project[] = [
       pt: "Bot de WhatsApp com IA para consultas rotineiras, com painel de gestão CNPJ. MVP validado em 2024.",
     },
     longDescription: {
-      en: "An intelligent WhatsApp chatbot platform that automates customer service with AI-powered responses, integrated with a CNPJ management dashboard for business operations.",
-      pt: "Uma plataforma inteligente de chatbot WhatsApp que automatiza o atendimento ao cliente com respostas por IA, integrada com um painel de gestão CNPJ para operações empresariais.",
+      en: "MepChat was a 2024 MVP prototype designed to automate routine WhatsApp customer inquiries and connect those conversations to a CNPJ business lookup dashboard. Built with Node.js, Firebase, OpenAI and FlutterFlow, it validated guided intake, structured business registration queries and conversation tracking before the work evolved into a full production architecture. This entry is documented honestly as a historical 2024 prototype rather than an active product; its live successor in the JE4NDEV stack is Elozi, which runs in production with a shared inbox, webchat widget and MCP integration.",
+      pt: "O MepChat foi um protótipo MVP de 2024 construído para automatizar consultas rotineiras no WhatsApp e conectar essas conversas a um painel administrativo com consulta de dados de CNPJ. Desenvolvido com Node.js, Firebase, OpenAI e FlutterFlow, validou o fluxo de triagem assistida por IA, consulta cadastral estruturada e acompanhamento de atendimentos antes de evoluir para uma arquitetura definitiva. Este case é documentado com transparência como protótipo histórico de 2024, não como produto em operação; seu sucessor ativo na stack da JE4NDEV é a Elozi, hoje em produção com inbox compartilhado, webchat e integração MCP.",
     },
     status: "mvp",
     role: "client-saas",
     audience: ["pequenas-empresas", "atendimento-whatsapp", "consultas-cnpj"],
     proofLevel: "case-only",
     visualKind: "branding",
-    scope: { en: "MVP validation", pt: "Validacao MVP" },
+    scope: { en: "MVP validation", pt: "Validação MVP" },
     dateRange: { en: "2024", pt: "2024" },
     category: "AI Chatbot",
     tags: ["whatsapp", "chatbot", "cnpj", "ai", "mvp"],
     technologies: ["Node.js", "Firebase", "OpenAI", "FlutterFlow"],
     problem: {
-      en: "Businesses spending excessive time on repetitive customer inquiries, with no automated way to handle CNPJ lookups and common questions.",
-      pt: "Empresas gastando tempo excessivo com consultas repetitivas de clientes, sem forma automatizada de lidar com consultas CNPJ e perguntas comuns.",
+      en: "Small service teams were spending hours answering repetitive WhatsApp questions and manually looking up company registration (CNPJ) details across separate browser tabs, with no central conversation history or triage queue.",
+      pt: "Equipes de atendimento gastavam horas respondendo perguntas repetitivas no WhatsApp e consultando dados cadastrais de CNPJ manualmente em abas separadas, sem histórico centralizado nem fila organizada de triagem.",
     },
     solution: {
-      en: "Built an AI-assisted WhatsApp bot for routine inquiries, with a management dashboard for conversations and CNPJ data.",
-      pt: "Construí um bot de WhatsApp assistido por IA para consultas rotineiras, com painel de gestão de conversas e dados de CNPJ.",
+      en: "Delivered a focused MVP combining a Node.js webhook service, OpenAI-assisted response routing, Firebase persistence and a FlutterFlow management dashboard to inspect conversations alongside structured CNPJ lookups.",
+      pt: "Entregamos um MVP enxuto combinando serviço webhook em Node.js, roteamento de respostas assistido pela OpenAI, persistência no Firebase e painel de gestão em FlutterFlow para consultar conversas junto aos dados de CNPJ.",
+    },
+    deliveryRecord: {
+      responsibility: {
+        en: "End-to-end MVP architecture, WhatsApp message webhook orchestration, OpenAI prompt workflow, CNPJ lookup integration and operator dashboard prototype.",
+        pt: "Arquitetura ponta a ponta do MVP, orquestração de webhooks do WhatsApp, fluxo de prompts com OpenAI, integração de consulta CNPJ e protótipo do painel operacional.",
+      },
+      architecture: {
+        en: "Node.js backend handling incoming WhatsApp events and OpenAI completions, Firebase for conversation state and metadata storage, and a FlutterFlow dashboard interface for viewing threads and CNPJ records.",
+        pt: "Backend em Node.js processando eventos recebidos do WhatsApp e chamadas à OpenAI, Firebase para persistência de estado e metadados das conversas e interface administrativa em FlutterFlow para acompanhar conversas e fichas de CNPJ.",
+      },
+      currentState: {
+        en: "Kept as a historical 2024 MVP case; the former public repository is no longer active and the architecture lessons were carried forward into Elozi (elozi.je4ndev.com), JE4NDEV's live shared WhatsApp and webchat inbox.",
+        pt: "Mantido como case histórico de MVP de 2024; o repositório público antigo foi encerrado e os aprendizados de arquitetura evoluíram para a Elozi (elozi.je4ndev.com), caixa compartilhada de WhatsApp e webchat da JE4NDEV hoje em produção.",
+      },
+      limitations: {
+        en: "No live deployment or public demo is offered for MepChat, and this page claims no customer volume, response-time savings or revenue figures. Visitors looking for active WhatsApp/AI inbox proof should inspect Elozi.",
+        pt: "Não há deploy ativo nem demo pública para o MepChat, e esta página não alega volume de clientes, redução de tempo de resposta ou faturamento. Quem busca prova ativa de atendimento no WhatsApp com IA deve inspecionar a Elozi.",
+      },
     },
     metrics: [
       { value: "MVP", label: { en: "Archived case", pt: "Case arquivado" }, color: "cyan", verified: true },
@@ -699,8 +717,8 @@ const existingProjects: Project[] = [
       pt: "Case histórico (deploy pausado). Dashboard de futebol em tempo real reunindo placares ao vivo, tabelas e estatísticas de 8+ ligas.",
     },
     longDescription: {
-      en: "Historical case only; the public deployment is paused and no live demo is offered. HypeFC aggregated live scores, league tables, trending teams and top scorers via API-Football in a single responsive interface.",
-      pt: "Case histórico; o deploy público está pausado e não há demo ao vivo. O HypeFC reunia placares ao vivo, tabelas, times em alta e artilheiros via API-Football em uma interface responsiva única.",
+      en: "Historical case only; the public deployment is paused and no live demo is offered. HypeFC was built as a real-time football dashboard aggregating live scores, league standings, trending clubs and top scorers across 8+ competitions from API-Football into one fast, responsive Next.js interface. The project focused on normalizing noisy third-party sports payloads, pacing API rate limits with server-side caching, and presenting multi-league matchday updates clearly on desktop and mobile screens. The source code remains publicly inspectable on GitHub.",
+      pt: "Case histórico; o deploy público está pausado e não há demo ao vivo. O HypeFC foi construído como um dashboard de futebol em tempo real reunindo placares ao vivo, tabelas de classificação, times em alta e artilheiros de mais de 8 ligas a partir da API-Football em uma interface rápida e responsiva em Next.js. O projeto focou em normalizar payloads heterogêneos de dados esportivos, controlar limites de requisição da API com cache no servidor e apresentar a rodada de múltiplas ligas com leitura clara em desktop e celular. O código-fonte continua acessível para inspeção no GitHub.",
     },
     status: "archived",
     role: "client-saas",
@@ -713,12 +731,30 @@ const existingProjects: Project[] = [
     tags: ["sports", "football", "realtime", "dashboard", "api"],
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "API Football"],
     problem: {
-      en: "Football fans need to check multiple sources to follow live matches, standings, and stats across different leagues — no single unified dashboard exists.",
-      pt: "Fas de futebol precisam checar multiplas fontes para acompanhar jogos ao vivo, classificacoes e estatisticas de diferentes ligas — nenhum dashboard unificado existe.",
+      en: "Football fans and match analysts had to jump across multiple ad-heavy portals to compare live fixtures, league tables, team form and top scorers across different leagues at the same time.",
+      pt: "Fãs de futebol e analistas precisavam alternar entre vários portais pesados e cheios de anúncios para acompanhar jogos ao vivo, tabelas, fase recente dos times e artilheiros de ligas diferentes ao mesmo tempo.",
     },
     solution: {
-      en: "Built a real-time dashboard that aggregates live scores, standings, trending teams, and top scorers from 8+ leagues into a single beautiful interface with auto-refresh.",
-      pt: "Construi um dashboard em tempo real que agrega placares ao vivo, classificacoes, times em alta e artilheiros de 8+ ligas em uma unica interface com auto-refresh.",
+      en: "Built a typed Next.js and TypeScript dashboard consuming API-Football with structured data normalization, scheduled refresh intervals and responsive views for live scores, standings, trending teams and scorers across 8+ leagues.",
+      pt: "Construímos um dashboard tipado em Next.js e TypeScript consumindo a API-Football com normalização estruturada de dados, ciclos controlados de atualização e telas responsivas para placares ao vivo, classificações, destaques e artilheiros de mais de 8 ligas.",
+    },
+    deliveryRecord: {
+      responsibility: {
+        en: "Frontend architecture, API-Football integration layer, data normalization, responsive layout design and public GitHub codebase.",
+        pt: "Arquitetura frontend, camada de integração com a API-Football, normalização de dados, design responsivo e publicação do código-fonte no GitHub.",
+      },
+      architecture: {
+        en: "Next.js App Router with TypeScript and Tailwind CSS fetching match fixtures, standings and player statistics from API-Football through typed server handlers designed to minimize redundant third-party requests.",
+        pt: "Next.js App Router com TypeScript e Tailwind CSS consultando jogos, classificações e estatísticas de jogadores na API-Football por handlers tipados no servidor para evitar chamadas redundantes à API externa.",
+      },
+      currentState: {
+        en: "Archived historical case with its hosted deployment paused to avoid maintaining paid third-party sports API quotas; the source repository stays public at github.com/JE4NVRG/HypeFc.",
+        pt: "Case histórico arquivado com o deploy público pausado para não manter cotas pagas da API esportiva; o repositório segue público em github.com/JE4NVRG/HypeFc.",
+      },
+      limitations: {
+        en: "No live URL is active today and no active user count or traffic metric is claimed. The verifiable proof for this project is the public GitHub repository and documented architecture.",
+        pt: "Não há URL ao vivo ativa hoje nem alegação de audiência ou usuários ativos. A prova verificável deste projeto é o repositório público no GitHub e a arquitetura documentada.",
+      },
     },
     metrics: [
       { value: "Archived", label: { en: "Public dashboard", pt: "Dashboard público" }, color: "green", verified: true },
@@ -810,8 +846,8 @@ const existingProjects: Project[] = [
       pt: "Case histórico (deploy pausado). Dashboard de auditoria Solidity com Foundry e Echidna para acompanhar correções a cada upgrade.",
     },
     longDescription: {
-      en: "Historical case only; the public deployment is paused and no live demo is offered. Alchemix Auditor turned static DeFi audit PDFs into a repeatable check workflow with shareable links and remediation tracking.",
-      pt: "Case histórico; o deploy público está pausado e não há demo ao vivo. O Alchemix Auditor transformava auditorias DeFi estáticas em verificações repetíveis com links compartilháveis e histórico de correção.",
+      en: "Historical case only; the public deployment is paused and no live demo is offered. Alchemix Auditor was built during JE4NDEV's smart contract security research work to turn static DeFi audit PDFs into a repeatable verification interface. Using Foundry and Echidna outputs alongside a Next.js and TypeScript web view, it structured invariant checks, contract findings and remediation tracking across protocol upgrades so engineering and security teams could inspect whether past mitigations held after new commits.",
+      pt: "Case histórico; o deploy público está pausado e não há demo ao vivo. O Alchemix Auditor nasceu durante a frente de pesquisa em segurança de smart contracts da JE4NDEV para transformar relatórios estáticos de auditoria DeFi em uma interface de verificação repetível. Combinando saídas de Foundry e Echidna a uma camada web em Next.js e TypeScript, organizava checagens de invariantes, achados por contrato e acompanhamento de remediações entre upgrades para verificar se correções anteriores continuavam íntegras após novos commits.",
     },
     status: "archived",
     role: "web3-audit",
@@ -824,12 +860,30 @@ const existingProjects: Project[] = [
     tags: ["web3", "solidity", "audit", "defi", "alchemix"],
     technologies: ["Next.js", "TypeScript", "Solidity", "Foundry", "Echidna"],
     problem: {
-      en: "DeFi protocols ship audits as static PDFs that go stale. Risk patterns reappear with each upgrade. Clients can't track if mitigations stuck.",
-      pt: "Protocolos DeFi entregam auditoria em PDF estático que vira desatualizado. Padrões de risco voltam a cada upgrade. Cliente não tem como acompanhar se a mitigação ficou.",
+      en: "DeFi protocol audits are usually delivered as static PDF snapshots that go stale as soon as contracts evolve, making it hard to re-verify invariants or track whether specific risk mitigations survived subsequent upgrades.",
+      pt: "Auditorias de protocolos DeFi costumam ser entregues como PDFs estáticos que ficam desatualizados logo após novas alterações nos contratos, dificultando revalidar invariantes e acompanhar se mitigações sobreviveram aos upgrades.",
     },
     solution: {
-      en: "Live audit dashboard that re-runs checks on every contract deploy, shares results via shareable link, and tracks remediation status over time.",
-      pt: "Dashboard de auditoria que re-roda checks a cada deploy de contrato, compartilha resultados via link e acompanha status da correção ao longo do tempo.",
+      en: "Engineered a structured Solidity audit dashboard pairing Foundry test suites and Echidna property-based fuzzing results with a Next.js web interface for severity filtering, shareable finding summaries and mitigation status tracking.",
+      pt: "Desenvolvemos um dashboard estruturado de auditoria Solidity integrando suítes Foundry e resultados de fuzzing por propriedades com Echidna a uma interface web em Next.js com filtro por severidade, resumos compartilháveis e trilha de status das correções.",
+    },
+    deliveryRecord: {
+      responsibility: {
+        en: "Security research workflow design, Foundry/Echidna check integration, finding taxonomy and Next.js dashboard interface.",
+        pt: "Desenho do fluxo de pesquisa em segurança, integração das verificações em Foundry e Echidna, taxonomia de achados e interface do dashboard em Next.js.",
+      },
+      architecture: {
+        en: "Solidity verification pipeline powered by Foundry unit/invariant tests and Echidna fuzzing campaigns feeding normalized JSON findings into a Next.js and TypeScript reporting interface.",
+        pt: "Pipeline de verificação Solidity baseado em testes unitários e de invariantes no Foundry mais campanhas de fuzzing no Echidna alimentando achados normalizados em JSON para uma interface de relatório em Next.js e TypeScript.",
+      },
+      currentState: {
+        en: "Archived historical research case; the former public Vercel preview is paused and kept here purely as engineering and security-tooling provenance.",
+        pt: "Case histórico de pesquisa arquivado; o preview público antigo na Vercel está pausado e preservado aqui apenas como histórico de engenharia e ferramental de segurança.",
+      },
+      limitations: {
+        en: "Independent security research tooling — not an official Alchemix protocol product or endorsed audit certificate. No live deployment, vulnerability bounty claim or client retainer is implied.",
+        pt: "Ferramenta independente de pesquisa em segurança — não é produto oficial do protocolo Alchemix nem certificação formal de auditoria. Não há deploy ativo nem alegação de premiação ou contrato comercial.",
+      },
     },
     metrics: [
       { value: "Archived", label: { en: "Public audit tool", pt: "Ferramenta pública" }, color: "green", verified: true },
@@ -865,8 +919,8 @@ const existingProjects: Project[] = [
       pt: "Case histórico (deploy pausado). Monitor on-chain contínuo de desvios de oráculo e saúde de stablecoin com alertas via webhook.",
     },
     longDescription: {
-      en: "Historical case only; the public deployment is paused and no live demo is offered. Ethena Scanner checked on-chain state periodically, compared oracle feeds across multiple sources and fired Telegram/Slack webhook alerts on anomalies.",
-      pt: "Case histórico; o deploy público está pausado e não há demo ao vivo. O Ethena Scanner consultava o estado on-chain periodicamente, comparava oráculos entre múltiplas fontes e disparava alertas no Telegram e Slack diante de anomalias.",
+      en: "Historical case only; the public deployment is paused and no live demo is offered. Ethena Scanner was built as a focused on-chain monitoring interface for stablecoin and synthetic-asset security research. Using Ethers.js, Solidity contract readers, Next.js and webhook dispatchers, it polled on-chain state periodically, compared oracle feeds across multiple reference sources and alerted operators on Telegram and Slack whenever peg drift or feed anomalies crossed configured thresholds.",
+      pt: "Case histórico; o deploy público está pausado e não há demo ao vivo. O Ethena Scanner foi construído como interface de monitoramento on-chain para pesquisa em segurança de stablecoins e ativos sintéticos. Usando Ethers.js, leitores de contratos Solidity, Next.js e disparadores de webhook, consultava o estado on-chain periodicamente, comparava feeds de oráculos entre múltiplas fontes de referência e enviava alertas ao Telegram e Slack sempre que desvios de paridade ou anomalias de feed ultrapassavam os limiares configurados.",
     },
     status: "archived",
     role: "web3-audit",
@@ -879,12 +933,30 @@ const existingProjects: Project[] = [
     tags: ["web3", "solidity", "oracle", "monitoring", "stablecoin"],
     technologies: ["Next.js", "TypeScript", "Solidity", "Ethers.js", "Webhooks"],
     problem: {
-      en: "Stablecoin and synthetic-asset protocols are most dangerous when nobody is watching. One bad oracle update or peg slip can drain millions before anyone notices.",
-      pt: "Protocolos de stablecoin e ativos sintéticos são mais perigosos quando ninguém tá olhando. Um oracle update ruim ou peg slip pode drenar milhões antes de alguém perceber.",
+      en: "Synthetic-dollar and stablecoin architectures are most exposed during sudden oracle lag or peg divergence — relying on manual checks leaves security researchers blind during fast market moves.",
+      pt: "Arquiteturas de stablecoin e ativos sintéticos ficam mais expostas durante atrasos bruscos de oráculo ou divergência de paridade — depender de checagem manual deixa pesquisadores cegos em movimentos rápidos de mercado.",
     },
     solution: {
-      en: "Continuous scanner that pulls on-chain state every few minutes, tracks oracle deviation against multiple sources, and posts webhook alerts to Telegram and Slack the moment anything is off.",
-      pt: "Scanner contínuo que puxa estado on-chain a cada poucos minutos, compara desvio de oracle contra múltiplas fontes e dispara alerta via webhook no Telegram e Slack assim que algo sai do trilho.",
+      en: "Built a periodic on-chain scanner using Ethers.js to read contract state, cross-check oracle deviation against multiple reference feeds, render threshold status in Next.js and dispatch structured Telegram and Slack webhook alerts.",
+      pt: "Construímos um scanner on-chain periódico com Ethers.js para ler o estado dos contratos, cruzar desvios de oráculo contra múltiplas fontes de referência, exibir o status dos limiares em Next.js e disparar alertas estruturados via webhook no Telegram e Slack.",
+    },
+    deliveryRecord: {
+      responsibility: {
+        en: "On-chain polling logic, multi-source oracle comparison rules, webhook alert formatting and Next.js monitoring UI.",
+        pt: "Lógica de leitura periódica on-chain, regras de comparação multi-fonte de oráculos, formatação de alertas webhook e interface de monitoramento em Next.js.",
+      },
+      architecture: {
+        en: "TypeScript and Ethers.js contract readers combined with scheduled health checks, threshold evaluators, Telegram/Slack webhook dispatchers and a Next.js status dashboard.",
+        pt: "Leitores de contratos em TypeScript e Ethers.js combinados a verificações periódicas, avaliadores de limiar, disparadores de webhook para Telegram/Slack e dashboard de status em Next.js.",
+      },
+      currentState: {
+        en: "Archived historical case; the public Vercel deployment is paused and documented here as security monitoring engineering provenance.",
+        pt: "Case histórico arquivado; o deploy público na Vercel está pausado e documentado aqui como registro de engenharia em monitoramento de segurança.",
+      },
+      limitations: {
+        en: "Independent research monitoring prototype — not an official Ethena Labs product or endorsed security service. No live deployment, SLA or operational alert volume is claimed.",
+        pt: "Protótipo independente de pesquisa e monitoramento — não é produto oficial da Ethena Labs nem serviço homologado de segurança. Não há deploy ativo, promessa de SLA ou alegação de volume de alertas.",
+      },
     },
     metrics: [
       { value: "Archived", label: { en: "Public scanner", pt: "Scanner público" }, color: "green", verified: true },
@@ -920,8 +992,8 @@ const existingProjects: Project[] = [
       pt: "Agregador interno: puxa bounties de Immunefi/Code4rena/Sherlock semanalmente, ranqueia por stack/payout/severidade para nossa rede de auditores.",
     },
     longDescription: {
-      en: "Internal tool we use to track active bug bounty programs (Immunefi, Code4rena, Sherlock, HackenProof) and match them with the auditor profiles in our network. Filters by stack, payout range and severity. Powers the agency's audit pipeline.",
-      pt: "Ferramenta interna que usamos pra acompanhar bug bounty ativos (Immunefi, Code4rena, Sherlock, HackenProof) e cruzar com o perfil dos auditores da nossa rede. Filtra por stack, faixa de payout e severidade. Alimenta o pipeline de auditoria da agência.",
+      en: "Bounty Hunter is an internal MVP built to track active Web3 bug bounty programs across Immunefi, Code4rena, Sherlock and HackenProof and cross-match them against auditor profiles in JE4NDEV's research network. Instead of scanning four portals manually every week, the tool normalizes program scopes, target languages, payout ranges and severity tiers into a single Supabase-backed Next.js dashboard that produces ranked shortlists for security triage.",
+      pt: "O Bounty Hunter é um MVP interno construído para acompanhar programas ativos de bug bounty Web3 na Immunefi, Code4rena, Sherlock e HackenProof e cruzá-los com os perfis de auditores da rede de pesquisa da JE4NDEV. Em vez de varrer quatro portais manualmente toda semana, a ferramenta normaliza escopos, linguagens alvo, faixas de premiação e níveis de severidade em um único dashboard Next.js com Supabase que gera listas ranqueadas para triagem de segurança.",
     },
     status: "internal",
     role: "internal-tool",
@@ -934,12 +1006,30 @@ const existingProjects: Project[] = [
     tags: ["web3", "bug-bounty", "internal", "immunefi", "auditing-pipeline"],
     technologies: ["Next.js", "TypeScript", "Supabase", "Immunefi API"],
     problem: {
-      en: "Active bounty programs change weekly. Manually matching auditor profiles against eligible programs is slow and the agency misses good opportunities.",
-      pt: "Programas de bounty ativos mudam toda semana. Cruzar perfil dos auditores manualmente é lento e a agência perde boas oportunidades.",
+      en: "Active smart contract bounty scopes, payout caps and contest windows change weekly across separate platforms, so manually matching auditor skills against eligible programs wastes research time and causes missed windows.",
+      pt: "Escopos de bug bounty em smart contracts, tetos de premiação e janelas de contest mudam toda semana em plataformas separadas, fazendo a triagem manual desperdiçar tempo de pesquisa e perder boas janelas.",
     },
     solution: {
-      en: "Aggregator that ingests Immunefi, Code4rena and Sherlock feeds, normalizes payout and stack, and produces ranked match lists per auditor.",
-      pt: "Agregador que consome feeds da Immunefi, Code4rena e Sherlock, normaliza payout e stack, e produz listas de match rankeadas por auditor.",
+      en: "Built an internal Next.js and Supabase aggregator that ingests Immunefi, Code4rena and Sherlock program feeds, normalizes stack, payout tiers and severity rules, and outputs ranked match lists per auditor specialty.",
+      pt: "Construímos um agregador interno em Next.js e Supabase que ingere feeds da Immunefi, Code4rena e Sherlock, normaliza stack, faixas de payout e regras de severidade e gera listas ranqueadas por especialidade do auditor.",
+    },
+    deliveryRecord: {
+      responsibility: {
+        en: "Internal tooling architecture, multi-platform program ingestion, scoring heuristics, Supabase data model and triage UI.",
+        pt: "Arquitetura da ferramenta interna, ingestão multiplataforma de programas, heurísticas de ranqueamento, modelagem no Supabase e interface de triagem.",
+      },
+      architecture: {
+        en: "Next.js and TypeScript web app over Supabase PostgreSQL storing normalized bounty programs, target stacks, payout brackets and auditor skill profiles for weekly filtering and ranking.",
+        pt: "Aplicação web em Next.js e TypeScript sobre PostgreSQL no Supabase armazenando programas normalizados, stacks alvo, faixas de payout e perfis técnicos para filtragem e ranqueamento semanal.",
+      },
+      currentState: {
+        en: "Internal MVP kept outside public access; represented on je4ndev.com with an editorial cover rather than a live URL.",
+        pt: "MVP interno mantido fora de acesso público; apresentado no je4ndev.com com capa editorial em vez de URL pública.",
+      },
+      limitations: {
+        en: "Internal workflow prototype with no public demo link. This page does not claim bounty earnings, accepted vulnerability counts or official affiliation with Immunefi, Code4rena or Sherlock.",
+        pt: "Protótipo interno sem link de demonstração pública. Esta página não alega valores recebidos em bounties, quantidade de vulnerabilidades aceitas nem vínculo oficial com Immunefi, Code4rena ou Sherlock.",
+      },
     },
     metrics: [
       { value: "MVP", label: { en: "Internal prototype", pt: "Protótipo interno" }, color: "purple", verified: true },

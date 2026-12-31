@@ -223,7 +223,9 @@ export function CaseStudy({ slug }: CaseStudyProps) {
             </div>
 
             <p className="mt-7 font-mono text-xs uppercase tracking-[0.18em] text-cyan-300/80">
-              {project.category} · {project.role.replaceAll("-", " ")}
+              {demoModel && locale === "pt"
+                ? "Modelo de site · Demonstração"
+                : `${project.category} · ${project.role.replaceAll("-", " ")}`}
             </p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl">
               {project.slug === "nora" ? (locale === "pt" ? "Nora — assistente de IA para sites" : "Nora — custom AI website assistant") : project.title}

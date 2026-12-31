@@ -1,6 +1,19 @@
+import { serviceOffers } from "@/data/services";
+
 type Locale = "pt" | "en";
 
-/** Use the server-rendered alternate URL when a translated page has a different slug. */
+const CROSS_LOCALE_PATH_MAP: Record<string, string> = {
+  "/pt/contato": "/en/contact",
+  "/en/contact": "/pt/contato",
+  ...Object.fromEntries(
+    serviceOffers.flatMap((offer) => [
+      [`/pt/services/${offer.slugs.pt}`, `/en/services/${offer.slugs.en}`],
+      [`/en/services/${offer.slugs.en}`, `/pt/services/${offer.slugs.pt}`],
+    ]),
+  ),
+};
+
+/** Use the server-rendered alternate URL or static bilingual slug map when a translated page has a different slug. */
 export function localizedPath(pathname: string, locale: Locale, alternateHref?: string | null): string {
   if (alternateHref) {
     try {
@@ -12,9 +25,16 @@ export function localizedPath(pathname: string, locale: Locale, alternateHref?: 
         return alternate.pathname;
       }
     } catch {
-      // Missing or invalid metadata falls back to the existing locale-prefix behavior.
+      // Missing or invalid metadata falls back to the static map / prefix behavior.
     }
   }
-  if (!/^\/(pt|en)(?=$|\/)/.test(pathname)) return `/${locale}`;
-  return pathname.replace(/^\/(pt|en)(?=$|\/)/, `/${locale}`);
+
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const mapped = CROSS_LOCALE_PATH_MAP[normalized];
+  if (mapped && (mapped === `/${locale}` || mapped.startsWith(`/${locale}/`))) {
+    return mapped;
+  }
+
+  if (!/^\/(pt|en)(?=$|\/)/.test(normalized)) return `/${locale}`;
+  return normalized.replace(/^\/(pt|en)(?=$|\/)/, `/${locale}`);
 }

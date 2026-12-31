@@ -163,10 +163,10 @@ export const pt: Translations = {
     subtitle: "",
   },
   universe: {
-    label: "Arquivo de projetos · {count} cases catalogados",
+    label: "Arquivo de projetos · {count} além da vitrine (20 no catálogo)",
     title: "Mais produtos, sistemas e experimentos",
     subtitle:
-      "Os produtos acima são a vitrine principal. Aqui você pode filtrar o restante do repertório por área e abrir a evidência disponível de cada projeto.",
+      "Os 4 produtos acima formam a vitrine principal. Abaixo vai uma seleção do restante do catálogo — filtre por área ou abra o catálogo completo com todos os 20 projetos e cases.",
     filters: {
       all: "Tudo",
       saas: "SaaS",
@@ -176,8 +176,8 @@ export const pt: Translations = {
       games: "Games / Social",
     },
     searchPlaceholder: "Buscar projeto, tecnologia ou categoria...",
-    resultLabel: "projeto encontrado",
-    resultsLabel: "projetos encontrados",
+    resultLabel: "projeto no arquivo",
+    resultsLabel: "projetos no arquivo",
     emptyTitle: "Nenhum projeto nesse recorte",
     emptyBody: "Tente outro filtro ou remova parte da busca.",
     proofApproved: "Prova pública",
