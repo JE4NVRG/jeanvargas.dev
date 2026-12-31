@@ -6,6 +6,7 @@ import { generateMetadata as generateProjectsHubMetadata } from "@/app/[locale]/
 import { generateMetadata as generateProjectMetadata } from "@/app/[locale]/projects/[slug]/page";
 import { buildContactMetadata } from "@/components/contact/contact-page";
 import { getGuide, GUIDE_SLUGS } from "@/data/guides";
+import { DEMO_WEBSITE_MODEL_SLUGS } from "@/data/demo-website-models";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { serviceOffers } from "@/data/services";
 
@@ -82,6 +83,27 @@ test("language switcher in Navbar is a real <a href> link with hrefLang, not a b
   const navbar = readFileSync("src/components/layout/navbar.tsx", "utf8");
   assert.match(navbar, /<a\s+href=\{resolvedAlternatePath\}\s+hrefLang=\{nextHrefLang\}/);
   assert.doesNotMatch(navbar, /<button[^>]*onClick=\{toggleLocale\}/);
+});
+
+test("PT demo website model metadata uses 'Modelo de site' instead of 'Website Demo' while EN keeps 'Website Demo'", async () => {
+  const projectPageSrc = readFileSync("src/app/[locale]/projects/[slug]/page.tsx", "utf8");
+  assert.match(projectPageSrc, /keywords: \[metaCategory, \.\.\.project\.technologies\]\.join\(", "\)/);
+
+  for (const slug of DEMO_WEBSITE_MODEL_SLUGS) {
+    const ptMeta = await generateProjectMetadata({ params: Promise.resolve({ locale: "pt", slug }) });
+    const ptKeywords = Array.isArray(ptMeta.keywords) ? ptMeta.keywords : [];
+    assert.ok(ptKeywords.includes("Modelo de site"), `PT ${slug} keywords missing 'Modelo de site'`);
+    assert.ok(!ptKeywords.includes("Website Demo"), `PT ${slug} keywords must not include 'Website Demo'`);
+    const ptAlt = (ptMeta.openGraph?.images as Array<{ alt?: string }>)?.[0]?.alt ?? "";
+    assert.ok(ptAlt.includes("Modelo de site"), `PT ${slug} og:image:alt missing 'Modelo de site'`);
+    assert.ok(!ptAlt.includes("Website Demo"), `PT ${slug} og:image:alt must not include 'Website Demo'`);
+
+    const enMeta = await generateProjectMetadata({ params: Promise.resolve({ locale: "en", slug }) });
+    const enKeywords = Array.isArray(enMeta.keywords) ? enMeta.keywords : [];
+    assert.ok(enKeywords.includes("Website Demo"), `EN ${slug} keywords must keep 'Website Demo'`);
+    const enAlt = (enMeta.openGraph?.images as Array<{ alt?: string }>)?.[0]?.alt ?? "";
+    assert.ok(enAlt.includes("Website Demo"), `EN ${slug} og:image:alt must keep 'Website Demo'`);
+  }
 });
 
 test("PT demo website model case pages render localized Portuguese category eyebrow", () => {

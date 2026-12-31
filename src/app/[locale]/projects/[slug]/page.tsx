@@ -1,4 +1,5 @@
 import { projects, getProjectBySlug } from "@/data/projects";
+import { isDemoWebsiteModel } from "@/data/demo-website-models";
 import { getProjectSeoDescription } from "@/data/project-seo";
 import { CaseStudy } from "@/components/projects/case-study";
 import { notFound } from "next/navigation";
@@ -130,6 +131,13 @@ function buildProjectMetaTitle(project: Project, locale: Locale): string {
   return `${prefix}${summary}${suffix}`;
 }
 
+function localizedMetaCategory(project: Project, locale: Locale): string {
+  if (locale === "pt" && isDemoWebsiteModel(project.slug)) {
+    return "Modelo de site";
+  }
+  return project.category;
+}
+
 export function generateStaticParams() {
   // Cartesian product: 2 locales × current catalog.
   return SUPPORTED_LOCALES.flatMap((locale) =>
@@ -143,6 +151,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
 
   const isEn = locale === "en";
+  const metaCategory = localizedMetaCategory(project, locale);
   const title = buildProjectMetaTitle(project, locale);
   const description = getProjectSeoDescription(project.slug, locale);
   const url = `${SITE_URL}/${locale}/projects/${slug}`;
@@ -163,7 +172,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     keywords: [
       project.title,
-      project.category,
+      metaCategory,
       ...project.technologies.slice(0, 6),
       "je4ndev",
       "JE4NDEV",
@@ -182,7 +191,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${project.title} — ${project.category}`,
+          alt: `${project.title} — ${metaCategory}`,
         },
       ],
     },
@@ -205,6 +214,7 @@ export default async function ProjectPage({ params }: Props) {
     ? `${SITE_URL}${project.image}`
     : `${SITE_URL}/og-image.png`;
   const isEn = locale === "en";
+  const metaCategory = localizedMetaCategory(project, locale);
 
   const projectJsonLd = [
     {
@@ -217,7 +227,7 @@ export default async function ProjectPage({ params }: Props) {
       image: ogImage,
       description: getProjectSeoDescription(project.slug, locale),
       inLanguage: isEn ? "en" : "pt-BR",
-      keywords: [project.category, ...project.technologies].join(", "),
+      keywords: [metaCategory, ...project.technologies].join(", "),
       creator: {
         "@type": "Organization",
         name: "JE4NDEV",
