@@ -102,6 +102,26 @@ export const PROJECT_SEO_DESCRIPTIONS: Record<string, ProjectSeoDescription> = {
     pt: "O Bounty Hunter é um MVP interno que agrega programas da Immunefi, Code4rena e Sherlock por semana e ranqueia por stack, payout e severidade para nossa rede.",
     en: "Bounty Hunter is an internal MVP that aggregates Immunefi, Code4rena and Sherlock programs weekly and ranks them by stack, payout and severity for our auditors.",
   },
+  "modelo-de-site-para-imobiliaria": {
+    pt: "Explore o site modelo de imobiliária Vértice Imóveis (marca fictícia): 16 imóveis, filtros de venda/aluguel, tipo, bairro e preço, ficha e painel /admin.",
+    en: "Explore Vértice Imóveis, a fictitious-brand real-estate demo website: 16 sample listings, buy/rent, area and price filters, detail pages and /admin panel.",
+  },
+  "modelo-de-site-para-clinica-odontologica": {
+    pt: "Navegue pelo site modelo de clínica odontológica Claritá Odontologia (marca fictícia): 14 tratamentos, antes e depois, equipe, agendamento e painel /admin.",
+    en: "Test Claritá Odontologia, a fictitious-brand dental clinic demo site: 14 dedicated treatment pages, before-and-after, team, online booking and /admin panel.",
+  },
+  "modelo-de-site-para-pizzaria": {
+    pt: "Teste o site modelo de pizzaria Forno Nobre (marca fictícia): cardápio, meio a meio, carrinho, entrega por bairro, pedido WhatsApp/PIX, /admin e cozinha.",
+    en: "Test Forno Nobre, a fictitious-brand pizzeria demo site: categorized menu, half-and-half builder, cart, delivery fees, WhatsApp/PIX, /admin and kitchen UI.",
+  },
+  "modelo-de-site-para-reformas": {
+    pt: "Conheça o site modelo para reformas Prumo Reformas & Construção (marca fictícia): 14 obras com antes e depois, serviços, orçamento público e painel /admin.",
+    en: "Explore Prumo Reformas & Construção, a fictitious-brand renovation demo site: 14 before-and-after projects, services, public quote form and an /admin panel.",
+  },
+  "modelo-de-site-para-mecanica": {
+    pt: "Teste o site modelo para oficina mecânica Box 44 Centro Automotivo (marca fictícia): 8 serviços, agendamento online, consulta de OS por código e /admin.",
+    en: "Test Box 44 Centro Automotivo, a fictitious-brand auto repair demo website: 8 automotive services, online booking, work-order tracking by code and /admin.",
+  },
 };
 
 function isLocale(value: string): value is ProjectSeoLocale {

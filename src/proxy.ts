@@ -13,7 +13,6 @@ const GONE_PATHS = new Set([
   "/servicos",
   "/services",
   "/projetos",
-  "/projects",
   "/portfolio",
   "/cases",
   "/case",

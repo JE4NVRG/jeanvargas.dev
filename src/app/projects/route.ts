@@ -1,14 +1,12 @@
 import { NextResponse } from "next/server";
+import { COMPANY } from "@/data/company";
 
-// The projects hub never existed as a page: only /projects/<slug> did, and those
-// already redirect permanently. This path is excluded from the proxy matcher so
-// static assets under /projects/ keep working, which left the hub answering 200
-// with a 404 UI — a soft 404 that keeps the URL in Search Console. A 410 ends it.
+// Redirect the bare /projects hub permanently to the default localized hub
+// (/en/projects), matching /guides -> /en/guides and /projects/:slug -> /en/projects/:slug.
+// Static assets under /projects/* remain unaffected because this route matches
+// only the exact /projects path.
 export function GET() {
-  return new NextResponse(null, {
-    status: 410,
-    headers: { "x-robots-tag": "noindex, nofollow" },
-  });
+  return NextResponse.redirect(`${COMPANY.siteUrl}/en/projects`, 301);
 }
 
 export const dynamic = "force-static";

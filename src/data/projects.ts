@@ -5,6 +5,7 @@ import { eloziProject } from "./elozi-project";
 import { familyPointsProject } from "./familypoints-project";
 import { moveroProject } from "./movero-project";
 import { worktreeSweeperProject } from "./worktree-sweeper-project";
+import { demoWebsiteModelProjects } from "./demo-website-models";
 
 // Nota Fase 1 (spec 2026-06-03): estamos migrando para ProjectV2.
 // Mantemos o alias para não quebrar código que usa Project.
@@ -972,6 +973,7 @@ export const projects: Project[] = [
   familyPointsProject,
   ...existingProjects.map(project => ({ ...project, casePriority: project.casePriority + 1 })),
   noraProject,
+  ...demoWebsiteModelProjects,
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {

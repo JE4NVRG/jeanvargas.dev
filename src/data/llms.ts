@@ -75,6 +75,16 @@ JE4NDEV is led by Jean Carlos Vargas. The studio turns a specialist's domain kno
 - [Worktree Sweeper case](https://je4ndev.com/en/projects/worktree-sweeper)
 - [Arremata Radar case](https://je4ndev.com/en/projects/arremata-radar): live real-estate auction radar across 4 official Brazilian sources.
 
+## Demo website models (fictitious brands, not real clients)
+
+Interactive local-business website demos with public sandboxes and an \`/admin\` panel accessible via the "Entrar como demonstração" button — kept separate from JE4NDEV's own live products and listed at [projects hub](https://je4ndev.com/en/projects#modelos-de-site) and [business websites service](https://je4ndev.com/en/services/business-websites#modelos-de-site):
+
+- [Real estate demo — Vértice Imóveis (Maringá/PR)](https://imobiliaria.je4ndev.com): fictitious-brand demo with 16 sample listings, buy/rent, type, neighborhood and price filters, individual property sheets, illustrative testimonials and [/admin panel](https://imobiliaria.je4ndev.com/admin) ([details](https://je4ndev.com/en/projects/modelo-de-site-para-imobiliaria)).
+- [Dental clinic demo — Claritá Odontologia (Maringá/PR)](https://clinica.je4ndev.com): fictitious-brand demo with 14 dedicated treatment pages, before-and-after, team, booking and [/admin panel](https://clinica.je4ndev.com/admin) ([details](https://je4ndev.com/en/projects/modelo-de-site-para-clinica-odontologica)).
+- [Pizzeria demo — Forno Nobre (Paranavaí/PR)](https://pizzaria.je4ndev.com): fictitious-brand demo with categorized menu, half-and-half builder, cart, neighborhood delivery fees, WhatsApp/PIX ordering, order tracking, [/admin panel](https://pizzaria.je4ndev.com/admin) and kitchen screen ([details](https://je4ndev.com/en/projects/modelo-de-site-para-pizzaria)).
+- [Renovations demo — Prumo Reformas & Construção (Paranavaí/PR)](https://reformas.je4ndev.com): fictitious-brand demo with 14 before-and-after projects, services, public quote form and [/admin panel](https://reformas.je4ndev.com/admin) ([details](https://je4ndev.com/en/projects/modelo-de-site-para-reformas)).
+- [Auto repair shop demo — Box 44 Centro Automotivo (Paranavaí/PR)](https://mecanica.je4ndev.com): fictitious-brand demo with 8 automotive services, online booking, work-order (OS) tracking by code and [/admin panel](https://mecanica.je4ndev.com/admin) ([details](https://je4ndev.com/en/projects/modelo-de-site-para-mecanica)).
+
 ## Contact
 
 - Email: [jean@je4ndev.com](mailto:jean@je4ndev.com)
@@ -156,6 +166,26 @@ export const LLMS_FULL_TXT = `# JE4NDEV — Full Reference for AI Search & Agent
 - **Arremata Radar** (https://arremataradar.com | Case: https://je4ndev.com/en/projects/arremata-radar): live public beta indexing 23,000+ Caixa, Banco do Brasil, PGFN Comprei and PNCP properties on a satellite price map with verified official photos, Street View and a bid-ceiling calculator.
 - **Vultrix 3D** (https://www.vultrix3d.com.br | Case: https://je4ndev.com/en/projects/vultrix-3d): precision cost calculation and operations tooling for 3D printing studios.
 - **NexPanel** (https://nexpanel.agenciamep.com | Case: https://je4ndev.com/en/projects/nexpanel): operational dashboard for clients, servers, credits, activations, renewals and role-based permissions.
+
+## 5B. Demo Website Models by Industry (Fictitious Brands — Not Real Clients)
+
+These 5 interactive website demonstrations are separated from JE4NDEV's own live products and client work. All brand names, addresses, illustrative metrics and sample testimonials inside them are fictitious. Every demo exposes an open \`/admin\` panel with a one-click "Entrar como demonstração" button. Listed at https://je4ndev.com/en/projects#modelos-de-site (PT: https://je4ndev.com/pt/projects#modelos-de-site) and https://je4ndev.com/en/services/business-websites#modelos-de-site (PT: https://je4ndev.com/pt/services/criacao-de-sites#modelos-de-site):
+
+- **Real Estate — Vértice Imóveis (fictitious brand, Maringá/PR)**
+  - Live demo: https://imobiliaria.je4ndev.com | Demo panel: https://imobiliaria.je4ndev.com/admin | Details: https://je4ndev.com/en/projects/modelo-de-site-para-imobiliaria (PT: https://je4ndev.com/pt/projects/modelo-de-site-para-imobiliaria)
+  - Scope: 16 sample listings, buy/rent, property type, neighborhood and price filters, individual property pages, illustrative testimonials, and admin panel for listings, gallery and leads.
+- **Dental Clinic — Claritá Odontologia (fictitious brand, Maringá/PR)**
+  - Live demo: https://clinica.je4ndev.com | Demo panel: https://clinica.je4ndev.com/admin | Details: https://je4ndev.com/en/projects/modelo-de-site-para-clinica-odontologica (PT: https://je4ndev.com/pt/projects/modelo-de-site-para-clinica-odontologica)
+  - Scope: 14 dedicated treatment pages, before-and-after showcase, team section, appointment booking, and admin panel for treatments, schedules and leads.
+- **Pizzeria — Forno Nobre (fictitious brand, Paranavaí/PR)**
+  - Live demo: https://pizzaria.je4ndev.com | Demo panel: https://pizzaria.je4ndev.com/admin | Details: https://je4ndev.com/en/projects/modelo-de-site-para-pizzaria (PT: https://je4ndev.com/pt/projects/modelo-de-site-para-pizzaria)
+  - Scope: categorized menu, half-and-half pizza builder, cart, neighborhood delivery fees, WhatsApp/PIX ordering, order status tracking, admin panel and kitchen display screen.
+- **Renovations & Construction — Prumo Reformas & Construção (fictitious brand, Paranavaí/PR)**
+  - Live demo: https://reformas.je4ndev.com | Demo panel: https://reformas.je4ndev.com/admin | Details: https://je4ndev.com/en/projects/modelo-de-site-para-reformas (PT: https://je4ndev.com/pt/projects/modelo-de-site-para-reformas)
+  - Scope: 14 sample before-and-after renovation projects, services catalog, public quote request form and interactive admin panel.
+- **Auto Repair Shop — Box 44 Centro Automotivo (fictitious brand, Paranavaí/PR)**
+  - Live demo: https://mecanica.je4ndev.com | Demo panel: https://mecanica.je4ndev.com/admin | Details: https://je4ndev.com/en/projects/modelo-de-site-para-mecanica (PT: https://je4ndev.com/pt/projects/modelo-de-site-para-mecanica)
+  - Scope: 8 automotive services, online appointment booking, code-based work-order (OS) tracking and interactive admin panel.
 
 ## 6. Guides & Technical Decision Playbooks
 

@@ -5,12 +5,18 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowLeft,
+  ArrowUpRight,
   Mail,
   MessageCircle,
+  ShieldCheck,
 } from "lucide-react";
 import { SectionReveal } from "@/components/ui/section-reveal";
 import { useTranslation } from "@/i18n";
 import { getProjectBySlug, getNextProject } from "@/data/projects";
+import {
+  DEMO_WEBSITE_MODELS,
+  getDemoWebsiteModelBySlug,
+} from "@/data/demo-website-models";
 import type { Project } from "@/types/project";
 import { ProjectLinks } from "@/components/projects/project-links";
 import { ProjectMediaFrame } from "@/components/projects/project-media-frame";
@@ -159,6 +165,7 @@ export function CaseStudy({ slug }: CaseStudyProps) {
   const { t, locale } = useTranslation();
   const project = getProjectBySlug(slug);
   const nextProject = getNextProject(slug);
+  const demoModel = getDemoWebsiteModelBySlug(slug);
 
   if (!project) return null;
 
@@ -187,11 +194,15 @@ export function CaseStudy({ slug }: CaseStudyProps) {
         <SectionReveal>
           <nav className="mb-10 flex items-center gap-2 text-sm text-zinc-400">
             <Link
-              href={`/${locale}#work`}
+              href={demoModel ? `/${locale}/projects#modelos-de-site` : `/${locale}#work`}
               className="inline-flex items-center gap-1 transition-colors hover:text-zinc-300"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              {t.project.breadcrumbWork}
+              {demoModel
+                ? locale === "pt"
+                  ? "Sites modelo por segmento"
+                  : "Demo websites by segment"
+                : t.project.breadcrumbWork}
             </Link>
             <span>/</span>
             <span className="text-zinc-300">{project.title}</span>
@@ -223,6 +234,32 @@ export function CaseStudy({ slug }: CaseStudyProps) {
 
             <div className="mt-7">
               {project.slug === "nora" ? <div className="flex flex-wrap gap-3"><button type="button" onClick={() => window.dispatchEvent(new Event(ELOZI_OPEN_CHAT_EVENT))} data-cta="nora-case-try" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-semibold text-black hover:bg-cyan-200"><MessageCircle size={17} aria-hidden="true"/>{locale === "pt" ? "Abrir chat ao vivo" : "Open live chat"}</button><Link href={locale === "pt" ? "/pt/contato" : "/en/contact"} data-analytics-event="portfolio-navigation-click" data-cta="nora-case-contact" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm text-zinc-200 hover:bg-white/5"><Mail size={17} aria-hidden="true"/>{locale === "pt" ? "Quero um assistente assim" : "Build an assistant for me"}</Link></div> : <ProjectLinks project={project} labels={projectLinkLabels} locale={locale} />}
+              {demoModel ? (
+                <div className="mt-3 space-y-3">
+                  <a
+                    href={demoModel.adminUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-analytics-event="project-secondary-cta"
+                    data-project={project.slug}
+                    data-cta="demo-case-admin"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-cyan-300/35 bg-cyan-400/10 px-5 py-2.5 text-sm font-semibold text-cyan-100 transition-colors hover:border-cyan-300/60 hover:bg-cyan-400/15"
+                  >
+                    {locale === "pt"
+                      ? "Abrir painel de demonstração (/admin)"
+                      : "Open demo admin panel (/admin)"}
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                  <p className="flex items-start gap-2 text-xs leading-5 text-amber-200/90">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                    <span>
+                      {locale === "pt"
+                        ? 'Modelo demonstrativo com marca fictícia (não é trabalho de cliente real). No painel /admin, clique em "Entrar como demonstração".'
+                        : 'Demonstrative template with a fictitious brand (not real client work). Inside /admin, click "Entrar como demonstração".'}
+                    </span>
+                  </p>
+                </div>
+              ) : null}
               {project.slug === "urlpivot" ? (
                 <a href="https://urlpivot.app/p/urlpivot" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-cyan-200 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
                   {locale === "pt" ? "Ver Page oficial do URLPivot" : "View URLPivot's official Page"}
@@ -420,6 +457,64 @@ export function CaseStudy({ slug }: CaseStudyProps) {
 
         <div className="mt-16">
           <RelatedServices projectSlug={project.slug} locale={locale} />
+          {demoModel ? (
+            <section
+              aria-labelledby="demo-models-related-title"
+              className="rounded-3xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8"
+            >
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
+                {locale === "pt"
+                  ? "Criação de sites sob medida · Modelos por segmento"
+                  : "Custom business websites · Segment demos"}
+              </p>
+              <h2 id="demo-models-related-title" className="mt-3 text-2xl font-bold">
+                {locale === "pt"
+                  ? "Veja os outros sites modelo ou peça o site do seu negócio"
+                  : "Inspect the other demo websites or scope your own"}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
+                {locale === "pt"
+                  ? "Todos os 5 modelos usam marcas fictícias e painel /admin aberto para você navegar antes de contratar um projeto personalizado para a sua empresa."
+                  : "All 5 models use fictitious brands and open /admin sandboxes so you can explore the structure before commissioning a custom build for your business."}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href={`/${locale}/services/${locale === "pt" ? "criacao-de-sites" : "business-websites"}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-cyan-300 px-5 py-2.5 text-xs font-bold text-black transition-colors hover:bg-cyan-200"
+                >
+                  {locale === "pt"
+                    ? "Ver serviço de criação de sites"
+                    : "Explore business websites service"}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={`/${locale}/projects#modelos-de-site`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold text-zinc-200 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  {locale === "pt"
+                    ? "Ver os 5 sites modelo no catálogo"
+                    : "Browse all 5 demo models"}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <ul className="mt-6 grid gap-3 border-t border-white/[0.06] pt-6 sm:grid-cols-2">
+                {DEMO_WEBSITE_MODELS.filter((item) => item.slug !== demoModel.slug).map((item) => (
+                  <li key={item.slug}>
+                    <Link
+                      href={`/${locale}/projects/${item.slug}`}
+                      className="flex min-h-11 items-center justify-between gap-2 rounded-2xl border border-white/[0.06] px-4 py-3 text-sm text-zinc-300 transition-colors hover:border-cyan-300/30 hover:text-white"
+                    >
+                      <span>
+                        <strong className="font-semibold text-white">{item.segment[locale]}</strong>{" "}
+                        · {item.brandName}
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </div>
 
         {/* Conversion CTA */}

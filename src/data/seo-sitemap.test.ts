@@ -12,6 +12,7 @@ const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
 test("sitemap preserves all expected localized routes exactly once", () => {
   const expected = [
     ...["pt", "en"].map((locale) => `${BASE}/${locale}`),
+    ...["pt", "en"].map((locale) => `${BASE}/${locale}/projects`),
     ...["pt", "en"].flatMap((locale) => projects.map((project) => `${BASE}/${locale}/projects/${project.slug}`)),
     ...serviceOffers.flatMap((offer) => [
       `${BASE}/pt/services/${offer.slugs.pt}`,

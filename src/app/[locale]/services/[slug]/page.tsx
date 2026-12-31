@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProjectBySlug } from "@/data/projects";
 import { COMPANY } from "@/data/company";
+import { DEMO_WEBSITE_MODELS } from "@/data/demo-website-models";
+import { WebsiteDemoModels } from "@/components/sections/website-demo-models";
 import { contactEmailHref } from "@/lib/contact-email";
 import { GUIDE_SLUG } from "@/data/guides";
 import {
@@ -139,6 +141,24 @@ export default async function ServicePage({ params }: Props) {
         },
       ],
     },
+    ...(offer.id === "websites"
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: isPt
+              ? "Sites modelo por segmento — JE4NDEV"
+              : "Demo websites by segment — JE4NDEV",
+            numberOfItems: DEMO_WEBSITE_MODELS.length,
+            itemListElement: DEMO_WEBSITE_MODELS.map((model, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: `${model.segment[locale]} — ${model.brandName}`,
+              url: `${SITE_URL}/${locale}/projects/${model.slug}`,
+            })),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -237,6 +257,10 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {offer.id === "websites" ? (
+        <WebsiteDemoModels locale={locale} id="modelos-de-site" />
+      ) : null}
 
       <section id="process" className="border-y border-white/[0.06] bg-white/[0.015] px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">

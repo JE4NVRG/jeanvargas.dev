@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Github, Search, X } from "lucide-react";
 import { loadGsap, prefersReducedMotion, runGsapWhenNear } from "@/lib/lazy-gsap";
 import { FLAGSHIP_SLUGS } from "@/data/flagships";
+import { isDemoWebsiteModel } from "@/data/demo-website-models";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/project";
 import { useTranslation } from "@/i18n";
@@ -77,7 +78,10 @@ export function ProjectUniverse() {
 
   const filtered = useMemo(() => {
     let result = projects.filter(
-      (project) => !HIDDEN_IN_ARCHIVE.has(project.slug) && matchesFilter(project, filter)
+      (project) =>
+        !HIDDEN_IN_ARCHIVE.has(project.slug) &&
+        !isDemoWebsiteModel(project.slug) &&
+        matchesFilter(project, filter)
     );
 
     if (search.trim()) {
@@ -168,7 +172,9 @@ export function ProjectUniverse() {
   const filterLabels = t.universe.filters;
   const isDefaultView = filter === "all" && !search.trim();
   const visibleProjects = isDefaultView && !expanded ? filtered.slice(0, 9) : filtered;
-  const cataloguedCount = projects.filter(project => !HIDDEN_IN_ARCHIVE.has(project.slug)).length;
+  const cataloguedCount = projects.filter(
+    (project) => !HIDDEN_IN_ARCHIVE.has(project.slug) && !isDemoWebsiteModel(project.slug)
+  ).length;
 
   return (
     <section
@@ -406,6 +412,19 @@ export function ProjectUniverse() {
 
         <p className="mt-8 text-center text-sm text-zinc-400">
           {t.universe.footer}
+        </p>
+        <p className="mt-3 text-center text-xs text-zinc-400">
+          {locale === "pt"
+            ? "Procurando demonstrações de sites para comércios locais? "
+            : "Looking for demonstrative local-business website templates? "}
+          <Link
+            href={`/${locale}/projects#modelos-de-site`}
+            className="font-semibold text-cyan-300 underline-offset-4 hover:underline"
+          >
+            {locale === "pt"
+              ? "Ver os 5 sites modelo por segmento"
+              : "Explore the 5 demo website models"}
+          </Link>
         </p>
       </div>
     </section>

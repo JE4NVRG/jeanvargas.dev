@@ -6,7 +6,7 @@ import { getGuide, GUIDE_SLUGS } from "@/data/guides";
 const BASE_URL = "https://je4ndev.com";
 const LOCALES = ["pt", "en"] as const;
 /** Deterministic content-update timestamp; never use new Date() per build. */
-export const LAST_CONTENT_UPDATE = "2026-12-15";
+export const LAST_CONTENT_UPDATE = "2026-12-31";
 
 /**
  * Sitemap dinamico — agora com rotas SSR localizadas em /pt e /en.
@@ -28,6 +28,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "pt-BR": `${BASE_URL}/pt`,
         "en-US": `${BASE_URL}/en`,
         "x-default": `${BASE_URL}/en`,
+      },
+    },
+  }));
+
+  const projectHubEntries = LOCALES.map<MetadataRoute.Sitemap[number]>((locale) => ({
+    url: `${BASE_URL}/${locale}/projects`,
+    lastModified: LAST_CONTENT_UPDATE,
+    changeFrequency: "monthly",
+    priority: 0.85,
+    alternates: {
+      languages: {
+        "pt-BR": `${BASE_URL}/pt/projects`,
+        "en-US": `${BASE_URL}/en/projects`,
+        "x-default": `${BASE_URL}/en/projects`,
       },
     },
   }));
@@ -107,5 +121,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  return [...homeEntries, ...serviceEntries, ...projectEntries, ...guideEntries, ...contactEntries];
+  return [...homeEntries, ...projectHubEntries, ...serviceEntries, ...projectEntries, ...guideEntries, ...contactEntries];
 }

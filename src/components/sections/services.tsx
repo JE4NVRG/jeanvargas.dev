@@ -69,6 +69,10 @@ export function Services() {
                           {locale === "pt" ? "Criação de sites" : "Professional websites"}
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
+                        <Link href={`/${locale}/services/${locale === "pt" ? "criacao-de-sites" : "business-websites"}#modelos-de-site`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-cyan-200 transition-colors hover:text-white">
+                          {locale === "pt" ? "Ver 5 sites modelo" : "Explore 5 demo sites"}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
                         <Link href={`/${locale}/services/${locale === "pt" ? "criacao-de-landing-pages" : "landing-page-development"}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-zinc-300 transition-colors hover:text-cyan-200">
                           {locale === "pt" ? "Landing pages" : "Landing pages"}
                           <ArrowUpRight className="h-3.5 w-3.5" />

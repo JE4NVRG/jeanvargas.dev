@@ -94,6 +94,26 @@ const PROJECT_META_TITLES: Record<string, Record<Locale, string>> = {
     en: "Nora — Custom AI Website Assistant & Concierge | JE4NDEV",
     pt: "Nora — Assistente de IA Personalizado para Sites | JE4NDEV",
   },
+  "modelo-de-site-para-imobiliaria": {
+    en: "Real Estate Website Demo — Vértice Imóveis | JE4NDEV",
+    pt: "Modelo de Site para Imobiliária — Vértice Imóveis | JE4NDEV",
+  },
+  "modelo-de-site-para-clinica-odontologica": {
+    en: "Dental Clinic Website Demo: Claritá Odontologia | JE4NDEV",
+    pt: "Site para Clínica Odontológica: Claritá Odontologia | JE4NDEV",
+  },
+  "modelo-de-site-para-pizzaria": {
+    en: "Pizzeria Website Demo — Forno Nobre | JE4NDEV",
+    pt: "Modelo de Site para Pizzaria — Forno Nobre | JE4NDEV",
+  },
+  "modelo-de-site-para-reformas": {
+    en: "Renovation Demo: Prumo Reformas & Construção | JE4NDEV",
+    pt: "Site para Reformas: Prumo Reformas & Construção | JE4NDEV",
+  },
+  "modelo-de-site-para-mecanica": {
+    en: "Auto Shop Website Demo: Box 44 Centro Automotivo | JE4NDEV",
+    pt: "Site para Mecânica: Box 44 Centro Automotivo | JE4NDEV",
+  },
 };
 
 function buildProjectMetaTitle(project: Project, locale: Locale): string {
@@ -224,7 +244,7 @@ export default async function ProjectPage({ params }: Props) {
           "@type": "ListItem",
           position: 2,
           name: isEn ? "Projects" : "Projetos",
-          item: `${SITE_URL}/${locale}#work`,
+          item: `${SITE_URL}/${locale}/projects`,
         },
         {
           "@type": "ListItem",
